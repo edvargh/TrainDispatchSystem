@@ -52,6 +52,6 @@ public class TrainDeparture {
 
     @Override
     public String toString() {
-        return "Departure Time: " + departureTime + "\nLine: " + line + "\nTrain Number: " + trainNumber + "\nDestination: " + destination + "\nDelay: " + delay + "\nTrack: " + track;
+        return "Departure Time: " + departureTime + "\nLine: " + line + "\nTrain Number: " + trainNumber + "\nDestination: " + destination + "\nDelay: " + delay + "\nTrack: " + track + "\n";
     }
 }
