@@ -49,4 +49,8 @@ public class TrainDeparture {
     public void setDelay(int delayHour, int delayMinute) {
         delay = LocalTime.of(delayHour, delayMinute);
     }
+
+    public String toString() {
+        return "Departure Time: " + departureTime + "\nLine: " + line + "\nTrain Number: " + trainNumber + "\nDestination: " + destination + "\nDelay: " + delay + "\nTrack: " + track;
+    }
 }
