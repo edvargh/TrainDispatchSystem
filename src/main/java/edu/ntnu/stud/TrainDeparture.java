@@ -2,10 +2,10 @@ package edu.ntnu.stud;
 import java.time.LocalTime;
 
 public class TrainDeparture {
-    private LocalTime departureTime;
-    private String line;
-    private int trainNumber;
-    private String destination;
+    private final LocalTime departureTime;
+    private final String line;
+    private final int trainNumber;
+    private final String destination;
     private int track;
     private LocalTime delay;
 
@@ -40,5 +40,13 @@ public class TrainDeparture {
 
     public LocalTime getDelay() {
         return delay;
+    }
+
+    public void setTrack(int track) {
+        this.track = track;
+    }
+
+    public void setDelay(int delayHour, int delayMinute) {
+        delay = LocalTime.of(delayHour, delayMinute);
     }
 }
