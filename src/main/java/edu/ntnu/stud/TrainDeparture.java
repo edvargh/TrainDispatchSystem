@@ -50,6 +50,7 @@ public class TrainDeparture {
         delay = LocalTime.of(delayHour, delayMinute);
     }
 
+    @Override
     public String toString() {
         return "Departure Time: " + departureTime + "\nLine: " + line + "\nTrain Number: " + trainNumber + "\nDestination: " + destination + "\nDelay: " + delay + "\nTrack: " + track;
     }
