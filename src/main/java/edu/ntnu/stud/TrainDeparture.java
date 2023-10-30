@@ -52,12 +52,16 @@ public class TrainDeparture {
    * @param delayMinute the number of minutes the train is delayed
    */
   public TrainDeparture(int departureHour, int departureMinute, String line, int trainNumber, String destination, int track, int delayHour, int delayMinute) {
+    if (departureHour < 0 || departureHour > 24 || departureMinute < 0 || departureMinute > 60) {
+      throw new IllegalArgumentException("Departure Time må være fra og med 0 til 24, og departure minute må være fra og med 0 til 59");
+    }
     departureTime = LocalTime.of(departureHour, departureMinute);
     this.line = line;
     this.trainNumber = trainNumber;
     this.destination = destination;
     this.track = track;
     delay = LocalTime.of(delayHour, delayMinute);
+
   }
 
   public LocalTime getDepartureTime() {
