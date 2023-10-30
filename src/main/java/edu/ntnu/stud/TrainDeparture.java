@@ -53,7 +53,22 @@ public class TrainDeparture {
    */
   public TrainDeparture(int departureHour, int departureMinute, String line, int trainNumber, String destination, int track, int delayHour, int delayMinute) {
     if (departureHour < 0 || departureHour > 24 || departureMinute < 0 || departureMinute > 60) {
-      throw new IllegalArgumentException("Departure Time må være fra og med 0 til 24, og departure minute må være fra og med 0 til 59");
+      throw new IllegalArgumentException("Departure hour must be an integer from and including 0 til 23, and departure minute must be from and including 0 til 59");
+    }
+    if (line == null || line.isBlank()) {
+      throw new IllegalArgumentException("Line can't be zero or blank");
+    }
+    if (trainNumber < 0 || trainNumber > 999) {
+      throw new IllegalArgumentException("Train number must be an integer from and including 0 til 999");
+    }
+    if (destination == null || destination.isBlank()) {
+      throw new IllegalArgumentException("Destination can't be zero or blank");
+    }
+    if (track < 0 || track > 99) {
+      throw new IllegalArgumentException("Track must be an integer from and including 0 til 99");
+    }
+    if (delayHour < 0 || delayHour > 24 || delayMinute < 0 || delayMinute > 60) {
+      throw new IllegalArgumentException("Delay hour must be an integer from and including 0 til 23, and delay minute must be from and including 0 til 59");
     }
     departureTime = LocalTime.of(departureHour, departureMinute);
     this.line = line;
