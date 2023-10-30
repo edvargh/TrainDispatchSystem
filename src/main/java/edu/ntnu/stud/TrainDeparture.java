@@ -4,6 +4,30 @@ import java.time.LocalTime;
 
 /**
  * This class represents a Train Departure from a station.
+ * The class contains departure time, line, train number,
+ * destination, track and delay.
+ *
+ * <p>
+ *   Line and destination are string objects, because they both will contain letters.
+ *   Departure time and delay are LocalTime objects,
+ *   because it is convenient for app functionality. Track is an integer,
+ *   because it will be a whole number.
+ * </p>
+ *
+ * <p>
+ *   The class contains set methods for track and delay. Track should be editable
+ *   because unforeseen things can happen and force the train station
+ *   to make adjustments. Delay should also be editable because
+ *   it can vary.
+ * </p>
+ * <p>
+ *   Departure time does not need a set method, because delay is editable.
+ *   Line, train number and destination do not need a set method either,
+ *   because they will not change.
+ * </p>
+ * <p>
+ *   The class responds to invalid data by throwing IllegalArgumentException.
+ * </p>
  *
  * @author Edvard Harbo
  * @version 0.1
