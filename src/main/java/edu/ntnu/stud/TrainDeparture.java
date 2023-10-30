@@ -2,6 +2,13 @@ package edu.ntnu.stud;
 
 import java.time.LocalTime;
 
+/**
+ * This class represents a Train Departure from a station.
+ *
+ * @author Edvard Harbo
+ * @version 0.1
+ * @since 0.1
+ */
 public class TrainDeparture {
   private final LocalTime departureTime;
   private final String line;
@@ -9,6 +16,17 @@ public class TrainDeparture {
   private final String destination;
   private int track;
   private LocalTime delay;
+
+  /**
+   * @param departureHour the hour of the day the train leaves the station
+   * @param departureMinute the minute of the hour the train leaves the station
+   * @param line the line is the route the train follows
+   * @param trainNumber a unique number representing a train departure within a 24-hour window
+   * @param destination the ending station
+   * @param track the specific track within the station the train departs from
+   * @param delayHour the number of hours the train is delayed
+   * @param delayMinute the number of minutes the train is delayed
+   */
   public TrainDeparture(int departureHour, int departureMinute, String line, int trainNumber, String destination, int track, int delayHour, int delayMinute) {
     departureTime = LocalTime.of(departureHour, departureMinute);
     this.line = line;
@@ -52,6 +70,11 @@ public class TrainDeparture {
 
   @Override
   public String toString() {
-    return "Departure Time: " + departureTime + "\nLine: " + line + "\nTrain Number: " + trainNumber + "\nDestination: " + destination + "\nDelay: " + delay + "\nTrack: " + track + "\n";
+    return "Departure Time: " + departureTime
+        + "\nLine: " + line
+        + "\nTrain Number: " + trainNumber
+        + "\nDestination: " + destination
+        + "\nDelay: " + delay
+        + "\nTrack: " + track + "\n";
   }
 }
