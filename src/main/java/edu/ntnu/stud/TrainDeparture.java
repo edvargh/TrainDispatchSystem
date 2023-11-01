@@ -59,13 +59,13 @@ public class TrainDeparture {
       throw new IllegalArgumentException("Line can't be zero or blank");
     }
     if (trainNumber < 0 || trainNumber > 999) {
-      throw new IllegalArgumentException("Train number must be an integer from and including 0 til 999");
+      throw new IllegalArgumentException("Train number must be an integer from 0 til 999");
     }
     if (destination == null || destination.isBlank()) {
       throw new IllegalArgumentException("Destination can't be zero or blank");
     }
-    if (track < 0 || track > 99) {
-      throw new IllegalArgumentException("Track must be an integer from and including 0 til 99");
+    if (track < 1 || track > 99) {
+      throw new IllegalArgumentException("Track must be an integer from and including 1 til 99");
     }
     if (delayHour < 0 || delayHour > 24 || delayMinute < 0 || delayMinute > 60) {
       throw new IllegalArgumentException("Delay hour must be an integer from and including 0 til 23, and delay minute must be from and including 0 til 59");
@@ -103,11 +103,30 @@ public class TrainDeparture {
     return delay;
   }
 
+
+  /**
+   * This method sets the track of the train departure.
+   * If the track is not between 1 and 99, the method throws IllegalArgumentException.
+   * @param track the specific track within the station the train departs from
+   */
   public void setTrack(int track) {
+    if (track < 1 || track > 99) {
+      throw new IllegalArgumentException("Track must be an integer from and including 1 til 99");
+    }
     this.track = track;
   }
 
+  /**
+   * This method sets the delay of the train departure.
+   * If the delay hour is not between 0 and 23, or the delay minute is not between 0 and 59,
+   * the method throws IllegalArgumentException.
+   * @param delayHour the number of hours the train is delayed
+   * @param delayMinute the number of minutes the train is delayed
+   */
   public void setDelay(int delayHour, int delayMinute) {
+    if (delayHour < 0 || delayHour > 24 || delayMinute < 0 || delayMinute > 60) {
+      throw new IllegalArgumentException("Delay hour must be an integer from and including 0 til 23, and delay minute must be from and including 0 til 59");
+    }
     delay = LocalTime.of(delayHour, delayMinute);
   }
 
