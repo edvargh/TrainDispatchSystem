@@ -232,6 +232,10 @@ public class TrainDeparture {
     return delay;
   }
 
+  public LocalTime getDepartureTimePlusDelay() {
+    return departureTime.plusHours(delay.getHour()).plusMinutes(delay.getMinute());
+  }
+
 
   /**
    * This method sets the track of the train departure.
