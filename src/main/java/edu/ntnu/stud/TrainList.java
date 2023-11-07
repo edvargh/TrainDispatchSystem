@@ -1,6 +1,9 @@
 package edu.ntnu.stud;
 
+import java.time.LocalTime;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 
 public class TrainList {
   private ArrayList<TrainDeparture> trainList;
@@ -107,5 +110,39 @@ public class TrainList {
     }
     TrainDeparture train = new TrainDeparture(departureHour, departureMinute, line, trainNumber, destination);
     trainList.add(train);
+  }
+
+  public void findTrainWithTrainNumber(int trainNumber) {
+    for (TrainDeparture train : trainList) {
+      if (train.getTrainNumber() == trainNumber) {
+        System.out.println(train);
+      }
+    }
+  }
+
+  public void findTrainsWithDestination(String destination) {
+    for (TrainDeparture train : trainList) {
+      if (train.getDestination().equals(destination)) {
+        System.out.println(train);
+      }
+    }
+  }
+
+  public void removeTrainsAlreadyDeparted(LocalTime time) {
+    for (TrainDeparture train : trainList) {
+      if (train.getDepartureTimePlusDelay().isBefore(time)) {
+        trainList.remove(train);
+      }
+    }
+  }
+
+  public ArrayList<TrainDeparture> sortedTrainListBasedOnDepartureTime() {
+    Collections.sort(trainList, new Comparator<TrainDeparture>() {
+      @Override
+      public int compare(TrainDeparture o1, TrainDeparture o2) {
+        return o1.getDepartureTime().compareTo(o2.getDepartureTime());
+      }
+    });
+    return trainList;
   }
 }
