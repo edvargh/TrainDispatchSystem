@@ -15,7 +15,7 @@ import java.time.LocalTime;
  * </p>
  *
  * <p>
- *   The class contains set methods for track and delay. Track should be editable
+ *   The class provides set methods for track and delay. Track should be editable
  *   because unforeseen things can happen and force the train station
  *   to make adjustments. Delay should also be editable because
  *   it can vary.
