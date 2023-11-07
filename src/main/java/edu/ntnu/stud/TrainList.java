@@ -90,7 +90,7 @@ public class TrainList {
     trainList.add(train);
   }
 
-  public void addTrainDepartureWithoutTrackAndDelay(int departureHour, int departureMinute, String line, int trainNumber, String destination) {
+  public void addTrainDepartureWithoutDelayAndTrack(int departureHour, int departureMinute, String line, int trainNumber, String destination) {
     for (TrainDeparture train : trainList) {
       if (train.getTrainNumber() == trainNumber) {
         throw new IllegalArgumentException("Train number already exists");
@@ -112,31 +112,36 @@ public class TrainList {
     trainList.add(train);
   }
 
-  public void findTrainWithTrainNumber(int trainNumber) {
+  public TrainDeparture findTrainWithTrainNumber(int trainNumber) {
     for (TrainDeparture train : trainList) {
       if (train.getTrainNumber() == trainNumber) {
-        System.out.println(train);
+        return train;
       }
     }
+    return null;
   }
 
-  public void findTrainsWithDestination(String destination) {
+  public ArrayList<TrainDeparture> findTrainsWithDestination(String destination) {
+    ArrayList<TrainDeparture> trainsWithDestination = new ArrayList<TrainDeparture>();
     for (TrainDeparture train : trainList) {
       if (train.getDestination().equals(destination)) {
-        System.out.println(train);
+        trainsWithDestination.add(train);
       }
     }
+    return trainsWithDestination;
   }
 
-  public void removeTrainsAlreadyDeparted(LocalTime time) {
+  public void removeTrainsAlreadyDeparted(int currentHour, int currentMinute) {
+    ArrayList<TrainDeparture> trainsToRemove = new ArrayList<TrainDeparture>();
     for (TrainDeparture train : trainList) {
-      if (train.getDepartureTimePlusDelay().isBefore(time)) {
-        trainList.remove(train);
+      if (train.getDepartureTimePlusDelay().isBefore(LocalTime.of(currentHour, currentMinute))) {
+        trainsToRemove.add(train);
       }
     }
+    trainList.removeAll(trainsToRemove);
   }
 
-  public ArrayList<TrainDeparture> sortedTrainListBasedOnDepartureTime() {
+  public ArrayList<TrainDeparture> sortTrainListBasedOnDepartureTime() {
     Collections.sort(trainList, new Comparator<TrainDeparture>() {
       @Override
       public int compare(TrainDeparture o1, TrainDeparture o2) {
@@ -144,5 +149,18 @@ public class TrainList {
       }
     });
     return trainList;
+  }
+
+
+  public void printTrainList() {
+    for (TrainDeparture train : trainList) {
+      System.out.println(train);
+    }
+  }
+
+  public static void printArrayListOfTrainDepartureObjects(ArrayList<TrainDeparture> listOfTrains) {
+    for (TrainDeparture train : listOfTrains) {
+      System.out.println(train);
+    }
   }
 }
