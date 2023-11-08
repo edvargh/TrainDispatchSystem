@@ -201,6 +201,9 @@ public class TrainList {
    * @return the train departure object with the given train number, or null if no such train exists
    */
   public TrainDeparture findTrainWithTrainNumber(int trainNumber) {
+    if (trainNumber < 0 || trainNumber > 999) {
+      throw new IllegalArgumentException("Train number must be an integer between 0 and 999");
+    }
     for (TrainDeparture train : trainList) {
       if (train.getTrainNumber() == trainNumber) {
         return train;
@@ -216,6 +219,9 @@ public class TrainList {
    * @return an ArrayList of train departure objects with the given destination
    */
   public ArrayList<TrainDeparture> findTrainsWithDestination(String destination) {
+    if (destination == null || destination.isBlank()) {
+      throw new IllegalArgumentException("Destination can't be zero or blank");
+    }
     ArrayList<TrainDeparture> trainsWithDestination = new ArrayList<TrainDeparture>();
     for (TrainDeparture train : trainList) {
       if (train.getDestination().equals(destination)) {
@@ -232,6 +238,9 @@ public class TrainList {
    * @param currentMinute the current minute of the hour
    */
   public void removeTrainsAlreadyDeparted(int currentHour, int currentMinute) {
+    if (currentHour < 0 || currentHour > 23 || currentMinute < 0 || currentMinute > 59) {
+      throw new IllegalArgumentException("Current hour must be an integer between 0 and 23, and current minute must be an integer between 0 and 59");
+    }
     ArrayList<TrainDeparture> trainsToRemove = new ArrayList<TrainDeparture>();
     for (TrainDeparture train : trainList) {
       if (train.getDepartureTimePlusDelay().isBefore(LocalTime.of(currentHour, currentMinute))) {

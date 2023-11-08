@@ -5,7 +5,10 @@ import org.junit.jupiter.api.Test;
 public class TrainDepartureNegativeTest {
 
 
-  //Main Constructor
+  /**
+   * Main Constructor
+   */
+
   @Test
   public void invalidDepartureHourTest() {
     try {
@@ -79,7 +82,9 @@ public class TrainDepartureNegativeTest {
   }
 
 
-  //Constructor without delay
+  /**
+   * Constructor without delay
+   */
   @Test
   public void invalidDepartureHourConstructorWithoutDelayTest() {
     try {
@@ -135,7 +140,10 @@ public class TrainDepartureNegativeTest {
   }
 
 
-  //Constructor without track
+  /**
+   * Constructor without track
+   */
+
   @Test
   public void invalidDepartureHourConstructorWithoutTrackTest() {
     try {
@@ -199,8 +207,9 @@ public class TrainDepartureNegativeTest {
     }
   }
 
-
-  //Constructor without track and delay
+  /**
+   * Constructor without track and delay
+   */
   @Test
   public void invalidDepartureConstructorWithoutTrackAndDelayHourTest() {
     try {
@@ -247,7 +256,9 @@ public class TrainDepartureNegativeTest {
   }
 
 
-    //Setters
+  /**
+   * Setters
+   */
 
   @Test
   public void invalidSetTrackTest() {
