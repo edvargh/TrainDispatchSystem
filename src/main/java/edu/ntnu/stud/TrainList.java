@@ -277,15 +277,4 @@ public class TrainList {
       System.out.println(train);
     }
   }
-
-  /**
-   * Prints an ArrayList of TrainDeparture objects.
-   *
-   * @param listOfTrains the ArrayList of TrainDeparture objects to print
-   */
-  public static void printArrayListOfTrainDepartureObjects(ArrayList<TrainDeparture> listOfTrains) {
-    for (TrainDeparture train : listOfTrains) {
-      System.out.println(train);
-    }
-  }
 }
