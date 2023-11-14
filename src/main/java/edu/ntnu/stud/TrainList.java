@@ -26,6 +26,10 @@ public class TrainList {
     trainList = new ArrayList<TrainDeparture>();
   }
 
+  public ArrayList<TrainDeparture> getTrainList() {
+    return trainList;
+  }
+
   /**
    * Adds a train departure to the list.
    *
