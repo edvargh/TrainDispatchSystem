@@ -2,8 +2,8 @@ package edu.ntnu.stud;
 
 import java.time.LocalTime;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Comparator;
+
 
 /**
  * This class represents a list of train departures.
@@ -12,18 +12,17 @@ import java.util.Comparator;
  * finding train departures in the list, and printing the list.
  * The class also provides methods for removing train departures that
  * have already departed, and sorting the list based on departure time.
- * The class also provides a method for printing an ArrayList of
- * TrainDeparture objects.
  *
  * @author Edvard Harbo
+ *
  * @version 0.2
  * @since 0.2
  */
 public class TrainList {
-  private ArrayList<TrainDeparture> trainList;
+  private final ArrayList<TrainDeparture> trainList;
 
   public TrainList() {
-    trainList = new ArrayList<TrainDeparture>();
+    trainList = new ArrayList<>();
   }
 
   public ArrayList<TrainDeparture> getTrainList() {
@@ -50,14 +49,17 @@ public class TrainList {
    * @throws IllegalArgumentException if delayHour is not between 0 and 23,
    *     or delayMinute is not between 0 and 59
    */
-  public void addTrainDeparture(int departureHour, int departureMinute, String line, int trainNumber, String destination, int track, int delayHour, int delayMinute) {
+  public void addTrainDeparture(int departureHour, int departureMinute, String line,
+                                int trainNumber, String destination, int track,
+                                int delayHour, int delayMinute) {
     for (TrainDeparture train : trainList) {
       if (train.getTrainNumber() == trainNumber) {
         throw new IllegalArgumentException("Train number already exists");
       }
     }
     if (departureHour < 0 || departureHour > 23 || departureMinute < 0 || departureMinute > 59) {
-      throw new IllegalArgumentException("Departure hour must be an integer between 0 and 23, and departure minute must be an integer between 0 and 59");
+      throw new IllegalArgumentException("Departure hour must be an integer between 0 and 23,"
+          + " and departure minute must be an integer between 0 and 59");
     }
     if (line == null || line.isBlank()) {
       throw new IllegalArgumentException("Line can't be zero or blank");
@@ -72,9 +74,11 @@ public class TrainList {
       throw new IllegalArgumentException("Track must be an integer between 1 and 99");
     }
     if (delayHour < 0 || delayHour > 23 || delayMinute < 0 || delayMinute > 59) {
-      throw new IllegalArgumentException("Delay hour must be an integer between 0 and 23, and delay minute must be an integer between 0 and 59");
+      throw new IllegalArgumentException("Delay hour must be an integer between 0 and 23,"
+          + " and delay minute must be an integer between 0 and 59");
     }
-    TrainDeparture train = new TrainDeparture(departureHour, departureMinute, line, trainNumber, destination, track, delayHour, delayMinute);
+    TrainDeparture train = new TrainDeparture(departureHour, departureMinute, line,
+        trainNumber, destination, track, delayHour, delayMinute);
     trainList.add(train);
   }
 
@@ -94,14 +98,16 @@ public class TrainList {
    * @throws IllegalArgumentException if destination is null or blank
    * @throws IllegalArgumentException if track is not between 1 and 99
    */
-  public void addTrainDepartureWithoutDelay(int departureHour, int departureMinute, String line, int trainNumber, String destination, int track) {
+  public void addTrainDepartureWithoutDelay(int departureHour, int departureMinute, String line,
+                                            int trainNumber, String destination, int track) {
     for (TrainDeparture train : trainList) {
       if (train.getTrainNumber() == trainNumber) {
         throw new IllegalArgumentException("Train number already exists");
       }
     }
     if (departureHour < 0 || departureHour > 23 || departureMinute < 0 || departureMinute > 59) {
-      throw new IllegalArgumentException("Departure hour must be an integer between 0 and 23, and departure minute must be an integer between 0 and 59");
+      throw new IllegalArgumentException("Departure hour must be an integer between 0 and 23,"
+          + " and departure minute must be an integer between 0 and 59");
     }
     if (line == null || line.isBlank()) {
       throw new IllegalArgumentException("Line can't be zero or blank");
@@ -115,7 +121,8 @@ public class TrainList {
     if (track < 1 || track > 99) {
       throw new IllegalArgumentException("Track must be an integer between 1 and 99");
     }
-    TrainDeparture train = new TrainDeparture(departureHour, departureMinute, line, trainNumber, destination, track);
+    TrainDeparture train = new TrainDeparture(departureHour, departureMinute, line,
+        trainNumber, destination, track);
     trainList.add(train);
   }
 
@@ -137,14 +144,17 @@ public class TrainList {
    * @throws IllegalArgumentException if delayHour is not between 0 and 23,
    *     or delayMinute is not between 0 and 59
    */
-  public void addTrainDepartureWithoutTrack(int departureHour, int departureMinute, String line, int trainNumber, String destination, int delayHour, int delayMinute) {
+  public void addTrainDepartureWithoutTrack(int departureHour, int departureMinute, String line,
+                                            int trainNumber, String destination, int delayHour,
+                                            int delayMinute) {
     for (TrainDeparture train : trainList) {
       if (train.getTrainNumber() == trainNumber) {
         throw new IllegalArgumentException("Train number already exists");
       }
     }
     if (departureHour < 0 || departureHour > 23 || departureMinute < 0 || departureMinute > 59) {
-      throw new IllegalArgumentException("Departure hour must be an integer between 0 and 23, and departure minute must be an integer between 0 and 59");
+      throw new IllegalArgumentException("Departure hour must be an integer between 0 and 23,"
+          + " and departure minute must be an integer between 0 and 59");
     }
     if (line == null || line.isBlank()) {
       throw new IllegalArgumentException("Line can't be zero or blank");
@@ -156,9 +166,11 @@ public class TrainList {
       throw new IllegalArgumentException("Destination can't be zero or blank");
     }
     if (delayHour < 0 || delayHour > 23 || delayMinute < 0 || delayMinute > 59) {
-      throw new IllegalArgumentException("Delay hour must be an integer between 0 and 23, and delay minute must be an integer between 0 and 59");
+      throw new IllegalArgumentException("Delay hour must be an integer between 0 and 23,"
+          + " and delay minute must be an integer between 0 and 59");
     }
-    TrainDeparture train = new TrainDeparture(departureHour, departureMinute, line, trainNumber, destination, delayHour, delayMinute);
+    TrainDeparture train = new TrainDeparture(departureHour, departureMinute, line,
+        trainNumber, destination, delayHour, delayMinute);
     trainList.add(train);
   }
 
@@ -176,14 +188,17 @@ public class TrainList {
    * @throws IllegalArgumentException if trainNumber is not between 0 and 999
    * @throws IllegalArgumentException if destination is null or blank
    */
-  public void addTrainDepartureWithoutDelayAndTrack(int departureHour, int departureMinute, String line, int trainNumber, String destination) {
+  public void addTrainDepartureWithoutDelayAndTrack(int departureHour, int departureMinute,
+                                                    String line, int trainNumber,
+                                                    String destination) {
     for (TrainDeparture train : trainList) {
       if (train.getTrainNumber() == trainNumber) {
         throw new IllegalArgumentException("Train number already exists");
       }
     }
     if (departureHour < 0 || departureHour > 23 || departureMinute < 0 || departureMinute > 59) {
-      throw new IllegalArgumentException("Departure hour must be an integer between 0 and 23, and departure minute must be an integer between 0 and 59");
+      throw new IllegalArgumentException("Departure hour must be an integer between 0 and 23,"
+          + " and departure minute must be an integer between 0 and 59");
     }
     if (line == null || line.isBlank()) {
       throw new IllegalArgumentException("Line can't be zero or blank");
@@ -194,7 +209,8 @@ public class TrainList {
     if (destination == null || destination.isBlank()) {
       throw new IllegalArgumentException("Destination can't be zero or blank");
     }
-    TrainDeparture train = new TrainDeparture(departureHour, departureMinute, line, trainNumber, destination);
+    TrainDeparture train = new TrainDeparture(departureHour, departureMinute, line,
+        trainNumber, destination);
     trainList.add(train);
   }
 
@@ -226,7 +242,7 @@ public class TrainList {
     if (destination == null || destination.isBlank()) {
       throw new IllegalArgumentException("Destination can't be zero or blank");
     }
-    ArrayList<TrainDeparture> trainsWithDestination = new ArrayList<TrainDeparture>();
+    ArrayList<TrainDeparture> trainsWithDestination = new ArrayList<>();
     for (TrainDeparture train : trainList) {
       if (train.getDestination().equals(destination)) {
         trainsWithDestination.add(train);
@@ -243,9 +259,10 @@ public class TrainList {
    */
   public void removeTrainsAlreadyDeparted(int currentHour, int currentMinute) {
     if (currentHour < 0 || currentHour > 23 || currentMinute < 0 || currentMinute > 59) {
-      throw new IllegalArgumentException("Current hour must be an integer between 0 and 23, and current minute must be an integer between 0 and 59");
+      throw new IllegalArgumentException("Current hour must be an integer between 0 and 23,"
+          + " and current minute must be an integer between 0 and 59");
     }
-    ArrayList<TrainDeparture> trainsToRemove = new ArrayList<TrainDeparture>();
+    ArrayList<TrainDeparture> trainsToRemove = new ArrayList<>();
     for (TrainDeparture train : trainList) {
       if (train.getDepartureTimePlusDelay().isBefore(LocalTime.of(currentHour, currentMinute))) {
         trainsToRemove.add(train);
@@ -260,12 +277,7 @@ public class TrainList {
    * @return the sorted list
    */
   public ArrayList<TrainDeparture> sortTrainListBasedOnDepartureTime() {
-    Collections.sort(trainList, new Comparator<TrainDeparture>() {
-      @Override
-      public int compare(TrainDeparture o1, TrainDeparture o2) {
-        return o1.getDepartureTime().compareTo(o2.getDepartureTime());
-      }
-    });
+    trainList.sort(Comparator.comparing(TrainDeparture::getDepartureTime));
     return trainList;
   }
 

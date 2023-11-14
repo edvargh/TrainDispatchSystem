@@ -64,7 +64,8 @@ public class TrainDeparture {
   public TrainDeparture(int departureHour, int departureMinute, String line, int trainNumber,
                         String destination, int track, int delayHour, int delayMinute) {
     if (departureHour < 0 || departureHour > 23 || departureMinute < 0 || departureMinute > 59) {
-      throw new IllegalArgumentException("Departure hour must be an integer between 0 and 23, and departure minute must be an integer between 0 and 59");
+      throw new IllegalArgumentException("Departure hour must be an integer between 0 and 23,"
+          + " and departure minute must be an integer between 0 and 59");
     }
     if (line == null || line.isBlank()) {
       throw new IllegalArgumentException("Line can't be zero or blank");
@@ -79,7 +80,8 @@ public class TrainDeparture {
       throw new IllegalArgumentException("Track must be an integer between 1 and 99");
     }
     if (delayHour < 0 || delayHour > 23 || delayMinute < 0 || delayMinute > 59) {
-      throw new IllegalArgumentException("Delay hour must be an integer between 0 and 23, and delay minute must be an integer between 0 and 59");
+      throw new IllegalArgumentException("Delay hour must be an integer between 0 and 23,"
+          + " and delay minute must be an integer between 0 and 59");
     }
     departureTime = LocalTime.of(departureHour, departureMinute);
     this.line = line;
@@ -108,7 +110,8 @@ public class TrainDeparture {
   public TrainDeparture(int departureHour, int departureMinute, String line, int trainNumber,
                         String destination, int track) {
     if (departureHour < 0 || departureHour > 23 || departureMinute < 0 || departureMinute > 59) {
-      throw new IllegalArgumentException("Departure hour must be an integer between 0 and 23, and departure minute must be an integer between 0 and 59");
+      throw new IllegalArgumentException("Departure hour must be an integer between 0 and 23,"
+          + " and departure minute must be an integer between 0 and 59");
     }
     if (line == null || line.isBlank()) {
       throw new IllegalArgumentException("Line can't be zero or blank");
@@ -151,7 +154,8 @@ public class TrainDeparture {
   public TrainDeparture(int departureHour, int departureMinute, String line, int trainNumber,
                         String destination, int delayHour, int delayMinute) {
     if (departureHour < 0 || departureHour > 23 || departureMinute < 0 || departureMinute > 59) {
-      throw new IllegalArgumentException("Departure hour must be an integer between 0 and 23, and departure minute must be an integer between 0 and 59");
+      throw new IllegalArgumentException("Departure hour must be an integer between 0 and 23,"
+          + " and departure minute must be an integer between 0 and 59");
     }
     if (line == null || line.isBlank()) {
       throw new IllegalArgumentException("Line can't be zero or blank");
@@ -163,7 +167,8 @@ public class TrainDeparture {
       throw new IllegalArgumentException("Destination can't be zero or blank");
     }
     if (delayHour < 0 || delayHour > 23 || delayMinute < 0 || delayMinute > 59) {
-      throw new IllegalArgumentException("Delay hour must be an integer between 0 and 23, and delay minute must be between 0 and 59");
+      throw new IllegalArgumentException("Delay hour must be an integer between 0 and 23, "
+          + "and delay minute must be between 0 and 59");
     }
     departureTime = LocalTime.of(departureHour, departureMinute);
     this.line = line;
@@ -175,6 +180,7 @@ public class TrainDeparture {
 
   /**Constructor for TrainDeparture containing departure time, line,
    * train number, destination, track and delay.
+   *
    * @param departureHour the hour of the day the train leaves the station
    * @param departureMinute the minute of the hour the train leaves the station
    * @param line the line is the route the train follows
@@ -189,7 +195,8 @@ public class TrainDeparture {
   public TrainDeparture(int departureHour, int departureMinute, String line,
                         int trainNumber, String destination) {
     if (departureHour < 0 || departureHour > 23 || departureMinute < 0 || departureMinute > 59) {
-      throw new IllegalArgumentException("Departure hour must be an integer between 0 and 23, and departure minute must be an integer between 0 and 59");
+      throw new IllegalArgumentException("Departure hour must be an integer between 0 and 23, "
+          + "and departure minute must be an integer between 0 and 59");
     }
     if (line == null || line.isBlank()) {
       throw new IllegalArgumentException("Line can't be zero or blank");
@@ -254,23 +261,44 @@ public class TrainDeparture {
    * This method sets the delay of the train departure.
    * If the delay hour is not between 0 and 23, or the delay minute is not between 0 and 59,
    * the method throws IllegalArgumentException.
+   *
    * @param delayHour the number of hours the train is delayed
    * @param delayMinute the number of minutes the train is delayed
    */
   public void setDelay(int delayHour, int delayMinute) {
     if (delayHour < 0 || delayHour > 23 || delayMinute < 0 || delayMinute > 59) {
-      throw new IllegalArgumentException("Delay hour must be an integer between 0 and 23, and delay minute must an integer between 0 and 59");
+      throw new IllegalArgumentException("Delay hour must be an integer between 0 and 23, "
+          + "and delay minute must an integer between 0 and 59");
     }
     delay = LocalTime.of(delayHour, delayMinute);
   }
 
   @Override
   public String toString() {
-    return "Departure Time: " + departureTime
-        + "\nLine: " + line
-        + "\nTrain Number: " + trainNumber
-        + "\nDestination: " + destination
-        + "\nDelay: " + delay
-        + "\nTrack: " + track + "\n";
+    if (track == -1 && delay.getHour() == 0 && delay.getMinute() == 0) {
+      return "Departure Time: " + departureTime
+          + "\nLine: " + line
+          + "\nTrain Number: " + trainNumber
+          + "\nDestination: " + destination + "\n";
+    } else if (track == -1) {
+      return "Departure Time: " + departureTime
+          + "\nLine: " + line
+          + "\nTrain Number: " + trainNumber
+          + "\nDestination: " + destination
+          + "\nDelay: " + delay + "\n";
+    } else if (delay.getHour() == 0 && delay.getMinute() == 0) {
+      return "Departure Time: " + departureTime
+          + "\nLine: " + line
+          + "\nTrain Number: " + trainNumber
+          + "\nDestination: " + destination
+          + "\nTrack: " + track + "\n";
+    } else {
+      return "Departure Time: " + departureTime
+          + "\nLine: " + line
+          + "\nTrain Number: " + trainNumber
+          + "\nDestination: " + destination
+          + "\nDelay: " + delay
+          + "\nTrack: " + track + "\n";
+    }
   }
 }

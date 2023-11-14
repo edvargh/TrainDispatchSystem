@@ -1,20 +1,46 @@
 package edu.ntnu.stud;
 
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.InputMismatchException;
-import java.util.Objects;
 import java.util.Scanner;
 
+/**
+ * This class represents the user interface for the train dispatch application.
+ * It is responsible for all user interaction.
+ * It is also responsible for creating and maintaining the train list.
+ * The class responds to invalid data by throwing an InputMismatchException.
+ * author @Edvard Harbo
+ *
+ * @version 0.3
+since 0.3
+ */
 public class UserInterface {
   private TrainList trainList;
+  private LocalTime currentTime;
 
+  /**
+   * Initializes the user interface.
+   * Creates a train list with some train departures.
+   * The current time is set to 00:00.
+   *
+   */
   public void init() {
+    currentTime = LocalTime.of(0, 0);
     trainList = new TrainList();
-    trainList.addTrainDeparture(13, 0, "F4", 102, "Trondheim", 1, 0, 5);
-    trainList.addTrainDeparture(12, 5, "L2", 101, "Bergen", 2, 0, 10);
-    trainList.addTrainDeparture(14, 0, "L2", 103, "Ål", 3, 0, 15);
+    trainList.addTrainDepartureWithoutDelayAndTrack(13, 0, "F4", 102, "Bergen");
+    trainList.addTrainDepartureWithoutDelay(12, 5, "L2", 101, "Bergen", 2);
+    trainList.addTrainDepartureWithoutTrack(14, 0, "L2", 103, "Ål", 0, 15);
+    trainList.addTrainDeparture(15, 0, "F4", 104, "Bergen", 1, 0, 15);
   }
 
+  /**
+   * Starts the user interface.
+   * The user interface is controlled by a while loop.
+   * The user is presented with a menu.
+   * The user can choose an option from the menu.
+   * The user can choose to exit the program.
+   */
   public void start() {
     System.out.println("Welcome to the Train Dispatch App!" + "\n");
 
@@ -23,6 +49,12 @@ public class UserInterface {
     }
   }
 
+  /**
+   * Shows the menu.
+   * The user is presented with a menu.
+   * The user can choose an option from the menu.
+   * The user can choose to exit the program.
+   */
   public void showMenu() {
     System.out.println("""
         
@@ -42,9 +74,13 @@ public class UserInterface {
     switch (choice) {
 
       case 1:
-        trainList.sortTrainListBasedOnDepartureTime();
-        for (TrainDeparture trainDeparture : trainList.getTrainList()) {
-          System.out.println(trainDeparture);
+        if (trainList.getTrainList().isEmpty()) {
+          System.out.println("No trains found");
+        } else {
+          trainList.sortTrainListBasedOnDepartureTime();
+          for (TrainDeparture trainDeparture : trainList.getTrainList()) {
+            System.out.println(trainDeparture);
+          }
         }
         break;
 
@@ -115,6 +151,12 @@ public class UserInterface {
             try {
               trainNumber = sc.nextInt();
               if (trainNumber >= 0 && trainNumber <= 999) {
+                for (TrainDeparture trainDeparture : trainList.getTrainList()) {
+                  if (trainDeparture.getTrainNumber() == trainNumber) {
+                    System.out.println("Train already exists");
+                    return;
+                  }
+                }
                 break;
               } else {
                 System.out.println("Invalid input. Enter an integer between 0 and 999");
@@ -212,6 +254,12 @@ public class UserInterface {
             try {
               trainNumber = sc.nextInt();
               if (trainNumber >= 0 && trainNumber <= 999) {
+                for (TrainDeparture trainDeparture : trainList.getTrainList()) {
+                  if (trainDeparture.getTrainNumber() == trainNumber) {
+                    System.out.println("Train already exists");
+                    return;
+                  }
+                }
                 break;
               } else {
                 System.out.println("Invalid input. Enter an integer between 0 and 999");
@@ -291,6 +339,12 @@ public class UserInterface {
             try {
               trainNumber = sc.nextInt();
               if (trainNumber >= 0 && trainNumber <= 999) {
+                for (TrainDeparture trainDeparture : trainList.getTrainList()) {
+                  if (trainDeparture.getTrainNumber() == trainNumber) {
+                    System.out.println("Train already exists");
+                    return;
+                  }
+                }
                 break;
               } else {
                 System.out.println("Invalid input. Enter an integer between 0 and 999");
@@ -372,6 +426,12 @@ public class UserInterface {
             try {
               trainNumber = sc.nextInt();
               if (trainNumber >= 0 && trainNumber <= 999) {
+                for (TrainDeparture trainDeparture : trainList.getTrainList()) {
+                  if (trainDeparture.getTrainNumber() == trainNumber) {
+                    System.out.println("Train already exists");
+                    return;
+                  }
+                }
                 break;
               } else {
                 System.out.println("Invalid input. Enter an integer between 0 and 999");
@@ -418,7 +478,8 @@ public class UserInterface {
                 track = sc.nextInt();
                 if (track >= 0 && track <= 99) {
                   traindeparture.setTrack(track);
-                  System.out.println("Train " + trainNumber + " has been assigned to track " + track + ".");
+                  System.out.println("Track " + track + " has been assigned to train "
+                      + trainNumber + ".");
                   trainFound = true;
                   break;
                 } else {
@@ -464,7 +525,8 @@ public class UserInterface {
                 delay = sc.nextInt();
                 if (delay >= 0 && delay <= 1439) {
                   traindeparture.setDelay(delay / 60, delay % 60);
-                  System.out.println("Delay is set to " + delay / 60 + " hours and " + delay % 60 + " minutes on train " + trainNumber2 + ".");
+                  System.out.println("Delay is set to " + LocalTime.of(delay / 60, delay % 60)
+                      + " on train " + trainNumber2 + ".");
                   trainFound2 = true;
                   break;
                 } else {
@@ -515,7 +577,8 @@ public class UserInterface {
       case 6:
         System.out.println("Please enter the destination:");
         String destination = sc.next();
-        ArrayList<TrainDeparture> trainsWithDestination = trainList.findTrainsWithDestination(destination);
+        ArrayList<TrainDeparture> trainsWithDestination =
+            trainList.findTrainsWithDestination(destination);
         if (trainsWithDestination.isEmpty()) {
           System.out.println("No trains found");
         } else {
@@ -557,10 +620,16 @@ public class UserInterface {
             sc.next();
           }
         }
-
-        trainList.removeTrainsAlreadyDeparted(currentHour, currentMinute);
-        System.out.println("The current time is now " + currentHour + ":" + currentMinute);
+        LocalTime enteredTime = LocalTime.of(currentHour, currentMinute);
+        if (enteredTime.isBefore(currentTime)) {
+          System.out.println("The selected time can't be earlier than the current time");
+        } else {
+          trainList.removeTrainsAlreadyDeparted(currentHour, currentMinute);
+          currentTime = LocalTime.of(currentHour, currentMinute);
+          System.out.println("The current time is now " + currentTime + ".");
+        }
         break;
+
 
       case 8:
         System.out.println("Thank you for using the Train Dispatch App!");
