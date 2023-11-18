@@ -69,7 +69,23 @@ public class UserInterface {
         8. Exit the program
         """);
     Scanner sc = new Scanner(System.in);
-    int choice = sc.nextInt();
+    int choice;
+
+    while (true) {
+      try {
+        choice = sc.nextInt();
+        if (choice >= 1 && choice <= 8) {
+          break;
+        } else {
+          System.out.println("Invalid input. Enter an integer between 1 and 8");
+        }
+      } catch (InputMismatchException e) {
+        System.out.println("Invalid input. Enter an integer between 1 and 8");
+        sc.next();
+      }
+
+    }
+
 
     switch (choice) {
 
@@ -207,7 +223,7 @@ public class UserInterface {
 
           trainList.addTrainDeparture(departureHour, departureMinute, line, trainNumber,
               destination, track, delayHour, delayMinute);
-          System.out.println("Train" + trainNumber + " has been added to the train list.");
+          System.out.println("Train " + trainNumber + " has been added to the train list.");
         }
 
         if (trackAssigned.equals("y") && delayed.equals("n")) {
@@ -292,7 +308,7 @@ public class UserInterface {
 
           trainList.addTrainDepartureWithoutDelay(departureHour, departureMinute, line,
               trainNumber, destination, track);
-          System.out.println("Train" + trainNumber + " has been added to the train list.");
+          System.out.println("Train " + trainNumber + " has been added to the train list.");
         }
 
         if (trackAssigned.equals("n") && delayed.equals("y")) {
@@ -379,7 +395,7 @@ public class UserInterface {
 
           trainList.addTrainDepartureWithoutTrack(departureHour, departureMinute, line, trainNumber,
               destination, delayHour, delayMinute);
-          System.out.println("Train" + trainNumber + " has been added to the train list.");
+          System.out.println("Train " + trainNumber + " has been added to the train list.");
         }
 
         if (trackAssigned.equals("n") && delayed.equals("n")) {
@@ -447,7 +463,7 @@ public class UserInterface {
           destination = sc.next();
           trainList.addTrainDepartureWithoutDelayAndTrack(departureHour, departureMinute, line,
               trainNumber, destination);
-          System.out.println("Train" + trainNumber + " has been added to the train list.");
+          System.out.println("Train " + trainNumber + " has been added to the train list.");
         }
         break;
 
