@@ -40,43 +40,24 @@ public class TrainList {
    * @param track the specific track within the station the train departs from
    * @param delayHour the number of hours the train is delayed
    * @param delayMinute the number of minutes the train is delayed
-   * @throws IllegalArgumentException if departureHour is not between 0 and 23,
-   *     or departureMinute is not between 0 and 59
-   * @throws IllegalArgumentException if line is null or blank
-   * @throws IllegalArgumentException if trainNumber is not between 0 and 999
-   * @throws IllegalArgumentException if destination is null or blank
-   * @throws IllegalArgumentException if track is not between 1 and 99
-   * @throws IllegalArgumentException if delayHour is not between 0 and 23,
-   *     or delayMinute is not between 0 and 59
    */
   public void addTrainDeparture(int departureHour, int departureMinute, String line,
                                 int trainNumber, String destination, int track,
                                 int delayHour, int delayMinute) {
+
     for (TrainDeparture train : trainList) {
       if (train.getTrainNumber() == trainNumber) {
         throw new IllegalArgumentException("Train number already exists");
       }
     }
-    if (departureHour < 0 || departureHour > 23 || departureMinute < 0 || departureMinute > 59) {
-      throw new IllegalArgumentException("Departure hour must be an integer between 0 and 23,"
-          + " and departure minute must be an integer between 0 and 59");
-    }
-    if (line == null || line.isBlank()) {
-      throw new IllegalArgumentException("Line can't be zero or blank");
-    }
-    if (trainNumber < 0 || trainNumber > 999) {
-      throw new IllegalArgumentException("Train number must be an integer between 0 and 999");
-    }
-    if (destination == null || destination.isBlank()) {
-      throw new IllegalArgumentException("Destination can't be zero or blank");
-    }
-    if (track < 1 || track > 99) {
-      throw new IllegalArgumentException("Track must be an integer between 1 and 99");
-    }
-    if (delayHour < 0 || delayHour > 23 || delayMinute < 0 || delayMinute > 59) {
-      throw new IllegalArgumentException("Delay hour must be an integer between 0 and 23,"
-          + " and delay minute must be an integer between 0 and 59");
-    }
+
+    validateDepartureTime(departureHour, departureMinute);
+    validateLine(line);
+    validateTrainNumber(trainNumber);
+    validateDestination(destination);
+    validateTrack(track);
+    validateDelay(delayHour, delayMinute);
+
     TrainDeparture train = new TrainDeparture(departureHour, departureMinute, line,
         trainNumber, destination, track, delayHour, delayMinute);
     trainList.add(train);
@@ -91,12 +72,6 @@ public class TrainList {
    * @param trainNumber a unique number representing a train departure within a 24-hour window
    * @param destination the ending station
    * @param track the specific track within the station the train departs from
-   * @throws IllegalArgumentException if departureHour is not between 0 and 23,
-   *     or departureMinute is not between 0 and 59
-   * @throws IllegalArgumentException if line is null or blank
-   * @throws IllegalArgumentException if trainNumber is not between 0 and 999
-   * @throws IllegalArgumentException if destination is null or blank
-   * @throws IllegalArgumentException if track is not between 1 and 99
    */
   public void addTrainDepartureWithoutDelay(int departureHour, int departureMinute, String line,
                                             int trainNumber, String destination, int track) {
@@ -105,22 +80,13 @@ public class TrainList {
         throw new IllegalArgumentException("Train number already exists");
       }
     }
-    if (departureHour < 0 || departureHour > 23 || departureMinute < 0 || departureMinute > 59) {
-      throw new IllegalArgumentException("Departure hour must be an integer between 0 and 23,"
-          + " and departure minute must be an integer between 0 and 59");
-    }
-    if (line == null || line.isBlank()) {
-      throw new IllegalArgumentException("Line can't be zero or blank");
-    }
-    if (trainNumber < 0 || trainNumber > 999) {
-      throw new IllegalArgumentException("Train number must be an integer between 0 and 999");
-    }
-    if (destination == null || destination.isBlank()) {
-      throw new IllegalArgumentException("Destination can't be zero or blank");
-    }
-    if (track < 1 || track > 99) {
-      throw new IllegalArgumentException("Track must be an integer between 1 and 99");
-    }
+
+    validateDepartureTime(departureHour, departureMinute);
+    validateLine(line);
+    validateTrainNumber(trainNumber);
+    validateDestination(destination);
+    validateTrack(track);
+
     TrainDeparture train = new TrainDeparture(departureHour, departureMinute, line,
         trainNumber, destination, track);
     trainList.add(train);
@@ -136,13 +102,6 @@ public class TrainList {
    * @param destination the ending station
    * @param delayHour the number of hours the train is delayed
    * @param delayMinute the number of minutes the train is delayed
-   * @throws IllegalArgumentException if departureHour is not between 0 and 23,
-   *     or departureMinute is not between 0 and 59
-   * @throws IllegalArgumentException if line is null or blank
-   * @throws IllegalArgumentException if trainNumber is not between 0 and 999
-   * @throws IllegalArgumentException if destination is null or blank
-   * @throws IllegalArgumentException if delayHour is not between 0 and 23,
-   *     or delayMinute is not between 0 and 59
    */
   public void addTrainDepartureWithoutTrack(int departureHour, int departureMinute, String line,
                                             int trainNumber, String destination, int delayHour,
@@ -152,23 +111,13 @@ public class TrainList {
         throw new IllegalArgumentException("Train number already exists");
       }
     }
-    if (departureHour < 0 || departureHour > 23 || departureMinute < 0 || departureMinute > 59) {
-      throw new IllegalArgumentException("Departure hour must be an integer between 0 and 23,"
-          + " and departure minute must be an integer between 0 and 59");
-    }
-    if (line == null || line.isBlank()) {
-      throw new IllegalArgumentException("Line can't be zero or blank");
-    }
-    if (trainNumber < 0 || trainNumber > 999) {
-      throw new IllegalArgumentException("Train number must be an integer between 0 and 999");
-    }
-    if (destination == null || destination.isBlank()) {
-      throw new IllegalArgumentException("Destination can't be zero or blank");
-    }
-    if (delayHour < 0 || delayHour > 23 || delayMinute < 0 || delayMinute > 59) {
-      throw new IllegalArgumentException("Delay hour must be an integer between 0 and 23,"
-          + " and delay minute must be an integer between 0 and 59");
-    }
+
+    validateDepartureTime(departureHour, departureMinute);
+    validateLine(line);
+    validateTrainNumber(trainNumber);
+    validateDestination(destination);
+    validateDelay(delayHour, delayMinute);
+
     TrainDeparture train = new TrainDeparture(departureHour, departureMinute, line,
         trainNumber, destination, delayHour, delayMinute);
     trainList.add(train);
@@ -182,11 +131,6 @@ public class TrainList {
    * @param line the line is the route the train follows
    * @param trainNumber a unique number representing a train departure within a 24-hour window
    * @param destination the ending station
-   * @throws IllegalArgumentException if departureHour is not between 0 and 23,
-   *     or departureMinute is not between 0 and 59
-   * @throws IllegalArgumentException if line is null or blank
-   * @throws IllegalArgumentException if trainNumber is not between 0 and 999
-   * @throws IllegalArgumentException if destination is null or blank
    */
   public void addTrainDepartureWithoutDelayAndTrack(int departureHour, int departureMinute,
                                                     String line, int trainNumber,
@@ -196,19 +140,12 @@ public class TrainList {
         throw new IllegalArgumentException("Train number already exists");
       }
     }
-    if (departureHour < 0 || departureHour > 23 || departureMinute < 0 || departureMinute > 59) {
-      throw new IllegalArgumentException("Departure hour must be an integer between 0 and 23,"
-          + " and departure minute must be an integer between 0 and 59");
-    }
-    if (line == null || line.isBlank()) {
-      throw new IllegalArgumentException("Line can't be zero or blank");
-    }
-    if (trainNumber < 0 || trainNumber > 999) {
-      throw new IllegalArgumentException("Train number must be an integer between 0 and 999");
-    }
-    if (destination == null || destination.isBlank()) {
-      throw new IllegalArgumentException("Destination can't be zero or blank");
-    }
+
+    validateDepartureTime(departureHour, departureMinute);
+    validateLine(line);
+    validateTrainNumber(trainNumber);
+    validateDestination(destination);
+
     TrainDeparture train = new TrainDeparture(departureHour, departureMinute, line,
         trainNumber, destination);
     trainList.add(train);
@@ -287,6 +224,44 @@ public class TrainList {
   public void printTrainList() {
     for (TrainDeparture train : trainList) {
       System.out.println(train);
+    }
+  }
+
+  private void validateDepartureTime(int departureHour, int departureMinute) {
+    if (departureHour < 0 || departureHour > 23 || departureMinute < 0 || departureMinute > 59) {
+      throw new IllegalArgumentException("Departure hour must be an integer between 0 and 23,"
+          + " and departure minute must be an integer between 0 and 59");
+    }
+  }
+
+  private void validateLine(String line) {
+    if (line == null || line.isBlank()) {
+      throw new IllegalArgumentException("Line can't be zero or blank");
+    }
+  }
+
+  private void validateTrainNumber(int trainNumber) {
+    if (trainNumber < 0 || trainNumber > 999) {
+      throw new IllegalArgumentException("Train number must be an integer between 0 and 999");
+    }
+  }
+
+  private void validateDestination(String destination) {
+    if (destination == null || destination.isBlank()) {
+      throw new IllegalArgumentException("Destination can't be zero or blank");
+    }
+  }
+
+  private void validateTrack(int track) {
+    if (track < 1 || track > 99) {
+      throw new IllegalArgumentException("Track must be an integer between 1 and 99");
+    }
+  }
+
+  private void validateDelay(int delayHour, int delayMinute) {
+    if (delayHour < 0 || delayHour > 23 || delayMinute < 0 || delayMinute > 59) {
+      throw new IllegalArgumentException("Delay hour must be an integer between 0 and 23,"
+          + " and delay minute must be an integer between 0 and 59");
     }
   }
 }

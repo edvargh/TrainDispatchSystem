@@ -1,6 +1,5 @@
 package edu.ntnu.stud;
 
-import java.util.ArrayList;
 import org.junit.jupiter.api.Test;
 
 public class TrainListNegativeTest {
