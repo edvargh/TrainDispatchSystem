@@ -50,10 +50,52 @@ public class TrainDeparturePositiveTest {
     System.out.println(train1);
   }
 
-    @Test
+  @Test
   public void trainDepartureSetDelayTest() {
     TrainDeparture train2 = new TrainDeparture(13, 5, "L2", 101, "Bergen", 2, 0, 10);
     train2.setDelay(0, 15);
     System.out.println(train2);
+  }
+
+  @Test
+  public void getDepartureTimeTest() {
+    TrainDeparture train1 = new TrainDeparture(12, 0, "F4", 100, "Trondheim", 1, 0, 5);
+    System.out.println(train1.getDepartureTime());
+  }
+
+  @Test
+  public void getLineTest() {
+    TrainDeparture train1 = new TrainDeparture(12, 0, "F4", 100, "Trondheim", 1, 0, 5);
+    System.out.println(train1.getLine());
+  }
+
+  @Test
+  public void getTrainNumberTest() {
+    TrainDeparture train1 = new TrainDeparture(12, 0, "F4", 100, "Trondheim", 1, 0, 5);
+    System.out.println(train1.getTrainNumber());
+  }
+
+  @Test
+  public void getDestinationTest() {
+    TrainDeparture train1 = new TrainDeparture(12, 0, "F4", 100, "Trondheim", 1, 0, 5);
+    System.out.println(train1.getDestination());
+  }
+
+  @Test
+  public void getTrackTest() {
+      TrainDeparture train1 = new TrainDeparture(12, 0, "F4", 100, "Trondheim", 1, 0, 5);
+      System.out.println(train1.getTrack());
+  }
+
+  @Test
+  public void getDelayTest() {
+      TrainDeparture train1 = new TrainDeparture(12, 0, "F4", 100, "Trondheim", 1, 0, 5);
+      System.out.println(train1.getDelay());
+  }
+
+  @Test
+  public void getDepartureTimePlusDelayTest() {
+      TrainDeparture train1 = new TrainDeparture(12, 0, "F4", 100, "Trondheim", 1, 0, 5);
+      System.out.println(train1.getDepartureTimePlusDelay());
   }
 }
