@@ -45,12 +45,7 @@ public class TrainList {
                                 int trainNumber, String destination, int track,
                                 int delayHour, int delayMinute) {
 
-    for (TrainDeparture train : trainList) {
-      if (train.getTrainNumber() == trainNumber) {
-        throw new IllegalArgumentException("Train number already exists");
-      }
-    }
-
+    checkDuplicateTrainNumber(trainNumber);
     validateDepartureTime(departureHour, departureMinute);
     validateLine(line);
     validateTrainNumber(trainNumber);
@@ -75,12 +70,8 @@ public class TrainList {
    */
   public void addTrainDepartureWithoutDelay(int departureHour, int departureMinute, String line,
                                             int trainNumber, String destination, int track) {
-    for (TrainDeparture train : trainList) {
-      if (train.getTrainNumber() == trainNumber) {
-        throw new IllegalArgumentException("Train number already exists");
-      }
-    }
 
+    checkDuplicateTrainNumber(trainNumber);
     validateDepartureTime(departureHour, departureMinute);
     validateLine(line);
     validateTrainNumber(trainNumber);
@@ -106,12 +97,8 @@ public class TrainList {
   public void addTrainDepartureWithoutTrack(int departureHour, int departureMinute, String line,
                                             int trainNumber, String destination, int delayHour,
                                             int delayMinute) {
-    for (TrainDeparture train : trainList) {
-      if (train.getTrainNumber() == trainNumber) {
-        throw new IllegalArgumentException("Train number already exists");
-      }
-    }
 
+    checkDuplicateTrainNumber(trainNumber);
     validateDepartureTime(departureHour, departureMinute);
     validateLine(line);
     validateTrainNumber(trainNumber);
@@ -135,12 +122,8 @@ public class TrainList {
   public void addTrainDepartureWithoutDelayAndTrack(int departureHour, int departureMinute,
                                                     String line, int trainNumber,
                                                     String destination) {
-    for (TrainDeparture train : trainList) {
-      if (train.getTrainNumber() == trainNumber) {
-        throw new IllegalArgumentException("Train number already exists");
-      }
-    }
 
+    checkDuplicateTrainNumber(trainNumber);
     validateDepartureTime(departureHour, departureMinute);
     validateLine(line);
     validateTrainNumber(trainNumber);
@@ -158,9 +141,7 @@ public class TrainList {
    * @return the train departure object with the given train number, or null if no such train exists
    */
   public TrainDeparture findTrainWithTrainNumber(int trainNumber) {
-    if (trainNumber < 0 || trainNumber > 999) {
-      throw new IllegalArgumentException("Train number must be an integer between 0 and 999");
-    }
+    validateTrainNumber(trainNumber);
     for (TrainDeparture train : trainList) {
       if (train.getTrainNumber() == trainNumber) {
         return train;
@@ -176,9 +157,7 @@ public class TrainList {
    * @return an ArrayList of train departure objects with the given destination
    */
   public ArrayList<TrainDeparture> findTrainsWithDestination(String destination) {
-    if (destination == null || destination.isBlank()) {
-      throw new IllegalArgumentException("Destination can't be zero or blank");
-    }
+    validateDestination(destination);
     ArrayList<TrainDeparture> trainsWithDestination = new ArrayList<>();
     for (TrainDeparture train : trainList) {
       if (train.getDestination().equals(destination)) {
@@ -262,6 +241,14 @@ public class TrainList {
     if (delayHour < 0 || delayHour > 23 || delayMinute < 0 || delayMinute > 59) {
       throw new IllegalArgumentException("Delay hour must be an integer between 0 and 23,"
           + " and delay minute must be an integer between 0 and 59");
+    }
+  }
+
+  private void checkDuplicateTrainNumber(int trainNumber) {
+    for (TrainDeparture train : trainList) {
+      if (train.getTrainNumber() == trainNumber) {
+        throw new IllegalArgumentException("Train number already exists");
+      }
     }
   }
 }

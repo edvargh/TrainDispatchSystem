@@ -186,30 +186,22 @@ public class TrainDeparture {
 
   /**
    * This method sets the track of the train departure.
-   * If the track is not between 1 and 99, the method throws IllegalArgumentException.
    *
    * @param track the specific track within the station the train departs from
    */
   public void setTrack(int track) {
-    if (track < 1 || track > 99) {
-      throw new IllegalArgumentException("Track must be an integer between 1 and 99");
-    }
+    validateTrack(track);
     this.track = track;
   }
 
   /**
    * This method sets the delay of the train departure.
-   * If the delay hour is not between 0 and 23, or the delay minute is not between 0 and 59,
-   * the method throws IllegalArgumentException.
    *
    * @param delayHour   the number of hours the train is delayed
    * @param delayMinute the number of minutes the train is delayed
    */
   public void setDelay(int delayHour, int delayMinute) {
-    if (delayHour < 0 || delayHour > 23 || delayMinute < 0 || delayMinute > 59) {
-      throw new IllegalArgumentException("Delay hour must be an integer between 0 and 23, "
-          + "and delay minute must an integer between 0 and 59");
-    }
+    validateDelay(delayHour, delayMinute);
     delay = LocalTime.of(delayHour, delayMinute);
   }
 
@@ -242,6 +234,15 @@ public class TrainDeparture {
     }
   }
 
+  /**
+   * This method validates the departure time.
+   * The departure time must be an integer between 0 and 23 for hours,
+   * and an integer between 0 and 59 for minutes.
+   *
+   * @param departureHour the hour of the day the train leaves the station
+   * @param departureMinute the minute of the hour the train leaves the station
+   * @throws IllegalArgumentException if the departure time is invalid
+   */
   private void validateDepartureTime(int departureHour, int departureMinute) {
     if (departureHour < 0 || departureHour > 23 || departureMinute < 0 || departureMinute > 59) {
       throw new IllegalArgumentException("Departure hour must be an integer between 0 and 23,"
@@ -249,30 +250,68 @@ public class TrainDeparture {
     }
   }
 
+  /**
+   * This method validates the line.
+   * The line must be a string object that is not null or blank.
+   *
+   * @param line the line is the route the train follows
+   * @throws IllegalArgumentException if the line is invalid
+   */
+
   private void validateLine(String line) {
     if (line == null || line.isBlank()) {
       throw new IllegalArgumentException("Line can't be zero or blank");
     }
   }
 
+  /**
+   * This method validates the train number.
+   * The train number must be an integer between 0 and 999.
+   *
+   * @param trainNumber a unique number representing a train departure within a 24-hour window
+   * @throws IllegalArgumentException if the train number is invalid
+   */
   private void validateTrainNumber(int trainNumber) {
     if (trainNumber < 0 || trainNumber > 999) {
       throw new IllegalArgumentException("Train number must be an integer between 0 and 999");
     }
   }
 
+  /**
+   * This method validates the destination.
+   * The destination must be a string object that is not null or blank.
+   *
+   * @param destination the ending station
+   * @throws IllegalArgumentException if the destination is invalid
+   */
   private void validateDestination(String destination) {
     if (destination == null || destination.isBlank()) {
       throw new IllegalArgumentException("Destination can't be zero or blank");
     }
   }
 
+  /**
+   * This method validates the track.
+   * The track must be an integer between 1 and 99.
+   *
+   * @param track the specific track within the station the train departs from
+   * @throws IllegalArgumentException if the track is invalid
+   */
   private void validateTrack(int track) {
     if (track < 1 || track > 99) {
       throw new IllegalArgumentException("Track must be an integer between 1 and 99");
     }
   }
 
+  /**
+   * This method validates the delay.
+   * The delay must be an integer between 0 and 23 for hours,
+   * and an integer between 0 and 59 for minutes.
+   *
+   * @param delayHour   the number of hours the train is delayed
+   * @param delayMinute the number of minutes the train is delayed
+   * @throws IllegalArgumentException if the delay is invalid
+   */
   private void validateDelay(int delayHour, int delayMinute) {
     if (delayHour < 0 || delayHour > 23 || delayMinute < 0 || delayMinute > 59) {
       throw new IllegalArgumentException("Delay hour must be an integer between 0 and 23,"
