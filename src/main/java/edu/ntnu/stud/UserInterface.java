@@ -651,6 +651,10 @@ public class UserInterface {
         System.out.println("Thank you for using the Train Dispatch App!");
         System.exit(0);
         break;
+
+      default:
+        System.out.println("Invalid input. Enter an integer between 1 and 8");
+        break;
     }
   }
 }
