@@ -46,12 +46,12 @@ public class TrainList {
                                 int delayHour, int delayMinute) {
 
     checkDuplicateTrainNumber(trainNumber);
-    validateDepartureTime(departureHour, departureMinute);
-    validateLine(line);
+    validateTime(departureHour, departureMinute);
+    validateStringNotEmptyOrNull(line);
     validateTrainNumber(trainNumber);
-    validateDestination(destination);
+    validateStringNotEmptyOrNull(destination);
     validateTrack(track);
-    validateDelay(delayHour, delayMinute);
+    validateTime(delayHour, delayMinute);
 
     TrainDeparture train = new TrainDeparture(departureHour, departureMinute, line,
         trainNumber, destination, track, delayHour, delayMinute);
@@ -72,10 +72,10 @@ public class TrainList {
                                             int trainNumber, String destination, int track) {
 
     checkDuplicateTrainNumber(trainNumber);
-    validateDepartureTime(departureHour, departureMinute);
-    validateLine(line);
+    validateTime(departureHour, departureMinute);
+    validateStringNotEmptyOrNull(line);
     validateTrainNumber(trainNumber);
-    validateDestination(destination);
+    validateStringNotEmptyOrNull(destination);
     validateTrack(track);
 
     TrainDeparture train = new TrainDeparture(departureHour, departureMinute, line,
@@ -99,11 +99,11 @@ public class TrainList {
                                             int delayMinute) {
 
     checkDuplicateTrainNumber(trainNumber);
-    validateDepartureTime(departureHour, departureMinute);
-    validateLine(line);
+    validateTime(departureHour, departureMinute);
+    validateStringNotEmptyOrNull(line);
     validateTrainNumber(trainNumber);
-    validateDestination(destination);
-    validateDelay(delayHour, delayMinute);
+    validateStringNotEmptyOrNull(destination);
+    validateTime(delayHour, delayMinute);
 
     TrainDeparture train = new TrainDeparture(departureHour, departureMinute, line,
         trainNumber, destination, delayHour, delayMinute);
@@ -124,10 +124,10 @@ public class TrainList {
                                                     String destination) {
 
     checkDuplicateTrainNumber(trainNumber);
-    validateDepartureTime(departureHour, departureMinute);
-    validateLine(line);
+    validateTime(departureHour, departureMinute);
+    validateStringNotEmptyOrNull(line);
     validateTrainNumber(trainNumber);
-    validateDestination(destination);
+    validateStringNotEmptyOrNull(destination);
 
     TrainDeparture train = new TrainDeparture(departureHour, departureMinute, line,
         trainNumber, destination);
@@ -157,7 +157,7 @@ public class TrainList {
    * @return an ArrayList of train departure objects with the given destination
    */
   public ArrayList<TrainDeparture> findTrainsWithDestination(String destination) {
-    validateDestination(destination);
+    validateStringNotEmptyOrNull(destination);
     ArrayList<TrainDeparture> trainsWithDestination = new ArrayList<>();
     for (TrainDeparture train : trainList) {
       if (train.getDestination().equals(destination)) {
@@ -174,10 +174,7 @@ public class TrainList {
    * @param currentMinute the current minute of the hour
    */
   public void removeTrainsAlreadyDeparted(int currentHour, int currentMinute) {
-    if (currentHour < 0 || currentHour > 23 || currentMinute < 0 || currentMinute > 59) {
-      throw new IllegalArgumentException("Current hour must be an integer between 0 and 23,"
-          + " and current minute must be an integer between 0 and 59");
-    }
+    validateTime(currentHour, currentMinute);
     ArrayList<TrainDeparture> trainsToRemove = new ArrayList<>();
     for (TrainDeparture train : trainList) {
       if (train.getDepartureTimePlusDelay().isBefore(LocalTime.of(currentHour, currentMinute))) {
@@ -206,44 +203,65 @@ public class TrainList {
     }
   }
 
-  private void validateDepartureTime(int departureHour, int departureMinute) {
-    if (departureHour < 0 || departureHour > 23 || departureMinute < 0 || departureMinute > 59) {
-      throw new IllegalArgumentException("Departure hour must be an integer between 0 and 23,"
-          + " and departure minute must be an integer between 0 and 59");
-    }
-  }
 
-  private void validateLine(String line) {
-    if (line == null || line.isBlank()) {
-      throw new IllegalArgumentException("Line can't be zero or blank");
-    }
-  }
 
+  /**
+   * This method validates the train number.
+   * The train number must be an integer between 0 and 999.
+   *
+   * @param trainNumber the train number provided by the user
+   */
   private void validateTrainNumber(int trainNumber) {
     if (trainNumber < 0 || trainNumber > 999) {
       throw new IllegalArgumentException("Train number must be an integer between 0 and 999");
     }
   }
 
-  private void validateDestination(String destination) {
-    if (destination == null || destination.isBlank()) {
-      throw new IllegalArgumentException("Destination can't be zero or blank");
-    }
-  }
-
+  /**
+   * This method validates the track.
+   * The track must be an integer between 1 and 99.
+   *
+   * @param track the track provided by the user
+   */
   private void validateTrack(int track) {
     if (track < 1 || track > 99) {
       throw new IllegalArgumentException("Track must be an integer between 1 and 99");
     }
   }
 
-  private void validateDelay(int delayHour, int delayMinute) {
-    if (delayHour < 0 || delayHour > 23 || delayMinute < 0 || delayMinute > 59) {
-      throw new IllegalArgumentException("Delay hour must be an integer between 0 and 23,"
-          + " and delay minute must be an integer between 0 and 59");
+  /**
+   * This method validates the time.
+   * The time must be an integer between 0 and 23 for hours,
+   * and an integer between 0 and 59 for minutes.
+   *
+   * @param hour the hour provided by the user
+   * @param minute the minute provided by the user
+   */
+  private void validateTime(int hour, int minute) {
+    if (hour < 0 || hour > 23 || minute < 0 || minute > 59) {
+      throw new IllegalArgumentException("Hour must be an integer between 0 and 23,"
+          + " and minute must be an integer between 0 and 59");
     }
   }
 
+  /**
+   * This method validates the string.
+   * The string must be a string object that is not null or blank.
+   *
+   * @param string the string provided by the user
+   */
+  private void validateStringNotEmptyOrNull(String string) {
+    if (string == null || string.isBlank()) {
+      throw new IllegalArgumentException("String can't be zero or blank");
+    }
+  }
+
+  /**
+   * This method checks if the train number already exists in the list.
+   * The train number must be unique within a 24-hour window.
+   *
+   * @param trainNumber the train number provided by the user
+   */
   private void checkDuplicateTrainNumber(int trainNumber) {
     for (TrainDeparture train : trainList) {
       if (train.getTrainNumber() == trainNumber) {

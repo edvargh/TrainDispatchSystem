@@ -57,12 +57,12 @@ public class TrainDeparture {
   public TrainDeparture(int departureHour, int departureMinute, String line, int trainNumber,
                         String destination, int track, int delayHour, int delayMinute) {
 
-    validateDepartureTime(departureHour, departureMinute);
-    validateLine(line);
+    validateTime(departureHour, departureMinute);
+    validateStringNotEmptyOrNull(line);
     validateTrainNumber(trainNumber);
-    validateDestination(destination);
+    validateStringNotEmptyOrNull(destination);
     validateTrack(track);
-    validateDelay(delayHour, delayMinute);
+    validateTime(delayHour, delayMinute);
 
     departureTime = LocalTime.of(departureHour, departureMinute);
     this.line = line;
@@ -86,10 +86,10 @@ public class TrainDeparture {
   public TrainDeparture(int departureHour, int departureMinute, String line, int trainNumber,
                         String destination, int track) {
 
-    validateDepartureTime(departureHour, departureMinute);
-    validateLine(line);
+    validateTime(departureHour, departureMinute);
+    validateStringNotEmptyOrNull(line);
     validateTrainNumber(trainNumber);
-    validateDestination(destination);
+    validateStringNotEmptyOrNull(destination);
     validateTrack(track);
 
     departureTime = LocalTime.of(departureHour, departureMinute);
@@ -115,11 +115,11 @@ public class TrainDeparture {
   public TrainDeparture(int departureHour, int departureMinute, String line, int trainNumber,
                         String destination, int delayHour, int delayMinute) {
 
-    validateDepartureTime(departureHour, departureMinute);
-    validateLine(line);
+    validateTime(departureHour, departureMinute);
+    validateStringNotEmptyOrNull(line);
     validateTrainNumber(trainNumber);
-    validateDestination(destination);
-    validateDelay(delayHour, delayMinute);
+    validateStringNotEmptyOrNull(destination);
+    validateTime(delayHour, delayMinute);
 
     departureTime = LocalTime.of(departureHour, departureMinute);
     this.line = line;
@@ -142,10 +142,10 @@ public class TrainDeparture {
   public TrainDeparture(int departureHour, int departureMinute, String line,
                         int trainNumber, String destination) {
 
-    validateDepartureTime(departureHour, departureMinute);
-    validateLine(line);
+    validateTime(departureHour, departureMinute);
+    validateStringNotEmptyOrNull(line);
     validateTrainNumber(trainNumber);
-    validateDestination(destination);
+    validateStringNotEmptyOrNull(destination);
 
     departureTime = LocalTime.of(departureHour, departureMinute);
     this.line = line;
@@ -201,7 +201,7 @@ public class TrainDeparture {
    * @param delayMinute the number of minutes the train is delayed
    */
   public void setDelay(int delayHour, int delayMinute) {
-    validateDelay(delayHour, delayMinute);
+    validateTime(delayHour, delayMinute);
     delay = LocalTime.of(delayHour, delayMinute);
   }
 
@@ -235,36 +235,6 @@ public class TrainDeparture {
   }
 
   /**
-   * This method validates the departure time.
-   * The departure time must be an integer between 0 and 23 for hours,
-   * and an integer between 0 and 59 for minutes.
-   *
-   * @param departureHour the hour of the day the train leaves the station
-   * @param departureMinute the minute of the hour the train leaves the station
-   * @throws IllegalArgumentException if the departure time is invalid
-   */
-  private void validateDepartureTime(int departureHour, int departureMinute) {
-    if (departureHour < 0 || departureHour > 23 || departureMinute < 0 || departureMinute > 59) {
-      throw new IllegalArgumentException("Departure hour must be an integer between 0 and 23,"
-          + " and departure minute must be an integer between 0 and 59");
-    }
-  }
-
-  /**
-   * This method validates the line.
-   * The line must be a string object that is not null or blank.
-   *
-   * @param line the line is the route the train follows
-   * @throws IllegalArgumentException if the line is invalid
-   */
-
-  private void validateLine(String line) {
-    if (line == null || line.isBlank()) {
-      throw new IllegalArgumentException("Line can't be zero or blank");
-    }
-  }
-
-  /**
    * This method validates the train number.
    * The train number must be an integer between 0 and 999.
    *
@@ -274,19 +244,6 @@ public class TrainDeparture {
   private void validateTrainNumber(int trainNumber) {
     if (trainNumber < 0 || trainNumber > 999) {
       throw new IllegalArgumentException("Train number must be an integer between 0 and 999");
-    }
-  }
-
-  /**
-   * This method validates the destination.
-   * The destination must be a string object that is not null or blank.
-   *
-   * @param destination the ending station
-   * @throws IllegalArgumentException if the destination is invalid
-   */
-  private void validateDestination(String destination) {
-    if (destination == null || destination.isBlank()) {
-      throw new IllegalArgumentException("Destination can't be zero or blank");
     }
   }
 
@@ -303,19 +260,31 @@ public class TrainDeparture {
     }
   }
 
+
   /**
-   * This method validates the delay.
-   * The delay must be an integer between 0 and 23 for hours,
+   * This method validates the time.
+   * The time must be an integer between 0 and 23 for hours,
    * and an integer between 0 and 59 for minutes.
    *
-   * @param delayHour   the number of hours the train is delayed
-   * @param delayMinute the number of minutes the train is delayed
-   * @throws IllegalArgumentException if the delay is invalid
+   * @param hour the hour provided by the user
+   * @param minute the minute provided by the user
    */
-  private void validateDelay(int delayHour, int delayMinute) {
-    if (delayHour < 0 || delayHour > 23 || delayMinute < 0 || delayMinute > 59) {
-      throw new IllegalArgumentException("Delay hour must be an integer between 0 and 23,"
-          + " and delay minute must be an integer between 0 and 59");
+  private void validateTime(int hour, int minute) {
+    if (hour < 0 || hour > 23 || minute < 0 || minute > 59) {
+      throw new IllegalArgumentException("Hour must be an integer between 0 and 23,"
+          + " and minute must be an integer between 0 and 59");
+    }
+  }
+
+  /**
+   * This method validates the string.
+   * The string must be a string object that is not null or blank.
+   *
+   * @param string the string provided by the user
+   */
+  private void validateStringNotEmptyOrNull(String string) {
+    if (string == null || string.isBlank()) {
+      throw new IllegalArgumentException("String can't be zero or blank");
     }
   }
 

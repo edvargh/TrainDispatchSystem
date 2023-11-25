@@ -145,121 +145,9 @@ public class TrainDepartureNegativeTest {
   }
 
   @Test
-  public void invalidDelayMinuteTest2() {
+  public void invalidDelayMinute2Test() {
     try {
       TrainDeparture train1 = new TrainDeparture(12, 0, "F4", 100, "Trondheim", 1, 0, -1);
-    } catch (IllegalArgumentException e) {
-      System.out.println(e.getMessage());
-    }
-  }
-
-
-  /**
-   * Constructor without delay
-   */
-  @Test
-  public void invalidDepartureHourConstructorWithoutDelayTest() {
-    try {
-      TrainDeparture train1 = new TrainDeparture(25, 0, "F4", 100, "Trondheim", 1);
-    } catch (IllegalArgumentException e) {
-      System.out.println(e.getMessage());
-    }
-  }
-
-  @Test
-  public void invalidDepartureHour2ConstructorWithoutDelayTest() {
-    try {
-      TrainDeparture train1 = new TrainDeparture(-1, 0, "F4", 100, "Trondheim", 1);
-    } catch (IllegalArgumentException e) {
-      System.out.println(e.getMessage());
-    }
-  }
-
-  @Test
-  public void invalidDepartureMinuteConstructorWithoutDelayTest() {
-    try {
-      TrainDeparture train1 = new TrainDeparture(12, 61, "F4", 100, "Trondheim", 1);
-    } catch (IllegalArgumentException e) {
-      System.out.println(e.getMessage());
-    }
-  }
-
-  @Test
-  public void invalidDepartureMinute2ConstructorWithoutDelayTest() {
-    try {
-      TrainDeparture train1 = new TrainDeparture(12, -1, "F4", 100, "Trondheim", 1);
-    } catch (IllegalArgumentException e) {
-      System.out.println(e.getMessage());
-    }
-  }
-
-  @Test
-  public void invalidLineConstructorWithoutDelayTest() {
-    try {
-      TrainDeparture train1 = new TrainDeparture(12, 0, null, 100, "Trondheim", 1);
-    } catch (IllegalArgumentException e) {
-      System.out.println(e.getMessage());
-    }
-  }
-
-  @Test
-  public void invalidLine2ConstructorWithoutDelayTest() {
-    try {
-      TrainDeparture train1 = new TrainDeparture(12, 0, "", 100, "Trondheim", 1);
-    } catch (IllegalArgumentException e) {
-      System.out.println(e.getMessage());
-    }
-  }
-
-  @Test
-  public void invalidTrainNumberConstructorWithoutDelayTest() {
-    try {
-      TrainDeparture train1 = new TrainDeparture(12, 0, "F4", 1000, "Trondheim", 1);
-    } catch (IllegalArgumentException e) {
-      System.out.println(e.getMessage());
-    }
-  }
-
-  @Test
-  public void invalidTrainNumber2ConstructorWithoutDelayTest() {
-    try {
-      TrainDeparture train1 = new TrainDeparture(12, 0, "F4", -1, "Trondheim", 1);
-    } catch (IllegalArgumentException e) {
-      System.out.println(e.getMessage());
-    }
-  }
-
-  @Test
-  public void invalidDestinationConstructorWithoutDelayTest() {
-    try {
-      TrainDeparture train1 = new TrainDeparture(12, 0, "F4", 100, null, 1);
-    } catch (IllegalArgumentException e) {
-      System.out.println(e.getMessage());
-    }
-  }
-
-  @Test
-  public void invalidDestination2ConstructorWithoutDelayTest() {
-    try {
-      TrainDeparture train1 = new TrainDeparture(12, 0, "F4", 100, "", 1);
-    } catch (IllegalArgumentException e) {
-      System.out.println(e.getMessage());
-    }
-  }
-
-  @Test
-  public void invalidTrackConstructorWithoutDelayTest() {
-    try {
-      TrainDeparture train1 = new TrainDeparture(12, 0, "F4", 100, "Trondheim", 100);
-    } catch (IllegalArgumentException e) {
-      System.out.println(e.getMessage());
-    }
-  }
-
-  @Test
-  public void invalidTrack2ConstructorWithoutDelayTest() {
-    try {
-      TrainDeparture train1 = new TrainDeparture(12, 0, "F4", 100, "Trondheim", 0);
     } catch (IllegalArgumentException e) {
       System.out.println(e.getMessage());
     }
@@ -396,9 +284,124 @@ public class TrainDepartureNegativeTest {
     }
   }
 
+
+  /**
+   * Constructor without delay
+   */
+
+  @Test
+  public void invalidDepartureHourConstructorWithoutDelayTest() {
+    try {
+      TrainDeparture train1 = new TrainDeparture(25, 0, "F4", 100, "Trondheim", 1);
+    } catch (IllegalArgumentException e) {
+      System.out.println(e.getMessage());
+    }
+  }
+
+  @Test
+  public void invalidDepartureHour2ConstructorWithoutDelayTest() {
+    try {
+      TrainDeparture train1 = new TrainDeparture(-1, 0, "F4", 100, "Trondheim", 1);
+    } catch (IllegalArgumentException e) {
+      System.out.println(e.getMessage());
+    }
+  }
+
+  @Test
+  public void invalidDepartureMinuteConstructorWithoutDelayTest() {
+    try {
+      TrainDeparture train1 = new TrainDeparture(12, 61, "F4", 100, "Trondheim", 1);
+    } catch (IllegalArgumentException e) {
+      System.out.println(e.getMessage());
+    }
+  }
+
+  @Test
+  public void invalidDepartureMinute2ConstructorWithoutDelayTest() {
+    try {
+      TrainDeparture train1 = new TrainDeparture(12, -1, "F4", 100, "Trondheim", 1);
+    } catch (IllegalArgumentException e) {
+      System.out.println(e.getMessage());
+    }
+  }
+
+  @Test
+  public void invalidLineConstructorWithoutDelayTest() {
+    try {
+      TrainDeparture train1 = new TrainDeparture(12, 0, null, 100, "Trondheim", 1);
+    } catch (IllegalArgumentException e) {
+      System.out.println(e.getMessage());
+    }
+  }
+
+  @Test
+  public void invalidLine2ConstructorWithoutDelayTest() {
+    try {
+      TrainDeparture train1 = new TrainDeparture(12, 0, "", 100, "Trondheim", 1);
+    } catch (IllegalArgumentException e) {
+      System.out.println(e.getMessage());
+    }
+  }
+
+  @Test
+  public void invalidTrainNumberConstructorWithoutDelayTest() {
+    try {
+      TrainDeparture train1 = new TrainDeparture(12, 0, "F4", 1000, "Trondheim", 1);
+    } catch (IllegalArgumentException e) {
+      System.out.println(e.getMessage());
+    }
+  }
+
+  @Test
+  public void invalidTrainNumber2ConstructorWithoutDelayTest() {
+    try {
+      TrainDeparture train1 = new TrainDeparture(12, 0, "F4", -1, "Trondheim", 1);
+    } catch (IllegalArgumentException e) {
+      System.out.println(e.getMessage());
+    }
+  }
+
+  @Test
+  public void invalidDestinationConstructorWithoutDelayTest() {
+    try {
+      TrainDeparture train1 = new TrainDeparture(12, 0, "F4", 100, null, 1);
+    } catch (IllegalArgumentException e) {
+      System.out.println(e.getMessage());
+    }
+  }
+
+  @Test
+  public void invalidDestination2ConstructorWithoutDelayTest() {
+    try {
+      TrainDeparture train1 = new TrainDeparture(12, 0, "F4", 100, "", 1);
+    } catch (IllegalArgumentException e) {
+      System.out.println(e.getMessage());
+    }
+  }
+
+  @Test
+  public void invalidTrackConstructorWithoutDelayTest() {
+    try {
+      TrainDeparture train1 = new TrainDeparture(12, 0, "F4", 100, "Trondheim", 100);
+    } catch (IllegalArgumentException e) {
+      System.out.println(e.getMessage());
+    }
+  }
+
+  @Test
+  public void invalidTrack2ConstructorWithoutDelayTest() {
+    try {
+      TrainDeparture train1 = new TrainDeparture(12, 0, "F4", 100, "Trondheim", 0);
+    } catch (IllegalArgumentException e) {
+      System.out.println(e.getMessage());
+    }
+  }
+
+
   /**
    * Constructor without track and delay
    */
+
   @Test
   public void invalidDepartureHourConstructorWithoutTrackAndDelayTest() {
     try {
@@ -505,10 +508,50 @@ public class TrainDepartureNegativeTest {
   }
 
   @Test
+  public void invalidSetTrack2Test() {
+    try {
+      TrainDeparture train1 = new TrainDeparture(12, 0, "F4", 100, "Trondheim", 1, 0, 5);
+      train1.setTrack(100);
+    } catch (IllegalArgumentException e) {
+      System.out.println(e.getMessage());
+    }
+  }
+
+  @Test
   public void invalidSetDelayTest() {
     try {
       TrainDeparture train1 = new TrainDeparture(12, 0, "F4", 100, "Trondheim", 1, 0, 5);
       train1.setDelay(25, 0);
+    } catch (IllegalArgumentException e) {
+      System.out.println(e.getMessage());
+    }
+  }
+
+  @Test
+  public void invalidSetDelay2Test() {
+    try {
+      TrainDeparture train1 = new TrainDeparture(12, 0, "F4", 100, "Trondheim", 1, 0, 5);
+      train1.setDelay(-1, 0);
+    } catch (IllegalArgumentException e) {
+      System.out.println(e.getMessage());
+    }
+  }
+
+  @Test
+  public void invalidSetDelay3Test() {
+    try {
+      TrainDeparture train1 = new TrainDeparture(12, 0, "F4", 100, "Trondheim", 1, 25, 0);
+      train1.setDelay(0, 61);
+    } catch (IllegalArgumentException e) {
+      System.out.println(e.getMessage());
+    }
+  }
+
+  @Test
+  public void invalidSetDelay4Test() {
+    try {
+      TrainDeparture train1 = new TrainDeparture(12, 0, "F4", 100, "Trondheim", 1, -1, 0);
+      train1.setDelay(0, -1);
     } catch (IllegalArgumentException e) {
       System.out.println(e.getMessage());
     }

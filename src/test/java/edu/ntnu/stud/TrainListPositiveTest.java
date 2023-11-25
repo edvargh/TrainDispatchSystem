@@ -14,15 +14,6 @@ public class TrainListPositiveTest {
   }
 
   @Test
-  public void addTrainDepartureWithoutDelayTest() {
-    TrainList trainList = new TrainList();
-    trainList.addTrainDepartureWithoutDelay(12, 0, "F4", 100, "Trondheim", 1);
-    trainList.addTrainDepartureWithoutDelay(13, 5, "L2", 101, "Bergen", 2);
-    trainList.addTrainDepartureWithoutDelay(14, 0, "L2", 102, "Ål", 3);
-    trainList.printTrainList();
-  }
-
-  @Test
   public void addTrainDepartureWithoutTrackTest() {
     TrainList trainList = new TrainList();
     trainList.addTrainDepartureWithoutTrack(12, 0, "F4", 100, "Trondheim", 0, 10);
@@ -32,7 +23,16 @@ public class TrainListPositiveTest {
   }
 
   @Test
-  public void addTrainDepartureWithoutDelayAndTrackTest() {
+  public void addTrainDepartureWithoutDelayTest() {
+    TrainList trainList = new TrainList();
+    trainList.addTrainDepartureWithoutDelay(12, 0, "F4", 100, "Trondheim", 1);
+    trainList.addTrainDepartureWithoutDelay(13, 5, "L2", 101, "Bergen", 2);
+    trainList.addTrainDepartureWithoutDelay(14, 0, "L2", 102, "Ål", 3);
+    trainList.printTrainList();
+  }
+
+  @Test
+  public void addTrainDepartureWithoutTrackAndDelayTest() {
     TrainList trainList = new TrainList();
     trainList.addTrainDepartureWithoutDelayAndTrack(12, 0, "F4", 100, "Trondheim");
     trainList.addTrainDepartureWithoutDelayAndTrack(13, 5, "L2", 101, "Bergen");
