@@ -55,6 +55,16 @@ public class UserInterface {
     return input;
   }
 
+  private boolean checkDuplicateTrainNumber(int trainNumber) {
+    for (TrainDeparture traindeparture : trainList.getTrainList()) {
+      if (traindeparture.getTrainNumber() == trainNumber) {
+        System.out.println("Train number already exists");
+        return true;
+      }
+    }
+    return false;
+  }
+
   /**
    * Initializes the user interface.
    * Creates a train list with some train departures.
@@ -105,7 +115,7 @@ public class UserInterface {
         8. Exit the program
         """);
     Scanner sc = new Scanner(System.in);
-    int choice = validateIntegerInput("Enter an integer between 1 and 8", 1, 8);
+    int choice = validateIntegerInput("", 1, 8);
     switch (choice) {
 
       case 1:
@@ -148,6 +158,9 @@ public class UserInterface {
           int departureMinute = validateIntegerInput("Please enter the departure minute:", 0, 59);
           String line = validateStringInput("Please enter the line");
           int trainNumber = validateIntegerInput("Please enter the train number:", 0, 999);
+          if (checkDuplicateTrainNumber(trainNumber)) {
+            break;
+          }
           String destination = validateStringInput("Please enter the destination:");
           int track = validateIntegerInput("Please enter the track number:", 0, 99);
           int delay = validateIntegerInput("Please enter the delay in minutes:", 0, 1439);
@@ -164,6 +177,15 @@ public class UserInterface {
           int departureMinute = validateIntegerInput("Please enter the departure minute:", 0, 59);
           String line = validateStringInput("Please enter the line");
           int trainNumber = validateIntegerInput("Please enter the train number:", 0, 999);
+          if (checkDuplicateTrainNumber(trainNumber)) {
+            return;
+          }
+          for (TrainDeparture traindeparture : trainList.getTrainList()) {
+            if (traindeparture.getTrainNumber() == trainNumber) {
+              System.out.println("Train number already exists");
+              return;
+            }
+          }
           String destination = validateStringInput("Please enter the destination:");
           int track = validateIntegerInput("Please enter the track number:", 0, 99);
 
@@ -178,6 +200,15 @@ public class UserInterface {
           int departureMinute = validateIntegerInput("Please enter the departure minute:", 0, 59);
           String line = validateStringInput("Please enter the line");
           int trainNumber = validateIntegerInput("Please enter the train number:", 0, 999);
+          if (checkDuplicateTrainNumber(trainNumber)) {
+            return;
+          }
+          for (TrainDeparture traindeparture : trainList.getTrainList()) {
+            if (traindeparture.getTrainNumber() == trainNumber) {
+              System.out.println("Train number already exists");
+              return;
+            }
+          }
           String destination = validateStringInput("Please enter the destination:");
           int delay = validateIntegerInput("Please enter the delay in minutes:", 0, 1439);
 
@@ -195,6 +226,15 @@ public class UserInterface {
           int departureMinute = validateIntegerInput("Please enter the departure minute:", 0, 59);
           String line = validateStringInput("Please enter the line");
           int trainNumber = validateIntegerInput("Please enter the train number:", 0, 999);
+          if (checkDuplicateTrainNumber(trainNumber)) {
+            return;
+          }
+          for (TrainDeparture traindeparture : trainList.getTrainList()) {
+            if (traindeparture.getTrainNumber() == trainNumber) {
+              System.out.println("Train number already exists");
+              return;
+            }
+          }
           String destination = validateStringInput("Please enter the destination:");
 
           trainList.addTrainDepartureWithoutDelayAndTrack(departureHour, departureMinute, line,
@@ -272,8 +312,7 @@ public class UserInterface {
       case 7:
         int currentHour = validateIntegerInput("Please enter the current hour:", 0, 23);
         int currentMinute = validateIntegerInput("Please enter the current minute:", 0, 59);
-        LocalTime enteredTime = LocalTime.of(currentHour, currentMinute);
-        if (enteredTime.isBefore(currentTime)) {
+        if (LocalTime.of(currentHour, currentMinute).isBefore(currentTime)) {
           System.out.println("The selected time can't be earlier than the current time");
         } else {
           trainList.removeTrainsAlreadyDeparted(currentHour, currentMinute);
