@@ -18,6 +18,42 @@ since 0.3
 public class UserInterface {
   private TrainList trainList;
   private LocalTime currentTime;
+  private boolean run = true;
+
+  private int validateIntegerInput(String prompt, int min, int max) {
+    Scanner sc = new Scanner(System.in);
+    int input;
+    while (true) {
+      System.out.println(prompt);
+      try {
+        input = sc.nextInt();
+        if (input >= min && input <= max) {
+          break;
+        } else {
+          System.out.println("Invalid input. Enter an integer between " + min + " and " + max);
+        }
+      } catch (InputMismatchException e) {
+        System.out.println("Invalid input. Enter an integer between " + min + " and " + max);
+        sc.next();
+      }
+    }
+    return input;
+  }
+
+  private String validateStringInput(String prompt) {
+    Scanner sc = new Scanner(System.in);
+    String input;
+    while (true) {
+      System.out.println(prompt);
+      input = sc.next();
+      if (input != null && !input.isEmpty()) {
+        break;
+      } else {
+        System.out.println("Invalid input. Enter a non-empty string");
+      }
+    }
+    return input;
+  }
 
   /**
    * Initializes the user interface.
@@ -44,7 +80,7 @@ public class UserInterface {
   public void start() {
     System.out.println("Welcome to the Train Dispatch App!" + "\n");
 
-    while (true) {
+    while (run) {
       showMenu();
     }
   }
@@ -69,24 +105,7 @@ public class UserInterface {
         8. Exit the program
         """);
     Scanner sc = new Scanner(System.in);
-    int choice;
-
-    while (true) {
-      try {
-        choice = sc.nextInt();
-        if (choice >= 1 && choice <= 8) {
-          break;
-        } else {
-          System.out.println("Invalid input. Enter an integer between 1 and 8");
-        }
-      } catch (InputMismatchException e) {
-        System.out.println("Invalid input. Enter an integer between 1 and 8");
-        sc.next();
-      }
-
-    }
-
-
+    int choice = validateIntegerInput("Enter an integer between 1 and 8", 1, 8);
     switch (choice) {
 
       case 1:
@@ -125,99 +144,13 @@ public class UserInterface {
         }
 
         if (trackAssigned.equals("y") && delayed.equals("y")) {
-          int departureHour;
-          while (true) {
-            System.out.println("Please enter the departure hour:");
-            try {
-              departureHour = sc.nextInt();
-              if (departureHour >= 0 && departureHour <= 23) {
-                break;
-              } else {
-                System.out.println("Invalid input. Enter an integer between 0 and 23");
-              }
-            } catch (InputMismatchException e) {
-              System.out.println("Invalid input. Enter an integer between 0 and 23");
-              sc.next();
-            }
-          }
-
-          int departureMinute;
-          while (true) {
-            System.out.println("Please enter the departure minute:");
-            try {
-              departureMinute = sc.nextInt();
-              if (departureMinute >= 0 && departureMinute <= 59) {
-                break;
-              } else {
-                System.out.println("Invalid input. Enter an integer between 0 and 59");
-              }
-            } catch (InputMismatchException e) {
-              System.out.println("Invalid input. Enter an integer between 0 and 59");
-              sc.next();
-            }
-          }
-
-          String line;
-          System.out.println("Please enter the line");
-          line = sc.next();
-
-          int trainNumber;
-          while (true) {
-            System.out.println("Please enter the train number:");
-            try {
-              trainNumber = sc.nextInt();
-              if (trainNumber >= 0 && trainNumber <= 999) {
-                for (TrainDeparture trainDeparture : trainList.getTrainList()) {
-                  if (trainDeparture.getTrainNumber() == trainNumber) {
-                    System.out.println("Train already exists");
-                    return;
-                  }
-                }
-                break;
-              } else {
-                System.out.println("Invalid input. Enter an integer between 0 and 999");
-              }
-            } catch (InputMismatchException e) {
-              System.out.println("Invalid input. Enter an integer between 0 and 999");
-              sc.next();
-            }
-          }
-
-          String destination;
-          System.out.println("Please enter the destination:");
-          destination = sc.next();
-
-          int track;
-          while (true) {
-            System.out.println("Please enter the track number:");
-            try {
-              track = sc.nextInt();
-              if (track >= 0 && track <= 99) {
-                break;
-              } else {
-                System.out.println("Invalid input. Enter an integer between 0 and 99");
-              }
-            } catch (InputMismatchException e) {
-              System.out.println("Invalid input. Enter an integer between 0 and 99");
-              sc.next();
-            }
-          }
-
-          int delay;
-          while (true) {
-            System.out.println("Please enter the delay in minutes:");
-            try {
-              delay = sc.nextInt();
-              if (delay >= 0 && delay <= 1439) {
-                break;
-              } else {
-                System.out.println("Invalid input. Enter an integer between 0 and 1439");
-              }
-            } catch (InputMismatchException e) {
-              System.out.println("Invalid input. Enter an integer between 0 and 1439");
-              sc.next();
-            }
-          }
+          int departureHour = validateIntegerInput("Please enter the departure hour:", 0, 23);
+          int departureMinute = validateIntegerInput("Please enter the departure minute:", 0, 59);
+          String line = validateStringInput("Please enter the line");
+          int trainNumber = validateIntegerInput("Please enter the train number:", 0, 999);
+          String destination = validateStringInput("Please enter the destination:");
+          int track = validateIntegerInput("Please enter the track number:", 0, 99);
+          int delay = validateIntegerInput("Please enter the delay in minutes:", 0, 1439);
           int delayHour = delay / 60;
           int delayMinute = delay % 60;
 
@@ -227,84 +160,12 @@ public class UserInterface {
         }
 
         if (trackAssigned.equals("y") && delayed.equals("n")) {
-
-          int departureHour;
-          while (true) {
-            System.out.println("Please enter the departure hour:");
-            try {
-              departureHour = sc.nextInt();
-              if (departureHour >= 0 && departureHour <= 23) {
-                break;
-              } else {
-                System.out.println("Invalid input. Enter an integer between 0 and 23");
-              }
-            } catch (InputMismatchException e) {
-              System.out.println("Invalid input. Enter an integer between 0 and 23");
-              sc.next();
-            }
-          }
-
-          int departureMinute;
-          while (true) {
-            System.out.println("Please enter the departure minute:");
-            try {
-              departureMinute = sc.nextInt();
-              if (departureMinute >= 0 && departureMinute <= 59) {
-                break;
-              } else {
-                System.out.println("Invalid input. Enter an integer between 0 and 59");
-              }
-            } catch (InputMismatchException e) {
-              System.out.println("Invalid input. Enter an integer between 0 and 59");
-              sc.next();
-            }
-          }
-
-          String line;
-          System.out.println("Please enter the line");
-          line = sc.next();
-
-          int trainNumber;
-          while (true) {
-            System.out.println("Please enter the train number:");
-            try {
-              trainNumber = sc.nextInt();
-              if (trainNumber >= 0 && trainNumber <= 999) {
-                for (TrainDeparture trainDeparture : trainList.getTrainList()) {
-                  if (trainDeparture.getTrainNumber() == trainNumber) {
-                    System.out.println("Train already exists");
-                    return;
-                  }
-                }
-                break;
-              } else {
-                System.out.println("Invalid input. Enter an integer between 0 and 999");
-              }
-            } catch (InputMismatchException e) {
-              System.out.println("Invalid input. Enter an integer between 0 and 999");
-              sc.next();
-            }
-          }
-
-          String destination;
-          System.out.println("Please enter the destination:");
-          destination = sc.next();
-
-          int track;
-          while (true) {
-            System.out.println("Please enter the track number:");
-            try {
-              track = sc.nextInt();
-              if (track >= 0 && track <= 99) {
-                break;
-              } else {
-                System.out.println("Invalid input. Enter an integer between 0 and 99");
-              }
-            } catch (InputMismatchException e) {
-              System.out.println("Invalid input. Enter an integer between 0 and 99");
-              sc.next();
-            }
-          }
+          int departureHour = validateIntegerInput("Please enter the departure hour:", 0, 23);
+          int departureMinute = validateIntegerInput("Please enter the departure minute:", 0, 59);
+          String line = validateStringInput("Please enter the line");
+          int trainNumber = validateIntegerInput("Please enter the train number:", 0, 999);
+          String destination = validateStringInput("Please enter the destination:");
+          int track = validateIntegerInput("Please enter the track number:", 0, 99);
 
           trainList.addTrainDepartureWithoutDelay(departureHour, departureMinute, line,
               trainNumber, destination, track);
@@ -313,83 +174,13 @@ public class UserInterface {
 
         if (trackAssigned.equals("n") && delayed.equals("y")) {
 
-          int departureHour;
-          while (true) {
-            System.out.println("Please enter the departure hour:");
-            try {
-              departureHour = sc.nextInt();
-              if (departureHour >= 0 && departureHour <= 23) {
-                break;
-              } else {
-                System.out.println("Invalid input. Enter an integer between 0 and 23");
-              }
-            } catch (InputMismatchException e) {
-              System.out.println("Invalid input. Enter an integer between 0 and 23");
-              sc.next();
-            }
-          }
+          int departureHour = validateIntegerInput("Please enter the departure hour:", 0, 23);
+          int departureMinute = validateIntegerInput("Please enter the departure minute:", 0, 59);
+          String line = validateStringInput("Please enter the line");
+          int trainNumber = validateIntegerInput("Please enter the train number:", 0, 999);
+          String destination = validateStringInput("Please enter the destination:");
+          int delay = validateIntegerInput("Please enter the delay in minutes:", 0, 1439);
 
-          int departureMinute;
-          while (true) {
-            System.out.println("Please enter the departure minute:");
-            try {
-              departureMinute = sc.nextInt();
-              if (departureMinute >= 0 && departureMinute <= 59) {
-                break;
-              } else {
-                System.out.println("Invalid input. Enter an integer between 0 and 59");
-              }
-            } catch (InputMismatchException e) {
-              System.out.println("Invalid input. Enter an integer between 0 and 59");
-              sc.next();
-            }
-          }
-
-          String line;
-          System.out.println("Please enter the line");
-          line = sc.next();
-
-          int trainNumber;
-          while (true) {
-            System.out.println("Please enter the train number:");
-            try {
-              trainNumber = sc.nextInt();
-              if (trainNumber >= 0 && trainNumber <= 999) {
-                for (TrainDeparture trainDeparture : trainList.getTrainList()) {
-                  if (trainDeparture.getTrainNumber() == trainNumber) {
-                    System.out.println("Train already exists");
-                    return;
-                  }
-                }
-                break;
-              } else {
-                System.out.println("Invalid input. Enter an integer between 0 and 999");
-              }
-            } catch (InputMismatchException e) {
-              System.out.println("Invalid input. Enter an integer between 0 and 999");
-              sc.next();
-            }
-          }
-
-          String destination;
-          System.out.println("Please enter the destination:");
-          destination = sc.next();
-
-          int delay;
-          while (true) {
-            System.out.println("Please enter the delay in minutes:");
-            try {
-              delay = sc.nextInt();
-              if (delay >= 0 && delay <= 1439) {
-                break;
-              } else {
-                System.out.println("Invalid input. Enter an integer between 0 and 1439");
-              }
-            } catch (InputMismatchException e) {
-              System.out.println("Invalid input. Enter an integer between 0 and 1439");
-              sc.next();
-            }
-          }
           int delayHour = delay / 60;
           int delayMinute = delay % 60;
 
@@ -400,67 +191,12 @@ public class UserInterface {
 
         if (trackAssigned.equals("n") && delayed.equals("n")) {
 
-          int departureHour;
-          while (true) {
-            System.out.println("Please enter the departure hour:");
-            try {
-              departureHour = sc.nextInt();
-              if (departureHour >= 0 && departureHour <= 23) {
-                break;
-              } else {
-                System.out.println("Invalid input. Enter an integer between 0 and 23");
-              }
-            } catch (InputMismatchException e) {
-              System.out.println("Invalid input. Enter an integer between 0 and 23");
-              sc.next();
-            }
-          }
+          int departureHour = validateIntegerInput("Please enter the departure hour:", 0, 23);
+          int departureMinute = validateIntegerInput("Please enter the departure minute:", 0, 59);
+          String line = validateStringInput("Please enter the line");
+          int trainNumber = validateIntegerInput("Please enter the train number:", 0, 999);
+          String destination = validateStringInput("Please enter the destination:");
 
-          int departureMinute;
-          while (true) {
-            System.out.println("Please enter the departure minute:");
-            try {
-              departureMinute = sc.nextInt();
-              if (departureMinute >= 0 && departureMinute <= 59) {
-                break;
-              } else {
-                System.out.println("Invalid input. Enter an integer between 0 and 59");
-              }
-            } catch (InputMismatchException e) {
-              System.out.println("Invalid input. Enter an integer between 0 and 59");
-              sc.next();
-            }
-          }
-
-          String line;
-          System.out.println("Please enter the line");
-          line = sc.next();
-
-          int trainNumber;
-          while (true) {
-            System.out.println("Please enter the train number:");
-            try {
-              trainNumber = sc.nextInt();
-              if (trainNumber >= 0 && trainNumber <= 999) {
-                for (TrainDeparture trainDeparture : trainList.getTrainList()) {
-                  if (trainDeparture.getTrainNumber() == trainNumber) {
-                    System.out.println("Train already exists");
-                    return;
-                  }
-                }
-                break;
-              } else {
-                System.out.println("Invalid input. Enter an integer between 0 and 999");
-              }
-            } catch (InputMismatchException e) {
-              System.out.println("Invalid input. Enter an integer between 0 and 999");
-              sc.next();
-            }
-          }
-
-          String destination;
-          System.out.println("Please enter the destination:");
-          destination = sc.next();
           trainList.addTrainDepartureWithoutDelayAndTrack(departureHour, departureMinute, line,
               trainNumber, destination);
           System.out.println("Train " + trainNumber + " has been added to the train list.");
@@ -469,43 +205,15 @@ public class UserInterface {
 
       case 3:
 
-        int trainNumber;
-        while (true) {
-          System.out.println("Please enter the train number:");
-          try {
-            trainNumber = sc.nextInt();
-            if (trainNumber >= 0 && trainNumber <= 999) {
-              break;
-            } else {
-              System.out.println("Invalid input. Enter an integer between 0 and 999");
-            }
-          } catch (InputMismatchException e) {
-            System.out.println("Invalid input. Enter an integer between 0 and 999");
-            sc.next();
-          }
-        }
+        int trainNumber = validateIntegerInput("Please enter the train number:", 0, 999);
         boolean trainFound = false;
         for (TrainDeparture traindeparture : trainList.getTrainList()) {
           if (traindeparture.getTrainNumber() == trainNumber) {
-            int track;
-            while (true) {
-              System.out.println("Please enter the track number:");
-              try {
-                track = sc.nextInt();
-                if (track >= 0 && track <= 99) {
-                  traindeparture.setTrack(track);
-                  System.out.println("Track " + track + " has been assigned to train "
-                      + trainNumber + ".");
-                  trainFound = true;
-                  break;
-                } else {
-                  System.out.println("Invalid input. Enter an integer between 0 and 99");
-                }
-              } catch (InputMismatchException e) {
-                System.out.println("Invalid input. Enter an integer between 0 and 99");
-                sc.next();
-              }
-            }
+            int track = validateIntegerInput("Please enter the track number:", 0, 99);
+            traindeparture.setTrack(track);
+            System.out.println("Track " + track + " has been assigned to train "
+                + trainNumber + ".");
+            trainFound = true;
             break;
           }
         }
@@ -516,43 +224,15 @@ public class UserInterface {
 
       case 4:
 
-        int trainNumber2;
-        while (true) {
-          System.out.println("Please enter the train number:");
-          try {
-            trainNumber2 = sc.nextInt();
-            if (trainNumber2 >= 0 && trainNumber2 <= 999) {
-              break;
-            } else {
-              System.out.println("Invalid input. Enter an integer between 0 and 999");
-            }
-          } catch (InputMismatchException e) {
-            System.out.println("Invalid input. Enter an integer between 0 and 999");
-            sc.next();
-          }
-        }
+        int trainNumber2 = validateIntegerInput("Please enter the train number:", 0, 999);
         boolean trainFound2 = false;
         for (TrainDeparture traindeparture : trainList.getTrainList()) {
           if (traindeparture.getTrainNumber() == trainNumber2) {
-            int delay;
-            while (true) {
-              System.out.println("Please enter the delay in minutes:");
-              try {
-                delay = sc.nextInt();
-                if (delay >= 0 && delay <= 1439) {
-                  traindeparture.setDelay(delay / 60, delay % 60);
-                  System.out.println("Delay is set to " + LocalTime.of(delay / 60, delay % 60)
-                      + " on train " + trainNumber2 + ".");
-                  trainFound2 = true;
-                  break;
-                } else {
-                  System.out.println("Invalid input. Enter an integer between 0 and 1439");
-                }
-              } catch (InputMismatchException e) {
-                System.out.println("Invalid input. Enter an integer between 0 and 1439");
-                sc.next();
-              }
-            }
+            int delay = validateIntegerInput("Please enter the delay in minutes:", 0, 1439);
+            traindeparture.setDelay(delay / 60, delay % 60);
+            System.out.println("Delay is set to " + LocalTime.of(delay / 60, delay % 60)
+                + " on train " + trainNumber2 + ".");
+            trainFound2 = true;
             break;
           }
         }
@@ -562,21 +242,7 @@ public class UserInterface {
         break;
 
       case 5:
-        int trainNumber3;
-        while (true) {
-          System.out.println("Please enter the train number:");
-          try {
-            trainNumber3 = sc.nextInt();
-            if (trainNumber3 >= 0 && trainNumber3 <= 999) {
-              break;
-            } else {
-              System.out.println("Invalid input. Enter an integer between 0 and 999");
-            }
-          } catch (InputMismatchException e) {
-            System.out.println("Invalid input. Enter an integer between 0 and 999");
-            sc.next();
-          }
-        }
+        int trainNumber3 = validateIntegerInput("Please enter the train number:", 0, 999);
         boolean trainFound3 = false;
         for (TrainDeparture traindeparture : trainList.getTrainList()) {
           if (traindeparture.getTrainNumber() == trainNumber3) {
@@ -591,8 +257,7 @@ public class UserInterface {
         break;
 
       case 6:
-        System.out.println("Please enter the destination:");
-        String destination = sc.next();
+        String destination = validateStringInput("Please enter the destination:");
         ArrayList<TrainDeparture> trainsWithDestination =
             trainList.findTrainsWithDestination(destination);
         if (trainsWithDestination.isEmpty()) {
@@ -605,37 +270,8 @@ public class UserInterface {
         break;
 
       case 7:
-        int currentHour;
-        while (true) {
-          System.out.println("Please enter the current hour:");
-          try {
-            currentHour = sc.nextInt();
-            if (currentHour >= 0 && currentHour <= 23) {
-              break;
-            } else {
-              System.out.println("Invalid input. Enter an integer between 0 and 23");
-            }
-          } catch (InputMismatchException e) {
-            System.out.println("Invalid input. Enter an integer between 0 and 23");
-            sc.next();
-          }
-        }
-
-        int currentMinute;
-        while (true) {
-          System.out.println("Please enter the current minute:");
-          try {
-            currentMinute = sc.nextInt();
-            if (currentMinute >= 0 && currentMinute <= 59) {
-              break;
-            } else {
-              System.out.println("Invalid input. Enter an integer between 0 and 59");
-            }
-          } catch (InputMismatchException e) {
-            System.out.println("Invalid input. Enter an integer between 0 and 59");
-            sc.next();
-          }
-        }
+        int currentHour = validateIntegerInput("Please enter the current hour:", 0, 23);
+        int currentMinute = validateIntegerInput("Please enter the current minute:", 0, 59);
         LocalTime enteredTime = LocalTime.of(currentHour, currentMinute);
         if (enteredTime.isBefore(currentTime)) {
           System.out.println("The selected time can't be earlier than the current time");
@@ -649,7 +285,7 @@ public class UserInterface {
 
       case 8:
         System.out.println("Thank you for using the Train Dispatch App!");
-        System.exit(0);
+        run = false;
         break;
 
       default:
