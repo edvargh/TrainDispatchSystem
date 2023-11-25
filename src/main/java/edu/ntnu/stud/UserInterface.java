@@ -16,6 +16,18 @@ import java.util.Scanner;
 since 0.3
  */
 public class UserInterface {
+
+  //Static variables for the menu
+  private static final int PRINT_LIST_OF_TRAINS = 1;
+  private static final int ADD_TRAIN_DEPARTURE = 2;
+  private static final int ASSIGN_TRACK_TO_TRAIN_DEPARTURE = 3;
+  private static final int ADD_DELAY_TO_TRAIN_DEPARTURE = 4;
+  private static final int FIND_TRAIN_WITH_TRAIN_NUMBER = 5;
+  private static final int FIND_TRAINS_WITH_DESTINATION = 6;
+  private static final int UPDATE_CURRENT_TIME = 7;
+  private static final int EXIT_PROGRAM = 8;
+
+
   private TrainList trainList;
   private LocalTime currentTime;
   private boolean run = true;
@@ -63,6 +75,21 @@ public class UserInterface {
       }
     }
     return false;
+  }
+
+  private String promptYesOrNo(String prompt) {
+    Scanner sc = new Scanner(System.in);
+    String input;
+    while (true) {
+      System.out.println(prompt);
+      input = sc.next();
+      if (input.equalsIgnoreCase("y") || input.equalsIgnoreCase("n")) {
+        break;
+      } else {
+        System.out.println("Please enter y or n");
+      }
+    }
+    return input;
   }
 
   /**
@@ -114,11 +141,11 @@ public class UserInterface {
         7. Update current time
         8. Exit the program
         """);
-    Scanner sc = new Scanner(System.in);
+
     int choice = validateIntegerInput("", 1, 8);
     switch (choice) {
 
-      case 1:
+      case PRINT_LIST_OF_TRAINS:
         if (trainList.getTrainList().isEmpty()) {
           System.out.println("No trains found");
         } else {
@@ -129,29 +156,10 @@ public class UserInterface {
         }
         break;
 
-      case 2:
+      case ADD_TRAIN_DEPARTURE:
 
-        String trackAssigned;
-        while (true) {
-          System.out.println("Has the train been assigned a track? (y/n)");
-          trackAssigned = sc.next();
-          if ("y".equals(trackAssigned) || "n".equals(trackAssigned)) {
-            break;
-          } else {
-            System.out.println("Please enter y or n");
-          }
-        }
-
-        String delayed;
-        while (true) {
-          System.out.println("Is the train currently delayed? (y/n)");
-          delayed = sc.next();
-          if ("y".equals(delayed) || "n".equals(delayed)) {
-            break;
-          } else {
-            System.out.println("Please enter y or n");
-          }
-        }
+        String trackAssigned = promptYesOrNo("Has the train been assigned a track? (y/n)");
+        String delayed = promptYesOrNo("Is the train currently delayed? (y/n)");
 
         if (trackAssigned.equals("y") && delayed.equals("y")) {
           int departureHour = validateIntegerInput("Please enter the departure hour:", 0, 23);
@@ -243,7 +251,7 @@ public class UserInterface {
         }
         break;
 
-      case 3:
+      case ASSIGN_TRACK_TO_TRAIN_DEPARTURE:
 
         int trainNumber = validateIntegerInput("Please enter the train number:", 0, 999);
         boolean trainFound = false;
@@ -262,7 +270,7 @@ public class UserInterface {
         }
         break;
 
-      case 4:
+      case ADD_DELAY_TO_TRAIN_DEPARTURE:
 
         int trainNumber2 = validateIntegerInput("Please enter the train number:", 0, 999);
         boolean trainFound2 = false;
@@ -281,7 +289,7 @@ public class UserInterface {
         }
         break;
 
-      case 5:
+      case FIND_TRAIN_WITH_TRAIN_NUMBER:
         int trainNumber3 = validateIntegerInput("Please enter the train number:", 0, 999);
         boolean trainFound3 = false;
         for (TrainDeparture traindeparture : trainList.getTrainList()) {
@@ -296,7 +304,7 @@ public class UserInterface {
         }
         break;
 
-      case 6:
+      case FIND_TRAINS_WITH_DESTINATION:
         String destination = validateStringInput("Please enter the destination:");
         ArrayList<TrainDeparture> trainsWithDestination =
             trainList.findTrainsWithDestination(destination);
@@ -309,7 +317,7 @@ public class UserInterface {
         }
         break;
 
-      case 7:
+      case UPDATE_CURRENT_TIME:
         int currentHour = validateIntegerInput("Please enter the current hour:", 0, 23);
         int currentMinute = validateIntegerInput("Please enter the current minute:", 0, 59);
         if (LocalTime.of(currentHour, currentMinute).isBefore(currentTime)) {
@@ -322,7 +330,7 @@ public class UserInterface {
         break;
 
 
-      case 8:
+      case EXIT_PROGRAM:
         System.out.println("Thank you for using the Train Dispatch App!");
         run = false;
         break;

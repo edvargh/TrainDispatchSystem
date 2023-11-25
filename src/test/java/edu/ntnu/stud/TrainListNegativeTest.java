@@ -5,9 +5,8 @@ import org.junit.jupiter.api.Test;
 public class TrainListNegativeTest {
 
 
-  /**
-   * Main Add Train Departure method
-   */
+
+  //Main Add Train Departure method
 
   @Test
   public void invalidDepartureHourTest() {
@@ -170,9 +169,7 @@ public class TrainListNegativeTest {
   }
 
 
-  /**
-   * Add Train Departure method without track
-   */
+  //Add Train Departure method without track
 
   @Test
   public void invalidDepartureHourAddTrainDepartureWithoutTrackTest() {
@@ -315,9 +312,7 @@ public class TrainListNegativeTest {
   }
 
 
-  /**
-   * Add Train Departure method without delay
-   */
+  //Add Train Departure method without delay
 
   @Test
   public void invalidDepartureHourAddTrainDepartureWithoutDelayTest() {
@@ -441,9 +436,7 @@ public class TrainListNegativeTest {
   }
 
 
-  /**
-   * Add Train Departure method without track and delay
-   */
+  //Add Train Departure method without track and delay
 
   @Test
   public void invalidDepartureHourAddTrainDepartureWithoutTrackAndDelayTest() {
@@ -547,6 +540,8 @@ public class TrainListNegativeTest {
 
 
 
+  //Find Train With Train Number method
+
   @Test
   public void findTrainWithTrainNumberInvalidTrainNumberTest() {
     try {
@@ -567,6 +562,9 @@ public class TrainListNegativeTest {
     }
   }
 
+
+  //Find Trains With Destination method
+
   @Test
   public void findTrainsWithDestinationInvalidDestinationTest() {
     try {
@@ -586,6 +584,9 @@ public class TrainListNegativeTest {
       System.out.println(e.getMessage());
     }
   }
+
+
+  //Remove Trains Already Departed method
 
   @Test
   public void removeTrainsAlreadyDepartedInvalidDepartureHourTest() {

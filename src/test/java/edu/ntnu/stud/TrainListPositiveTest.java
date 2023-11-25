@@ -4,6 +4,10 @@ import java.util.ArrayList;
 import org.junit.jupiter.api.Test;
 
 public class TrainListPositiveTest {
+
+
+  //AddTrainDeparture methods
+
   @Test
   public void addTrainDepartureTest() {
     TrainList trainList = new TrainList();
@@ -40,6 +44,9 @@ public class TrainListPositiveTest {
     trainList.printTrainList();
   }
 
+
+  //FindTrain methods
+
   @Test
   public void findTrainWithTrainNumberTest() {
     TrainList trainList = new TrainList();
@@ -61,6 +68,9 @@ public class TrainListPositiveTest {
     }
   }
 
+
+  //RemoveTrain method
+
   @Test
   public void removeTrainsAlreadyDepartedTest() {
     TrainList trainList = new TrainList();
@@ -70,6 +80,9 @@ public class TrainListPositiveTest {
     trainList.removeTrainsAlreadyDeparted(13, 0);
     trainList.printTrainList();
   }
+
+
+  //SortTrainList method
 
   @Test
   public void sortTrainListBasedOnDepartureTimeTest() {
