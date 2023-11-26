@@ -163,11 +163,11 @@ public class UserInterface {
         break;
 
       case FIND_TRAIN_WITH_TRAIN_NUMBER:
-        findTrainDepartureWithTrainNumber();
+        searchForTrainDepartureWithTrainNumber();
         break;
 
       case FIND_TRAINS_WITH_DESTINATION:
-        findTrainsWithDestination();
+        searchForTrainDeparturesWithDestination();
         break;
 
       case UPDATE_CURRENT_TIME:
@@ -296,9 +296,9 @@ public class UserInterface {
     }
   }
 
-  private void findTrainDepartureWithTrainNumber() {
+  private void searchForTrainDepartureWithTrainNumber() {
     int trainNumber = validateIntegerInput("Please enter the train number:", 0, 999);
-    TrainDeparture traindeparture = trainList.findTrainDepartureWithTrainNumber(trainNumber);
+    TrainDeparture traindeparture = trainList.searchForTrainDepartureWithTrainNumber(trainNumber);
     if (traindeparture == null) {
       System.out.println("Train not found");
     } else {
@@ -306,10 +306,10 @@ public class UserInterface {
     }
   }
 
-  private void findTrainsWithDestination() {
+  private void searchForTrainDeparturesWithDestination() {
     String destination = validateStringInput("Please enter the destination:");
     ArrayList<TrainDeparture> trainsWithDestination =
-        trainList.findTrainDeparturesWithDestination(destination);
+        trainList.searchForTrainDeparturesWithDestination(destination);
     if (trainsWithDestination.isEmpty()) {
       System.out.println("No trains found");
     } else {

@@ -140,7 +140,7 @@ public class TrainList {
    * @param line the line is the route the train follows
    * @return an ArrayList of train departure objects with the given line
    */
-  public ArrayList<TrainDeparture> findTrainDeparturesWithLine(String line) {
+  public ArrayList<TrainDeparture> searchForTrainDeparturesWithLine(String line) {
     validateStringNotEmptyOrNull(line);
     ArrayList<TrainDeparture> trainsWithLine = new ArrayList<>();
     for (TrainDeparture train : trainList) {
@@ -157,7 +157,7 @@ public class TrainList {
    * @param trainNumber a unique number representing a train departure within a 24-hour window
    * @return the train departure object with the given train number, or null if no such train exists
    */
-  public TrainDeparture findTrainDepartureWithTrainNumber(int trainNumber) {
+  public TrainDeparture searchForTrainDepartureWithTrainNumber(int trainNumber) {
     validateTrainNumber(trainNumber);
     for (TrainDeparture train : trainList) {
       if (train.getTrainNumber() == trainNumber) {
@@ -173,7 +173,7 @@ public class TrainList {
    * @param destination the ending station
    * @return an ArrayList of train departure objects with the given destination
    */
-  public ArrayList<TrainDeparture> findTrainDeparturesWithDestination(String destination) {
+  public ArrayList<TrainDeparture> searchForTrainDeparturesWithDestination(String destination) {
     validateStringNotEmptyOrNull(destination);
     ArrayList<TrainDeparture> trainsWithDestination = new ArrayList<>();
     for (TrainDeparture train : trainList) {
@@ -190,7 +190,7 @@ public class TrainList {
    * @param track the specific track within the station the train departs from
    * @return an ArrayList of train departure objects with the given track
    */
-  public ArrayList<TrainDeparture> findTrainDeparturesWithTrack(int track) {
+  public ArrayList<TrainDeparture> searchForTrainDeparturesWithTrack(int track) {
     validateTrack(track);
     ArrayList<TrainDeparture> trainsWithTrack = new ArrayList<>();
     for (TrainDeparture train : trainList) {
