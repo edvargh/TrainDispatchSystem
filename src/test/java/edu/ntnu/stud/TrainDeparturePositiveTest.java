@@ -86,14 +86,14 @@ public class TrainDeparturePositiveTest {
   }
 
   @Test
-  public void trainDepartureSetTrackTest() {
+  public void SetTrackTest() {
     TrainDeparture train1 = new TrainDeparture(12, 0, "F4", 100, "Trondheim", 1, 0, 5);
     train1.setTrack(2);
     System.out.println(train1);
   }
 
   @Test
-  public void trainDepartureSetDelayTest() {
+  public void SetDelayTest() {
     TrainDeparture train2 = new TrainDeparture(13, 5, "L2", 101, "Bergen", 2, 0, 10);
     train2.setDelay(0, 15);
     System.out.println(train2);

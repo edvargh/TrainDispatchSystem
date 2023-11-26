@@ -140,7 +140,7 @@ public class TrainList {
    * @param trainNumber a unique number representing a train departure within a 24-hour window
    * @return the train departure object with the given train number, or null if no such train exists
    */
-  public TrainDeparture findTrainWithTrainNumber(int trainNumber) {
+  public TrainDeparture findTrainDepartureWithTrainNumber(int trainNumber) {
     validateTrainNumber(trainNumber);
     for (TrainDeparture train : trainList) {
       if (train.getTrainNumber() == trainNumber) {
@@ -156,7 +156,7 @@ public class TrainList {
    * @param destination the ending station
    * @return an ArrayList of train departure objects with the given destination
    */
-  public ArrayList<TrainDeparture> findTrainsWithDestination(String destination) {
+  public ArrayList<TrainDeparture> findTrainDeparturesWithDestination(String destination) {
     validateStringNotEmptyOrNull(destination);
     ArrayList<TrainDeparture> trainsWithDestination = new ArrayList<>();
     for (TrainDeparture train : trainList) {
@@ -173,7 +173,7 @@ public class TrainList {
    * @param currentHour the current hour of the day
    * @param currentMinute the current minute of the hour
    */
-  public void removeTrainsAlreadyDeparted(int currentHour, int currentMinute) {
+  public void removeTrainDeparturesAlreadyDeparted(int currentHour, int currentMinute) {
     validateTime(currentHour, currentMinute);
     ArrayList<TrainDeparture> trainsToRemove = new ArrayList<>();
     for (TrainDeparture train : trainList) {
@@ -199,7 +199,7 @@ public class TrainList {
    *
    * @param trainNumber a unique number representing a train departure within a 24-hour window
    */
-  public void deleteTrain(int trainNumber) {
+  public void deleteTrainDeparture(int trainNumber) {
     validateTrainNumber(trainNumber);
     for (TrainDeparture train : trainList) {
       if (train.getTrainNumber() == trainNumber) {

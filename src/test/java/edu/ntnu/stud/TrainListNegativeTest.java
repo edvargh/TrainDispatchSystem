@@ -543,20 +543,20 @@ public class TrainListNegativeTest {
   //Find Train With Train Number method
 
   @Test
-  public void findTrainWithTrainNumberInvalidTrainNumberTest() {
+  public void findTrainDepartureWithTrainNumberInvalidTrainNumberTest() {
     try {
       TrainList trainList = new TrainList();
-      trainList.findTrainWithTrainNumber(1000);
+      trainList.findTrainDepartureWithTrainNumber(1000);
     } catch (IllegalArgumentException e) {
       System.out.println(e.getMessage());
     }
   }
 
   @Test
-  public void findTrainWithTrainNumberInvalidTrainNumber2Test() {
+  public void findTrainDepartureWithTrainNumberInvalidTrainNumber2Test() {
     try {
       TrainList trainList = new TrainList();
-      trainList.findTrainWithTrainNumber(-1);
+      trainList.findTrainDepartureWithTrainNumber(-1);
     } catch (IllegalArgumentException e) {
       System.out.println(e.getMessage());
     }
@@ -566,20 +566,20 @@ public class TrainListNegativeTest {
   //Find Trains With Destination method
 
   @Test
-  public void findTrainsWithDestinationInvalidDestinationTest() {
+  public void findTrainDeparturesWithDestinationInvalidDestinationTest() {
     try {
       TrainList trainList = new TrainList();
-      trainList.findTrainsWithDestination("");
+      trainList.findTrainDeparturesWithDestination("");
     } catch (IllegalArgumentException e) {
       System.out.println(e.getMessage());
     }
   }
 
   @Test
-  public void findTrainsWithDestinationInvalidDestination2Test() {
+  public void findTrainDeparturesWithDestinationInvalidDestination2Test() {
     try {
       TrainList trainList = new TrainList();
-      trainList.findTrainsWithDestination(null);
+      trainList.findTrainDeparturesWithDestination(null);
     } catch (IllegalArgumentException e) {
       System.out.println(e.getMessage());
     }
@@ -589,60 +589,60 @@ public class TrainListNegativeTest {
   //Remove Trains Already Departed method
 
   @Test
-  public void removeTrainsAlreadyDepartedInvalidDepartureHourTest() {
+  public void removeTrainDeparturesAlreadyDepartedInvalidDepartureHourTest() {
     try {
       TrainList trainList = new TrainList();
-      trainList.removeTrainsAlreadyDeparted(25, 0);
+      trainList.removeTrainDeparturesAlreadyDeparted(25, 0);
     } catch (IllegalArgumentException e) {
       System.out.println(e.getMessage());
     }
   }
 
   @Test
-  public void removeTrainsAlreadyDepartedInvalidDepartureHour2Test() {
+  public void removeTrainDeparturesAlreadyDepartedInvalidDepartureHour2Test() {
     try {
       TrainList trainList = new TrainList();
-      trainList.removeTrainsAlreadyDeparted(-1, 0);
+      trainList.removeTrainDeparturesAlreadyDeparted(-1, 0);
     } catch (IllegalArgumentException e) {
       System.out.println(e.getMessage());
     }
   }
 
   @Test
-  public void removeTrainsAlreadyDepartedInvalidDepartureMinuteTest() {
+  public void removeTrainDeparturesAlreadyDepartedInvalidDepartureMinuteTest() {
     try {
       TrainList trainList = new TrainList();
-      trainList.removeTrainsAlreadyDeparted(12, 61);
+      trainList.removeTrainDeparturesAlreadyDeparted(12, 61);
     } catch (IllegalArgumentException e) {
       System.out.println(e.getMessage());
     }
   }
 
   @Test
-  public void removeTrainsAlreadyDepartedInvalidDepartureMinute2Test() {
+  public void removeTrainDeparturesAlreadyDepartedInvalidDepartureMinute2Test() {
     try {
       TrainList trainList = new TrainList();
-      trainList.removeTrainsAlreadyDeparted(12, -1);
+      trainList.removeTrainDeparturesAlreadyDeparted(12, -1);
     } catch (IllegalArgumentException e) {
       System.out.println(e.getMessage());
     }
   }
 
   @Test
-  public void deleteTrainInvalidTrainNumberTest() {
+  public void deleteTrainDepartureInvalidTrainNumberTest() {
     try {
       TrainList trainList = new TrainList();
-      trainList.deleteTrain(1000);
+      trainList.deleteTrainDeparture(1000);
     } catch (IllegalArgumentException e) {
       System.out.println(e.getMessage());
     }
   }
 
   @Test
-  public void deleteTrainInvalidTrainNumber2Test() {
+  public void deleteTrainDepartureInvalidTrainNumber2Test() {
     try {
       TrainList trainList = new TrainList();
-      trainList.deleteTrain(-1);
+      trainList.deleteTrainDeparture(-1);
     } catch (IllegalArgumentException e) {
       System.out.println(e.getMessage());
     }
