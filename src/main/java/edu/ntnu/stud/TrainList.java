@@ -135,6 +135,23 @@ public class TrainList {
   }
 
   /**
+   * Finds all train departures in the list with the given line.
+   *
+   * @param line the line is the route the train follows
+   * @return an ArrayList of train departure objects with the given line
+   */
+  public ArrayList<TrainDeparture> findTrainDeparturesWithLine(String line) {
+    validateStringNotEmptyOrNull(line);
+    ArrayList<TrainDeparture> trainsWithLine = new ArrayList<>();
+    for (TrainDeparture train : trainList) {
+      if (train.getLine().equals(line)) {
+        trainsWithLine.add(train);
+      }
+    }
+    return trainsWithLine;
+  }
+
+  /**
    * Finds a train departure in the list based on train number.
    *
    * @param trainNumber a unique number representing a train departure within a 24-hour window
@@ -165,6 +182,23 @@ public class TrainList {
       }
     }
     return trainsWithDestination;
+  }
+
+  /**
+   * Finds all train departures in the list with the given track.
+   *
+   * @param track the specific track within the station the train departs from
+   * @return an ArrayList of train departure objects with the given track
+   */
+  public ArrayList<TrainDeparture> findTrainDeparturesWithTrack(int track) {
+    validateTrack(track);
+    ArrayList<TrainDeparture> trainsWithTrack = new ArrayList<>();
+    for (TrainDeparture train : trainList) {
+      if (train.getTrack() == track) {
+        trainsWithTrack.add(train);
+      }
+    }
+    return trainsWithTrack;
   }
 
   /**

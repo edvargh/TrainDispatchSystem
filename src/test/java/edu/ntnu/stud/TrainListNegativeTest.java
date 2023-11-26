@@ -539,6 +539,27 @@ public class TrainListNegativeTest {
   }
 
 
+  @Test
+  public void findTrainDepartureWithLineInvalidLineTest() {
+    try {
+      TrainList trainList = new TrainList();
+      trainList.findTrainDeparturesWithLine("");
+    } catch (IllegalArgumentException e) {
+      System.out.println(e.getMessage());
+    }
+  }
+
+  @Test
+  public void findTrainDepartureWithLineInvalidLine2Test() {
+    try {
+      TrainList trainList = new TrainList();
+      trainList.findTrainDeparturesWithLine(null);
+    } catch (IllegalArgumentException e) {
+      System.out.println(e.getMessage());
+    }
+  }
+
+
 
   //Find Train With Train Number method
 
@@ -580,6 +601,27 @@ public class TrainListNegativeTest {
     try {
       TrainList trainList = new TrainList();
       trainList.findTrainDeparturesWithDestination(null);
+    } catch (IllegalArgumentException e) {
+      System.out.println(e.getMessage());
+    }
+  }
+
+
+  @Test
+  public void findTrainDeparturesWithTrackInvalidTrackTest() {
+    try {
+      TrainList trainList = new TrainList();
+      trainList.findTrainDeparturesWithTrack(100);
+    } catch (IllegalArgumentException e) {
+      System.out.println(e.getMessage());
+    }
+  }
+
+  @Test
+  public void findTrainDeparturesWithTrackInvalidTrack2Test() {
+    try {
+      TrainList trainList = new TrainList();
+      trainList.findTrainDeparturesWithTrack(0);
     } catch (IllegalArgumentException e) {
       System.out.println(e.getMessage());
     }
