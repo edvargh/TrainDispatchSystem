@@ -146,14 +146,7 @@ public class UserInterface {
     switch (choice) {
 
       case PRINT_LIST_OF_TRAINS:
-        if (trainList.getTrainList().isEmpty()) {
-          System.out.println("No trains found");
-        } else {
-          trainList.sortTrainListBasedOnDepartureTime();
-          for (TrainDeparture trainDeparture : trainList.getTrainList()) {
-            System.out.println(trainDeparture);
-          }
-        }
+        printListOfTrains();
         break;
 
       case ADD_TRAIN_DEPARTURE:
@@ -161,92 +154,42 @@ public class UserInterface {
         break;
 
       case ASSIGN_TRACK_TO_TRAIN_DEPARTURE:
-
-        int trainNumber = validateIntegerInput("Please enter the train number:", 0, 999);
-        boolean trainFound = false;
-        for (TrainDeparture traindeparture : trainList.getTrainList()) {
-          if (traindeparture.getTrainNumber() == trainNumber) {
-            int track = validateIntegerInput("Please enter the track number:", 0, 99);
-            traindeparture.setTrack(track);
-            System.out.println("Track " + track + " has been assigned to train "
-                + trainNumber + ".");
-            trainFound = true;
-            break;
-          }
-        }
-        if (!trainFound) {
-          System.out.println("Train not found");
-        }
+        assignTrackToTrainDeparture();
         break;
 
       case ADD_DELAY_TO_TRAIN_DEPARTURE:
-
-        int trainNumber2 = validateIntegerInput("Please enter the train number:", 0, 999);
-        boolean trainFound2 = false;
-        for (TrainDeparture traindeparture : trainList.getTrainList()) {
-          if (traindeparture.getTrainNumber() == trainNumber2) {
-            int delay = validateIntegerInput("Please enter the delay in minutes:", 0, 1439);
-            traindeparture.setDelay(delay / 60, delay % 60);
-            System.out.println("Delay is set to " + LocalTime.of(delay / 60, delay % 60)
-                + " on train " + trainNumber2 + ".");
-            trainFound2 = true;
-            break;
-          }
-        }
-        if (!trainFound2) {
-          System.out.println("Train not found");
-        }
+        addDelayToTrainDeparture();
         break;
 
       case FIND_TRAIN_WITH_TRAIN_NUMBER:
-        int trainNumber3 = validateIntegerInput("Please enter the train number:", 0, 999);
-        boolean trainFound3 = false;
-        for (TrainDeparture traindeparture : trainList.getTrainList()) {
-          if (traindeparture.getTrainNumber() == trainNumber3) {
-            System.out.println(traindeparture);
-            trainFound3 = true;
-            break;
-          }
-        }
-        if (!trainFound3) {
-          System.out.println("Train not found");
-        }
+        findTrainWithTrainNumber();
         break;
 
       case FIND_TRAINS_WITH_DESTINATION:
-        String destination = validateStringInput("Please enter the destination:");
-        ArrayList<TrainDeparture> trainsWithDestination =
-            trainList.findTrainsWithDestination(destination);
-        if (trainsWithDestination.isEmpty()) {
-          System.out.println("No trains found");
-        } else {
-          for (TrainDeparture trainDeparture : trainsWithDestination) {
-            System.out.println(trainDeparture);
-          }
-        }
+        findTrainsWithDestination();
         break;
 
       case UPDATE_CURRENT_TIME:
-        int currentHour = validateIntegerInput("Please enter the current hour:", 0, 23);
-        int currentMinute = validateIntegerInput("Please enter the current minute:", 0, 59);
-        if (LocalTime.of(currentHour, currentMinute).isBefore(currentTime)) {
-          System.out.println("The selected time can't be earlier than the current time");
-        } else {
-          trainList.removeTrainsAlreadyDeparted(currentHour, currentMinute);
-          currentTime = LocalTime.of(currentHour, currentMinute);
-          System.out.println("The current time is now " + currentTime + ".");
-        }
+        updateCurrentTime();
         break;
 
 
       case EXIT_PROGRAM:
-        System.out.println("Thank you for using the Train Dispatch App!");
-        run = false;
+        exitProgram();
         break;
 
       default:
-        System.out.println("Invalid input. Enter an integer between 1 and 8");
-        break;
+    }
+  }
+
+  private void printListOfTrains() {
+    if (trainList.getTrainList().isEmpty()) {
+      System.out.println("No trains found");
+    } else {
+      trainList.sortTrainListBasedOnDepartureTime();
+      for (TrainDeparture trainDeparture : trainList.getTrainList()) {
+        System.out.println(trainDeparture);
+      }
     }
   }
 
@@ -300,5 +243,86 @@ public class UserInterface {
       }
     }
     System.out.println("Train " + trainNumber + " has been added to the train list.");
+  }
+
+  private void assignTrackToTrainDeparture() {
+    int trainNumber = validateIntegerInput("Please enter the train number:", 0, 999);
+    boolean trainFound = false;
+    for (TrainDeparture traindeparture : trainList.getTrainList()) {
+      if (traindeparture.getTrainNumber() == trainNumber) {
+        int track = validateIntegerInput("Please enter the track number:", 0, 99);
+        traindeparture.setTrack(track);
+        System.out.println("Track " + track + " has been assigned to train "
+            + trainNumber + ".");
+        trainFound = true;
+        break;
+      }
+    }
+    if (!trainFound) {
+      System.out.println("Train not found");
+    }
+  }
+
+  private void addDelayToTrainDeparture() {
+    int trainNumber2 = validateIntegerInput("Please enter the train number:", 0, 999);
+    boolean trainFound2 = false;
+    for (TrainDeparture traindeparture : trainList.getTrainList()) {
+      if (traindeparture.getTrainNumber() == trainNumber2) {
+        int delay = validateIntegerInput("Please enter the delay in minutes:", 0, 1439);
+        traindeparture.setDelay(delay / 60, delay % 60);
+        System.out.println("Delay is set to " + LocalTime.of(delay / 60, delay % 60)
+            + " on train " + trainNumber2 + ".");
+        trainFound2 = true;
+        break;
+      }
+    }
+    if (!trainFound2) {
+      System.out.println("Train not found");
+    }
+  }
+
+  private void findTrainWithTrainNumber() {
+    int trainNumber3 = validateIntegerInput("Please enter the train number:", 0, 999);
+    boolean trainFound3 = false;
+    for (TrainDeparture traindeparture : trainList.getTrainList()) {
+      if (traindeparture.getTrainNumber() == trainNumber3) {
+        System.out.println(traindeparture);
+        trainFound3 = true;
+        break;
+      }
+    }
+    if (!trainFound3) {
+      System.out.println("Train not found");
+    }
+  }
+
+  private void findTrainsWithDestination() {
+    String destination = validateStringInput("Please enter the destination:");
+    ArrayList<TrainDeparture> trainsWithDestination =
+        trainList.findTrainsWithDestination(destination);
+    if (trainsWithDestination.isEmpty()) {
+      System.out.println("No trains found");
+    } else {
+      for (TrainDeparture trainDeparture : trainsWithDestination) {
+        System.out.println(trainDeparture);
+      }
+    }
+  }
+
+  private void updateCurrentTime() {
+    int currentHour = validateIntegerInput("Please enter the current hour:", 0, 23);
+    int currentMinute = validateIntegerInput("Please enter the current minute:", 0, 59);
+    if (LocalTime.of(currentHour, currentMinute).isBefore(currentTime)) {
+      System.out.println("The selected time can't be earlier than the current time");
+    } else {
+      trainList.removeTrainsAlreadyDeparted(currentHour, currentMinute);
+      currentTime = LocalTime.of(currentHour, currentMinute);
+      System.out.println("The current time is now " + currentTime + ".");
+    }
+  }
+
+  private void exitProgram() {
+    System.out.println("Thank you for using the Train Dispatch App!");
+    run = false;
   }
 }
