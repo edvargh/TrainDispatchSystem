@@ -18,15 +18,22 @@ since 0.3
 public class UserInterface {
 
   //Static variables for the menu
-  private static final int PRINT_LIST_OF_TRAINS = 1;
+  private static final int PRINT_LIST_OF_TRAIN_DEPARTURES = 1;
   private static final int ADD_TRAIN_DEPARTURE = 2;
   private static final int ASSIGN_TRACK_TO_TRAIN_DEPARTURE = 3;
   private static final int ADD_DELAY_TO_TRAIN_DEPARTURE = 4;
-  private static final int FIND_TRAIN_WITH_TRAIN_NUMBER = 5;
-  private static final int FIND_TRAINS_WITH_DESTINATION = 6;
-  private static final int UPDATE_CURRENT_TIME = 7;
-  private static final int DELETE_TRAIN = 8;
-  private static final int EXIT_PROGRAM = 9;
+  private static final int SEARCH_FOR_TRAIN_DEPARTURES = 5;
+  private static final int UPDATE_CURRENT_TIME = 6;
+  private static final int DELETE_TRAIN = 7;
+  private static final int EXIT_PROGRAM = 8;
+
+  //Static variables for the search menu
+  private static final int SEARCH_FOR_TRAIN_DEPARTURES_WITH_LINE = 1;
+  private static final int SEARCH_FOR_TRAIN_DEPARTURE_WITH_TRAIN_NUMBER = 2;
+  private static final int SEARCH_FOR_TRAIN_DEPARTURES_WITH_DESTINATION = 3;
+  private static final int SEARCH_FOR_TRAIN_DEPARTURES_WITH_TRACK = 4;
+  private static final int BACK_TO_MAIN_MENU = 5;
+
 
   private TrainList trainList;
   private LocalTime currentTime;
@@ -136,17 +143,16 @@ public class UserInterface {
         2. Add train departure
         3. Assign track to a train departure
         4. Add delay to a train departure
-        5. Find train with train number
-        6. Find trains with destination
-        7. Update current time
-        8. Delete train
-        9. Exit the program
+        5. Search for train departures
+        6. Update current time
+        7. Delete train
+        8. Exit the program
         """);
 
-    int choice = validateIntegerInput("", 1, 9);
+    int choice = validateIntegerInput("", 1, 8);
     switch (choice) {
 
-      case PRINT_LIST_OF_TRAINS:
+      case PRINT_LIST_OF_TRAIN_DEPARTURES:
         printListOfTrains();
         break;
 
@@ -162,12 +168,8 @@ public class UserInterface {
         addDelayToTrainDeparture();
         break;
 
-      case FIND_TRAIN_WITH_TRAIN_NUMBER:
-        searchForTrainDepartureWithTrainNumber();
-        break;
-
-      case FIND_TRAINS_WITH_DESTINATION:
-        searchForTrainDeparturesWithDestination();
+      case SEARCH_FOR_TRAIN_DEPARTURES:
+        searchRegister();
         break;
 
       case UPDATE_CURRENT_TIME:
@@ -296,6 +298,18 @@ public class UserInterface {
     }
   }
 
+  private void searchForTrainDeparturesWithLine() {
+    String line = validateStringInput("Please enter the line:");
+    ArrayList<TrainDeparture> trainsWithLine = trainList.searchForTrainDeparturesWithLine(line);
+    if (trainsWithLine.isEmpty()) {
+      System.out.println("No trains found");
+    } else {
+      for (TrainDeparture trainDeparture : trainsWithLine) {
+        System.out.println(trainDeparture);
+      }
+    }
+  }
+
   private void searchForTrainDepartureWithTrainNumber() {
     int trainNumber = validateIntegerInput("Please enter the train number:", 0, 999);
     TrainDeparture traindeparture = trainList.searchForTrainDepartureWithTrainNumber(trainNumber);
@@ -314,6 +328,18 @@ public class UserInterface {
       System.out.println("No trains found");
     } else {
       for (TrainDeparture trainDeparture : trainsWithDestination) {
+        System.out.println(trainDeparture);
+      }
+    }
+  }
+
+  private void searchForTrainDeparturesWithTrack() {
+    int track = validateIntegerInput("Please enter the track number:", 0, 99);
+    ArrayList<TrainDeparture> trainsWithTrack = trainList.searchForTrainDeparturesWithTrack(track);
+    if (trainsWithTrack.isEmpty()) {
+      System.out.println("No trains found");
+    } else {
+      for (TrainDeparture trainDeparture : trainsWithTrack) {
         System.out.println(trainDeparture);
       }
     }
@@ -350,5 +376,46 @@ public class UserInterface {
   private void exitProgram() {
     System.out.println("Thank you for using the Train Dispatch App!");
     run = false;
+  }
+
+  private void searchRegister() {
+    boolean run = true;
+    while (run) {
+      System.out.println("""
+          
+          Please choose an option from the menu below:
+          1. Search for train departures with line
+          2. Search for train departure with train number
+          3. Search for train departures with destination
+          4. Search for train departures with track
+          5. Back to main menu
+          """);
+
+      int choice = validateIntegerInput("", 1, 5);
+      switch (choice) {
+
+        case SEARCH_FOR_TRAIN_DEPARTURES_WITH_LINE:
+          searchForTrainDeparturesWithLine();
+          break;
+
+        case SEARCH_FOR_TRAIN_DEPARTURE_WITH_TRAIN_NUMBER:
+          searchForTrainDepartureWithTrainNumber();
+          break;
+
+        case SEARCH_FOR_TRAIN_DEPARTURES_WITH_DESTINATION:
+          searchForTrainDeparturesWithDestination();
+          break;
+
+        case SEARCH_FOR_TRAIN_DEPARTURES_WITH_TRACK:
+          searchForTrainDeparturesWithTrack();
+          break;
+
+        case BACK_TO_MAIN_MENU:
+          run = false;
+          break;
+
+        default:
+      }
+    }
   }
 }
