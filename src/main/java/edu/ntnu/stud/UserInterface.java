@@ -269,6 +269,17 @@ public class UserInterface {
     for (TrainDeparture traindeparture : trainList.getTrainList()) {
       if (traindeparture.getTrainNumber() == trainNumber2) {
         int delay = validateIntegerInput("Please enter the delay in minutes:", 0, 1439);
+
+        int newHour = (traindeparture.getDepartureTime().getHour() * 60 + delay) / 60;
+
+        if (newHour > 23) {
+          System.out.println("The train will depart the next day, "
+              + "and is therefore removed from the list");
+          trainList.deleteTrain(traindeparture.getTrainNumber());
+          return;
+        }
+
+        System.out.println(newHour);
         traindeparture.setDelay(delay / 60, delay % 60);
         System.out.println("Delay is set to " + LocalTime.of(delay / 60, delay % 60)
             + " on train " + trainNumber2 + ".");

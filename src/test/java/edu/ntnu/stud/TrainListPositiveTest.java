@@ -97,6 +97,16 @@ public class TrainListPositiveTest {
   }
 
   @Test
+  public void deleteTrainTest() {
+    TrainList trainList = new TrainList();
+    trainList.addTrainDeparture(12, 0, "F4", 100, "Trondheim", 1, 0, 5);
+    trainList.addTrainDeparture(13, 5, "L2", 101, "Bergen", 2, 0, 10);
+    trainList.addTrainDeparture(14, 0, "L2", 102, "Ål", 3, 0, 15);
+    trainList.deleteTrain(101);
+    trainList.printTrainList();
+  }
+
+  @Test
   public void printTrainListTest() {
     TrainList trainList = new TrainList();
     trainList.addTrainDeparture(12, 0, "F4", 100, "Trondheim", 1, 0, 5);

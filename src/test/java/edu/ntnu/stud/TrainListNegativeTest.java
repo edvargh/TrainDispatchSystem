@@ -627,4 +627,24 @@ public class TrainListNegativeTest {
       System.out.println(e.getMessage());
     }
   }
+
+  @Test
+  public void deleteTrainInvalidTrainNumberTest() {
+    try {
+      TrainList trainList = new TrainList();
+      trainList.deleteTrain(1000);
+    } catch (IllegalArgumentException e) {
+      System.out.println(e.getMessage());
+    }
+  }
+
+  @Test
+  public void deleteTrainInvalidTrainNumber2Test() {
+    try {
+      TrainList trainList = new TrainList();
+      trainList.deleteTrain(-1);
+    } catch (IllegalArgumentException e) {
+      System.out.println(e.getMessage());
+    }
+  }
 }

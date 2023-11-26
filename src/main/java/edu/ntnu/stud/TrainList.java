@@ -195,6 +195,21 @@ public class TrainList {
   }
 
   /**
+   * Deletes a train departure from the list.
+   *
+   * @param trainNumber a unique number representing a train departure within a 24-hour window
+   */
+  public void deleteTrain(int trainNumber) {
+    validateTrainNumber(trainNumber);
+    for (TrainDeparture train : trainList) {
+      if (train.getTrainNumber() == trainNumber) {
+        trainList.remove(train);
+        break;
+      }
+    }
+  }
+
+  /**
    * Prints the list.
    */
   public void printTrainList() {
