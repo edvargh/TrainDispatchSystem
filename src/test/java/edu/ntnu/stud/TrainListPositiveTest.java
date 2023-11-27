@@ -5,8 +5,21 @@ import org.junit.jupiter.api.Test;
 
 public class TrainListPositiveTest {
 
+  //Get train list method
 
-  //AddTrainDeparture methods
+  @Test
+  public void getTrainListTest() {
+    TrainList trainList = new TrainList();
+    trainList.addTrainDeparture(12, 0, "F4", 100, "Trondheim", 1, 0, 5);
+    trainList.addTrainDeparture(13, 5, "L2", 101, "Bergen", 2, 0, 10);
+    trainList.addTrainDeparture(14, 0, "L2", 102, "Ål", 3, 0, 15);
+    for (TrainDeparture trainDeparture : trainList.getTrainList()) {
+      System.out.println(trainDeparture);
+    }
+  }
+
+
+  //Add train departure methods
 
   @Test
   public void addTrainDepartureTest() {
@@ -44,16 +57,16 @@ public class TrainListPositiveTest {
   @Test
   public void addTrainDepartureWithoutTrackAndDelayTest() {
     TrainList trainList = new TrainList();
-    trainList.addTrainDepartureWithoutDelayAndTrack(12, 0, "F4", 100, "Trondheim");
-    trainList.addTrainDepartureWithoutDelayAndTrack(13, 5, "L2", 101, "Bergen");
-    trainList.addTrainDepartureWithoutDelayAndTrack(14, 0, "L2", 102, "Ål");
+    trainList.addTrainDepartureWithoutTrackAndDelay(12, 0, "F4", 100, "Trondheim");
+    trainList.addTrainDepartureWithoutTrackAndDelay(13, 5, "L2", 101, "Bergen");
+    trainList.addTrainDepartureWithoutTrackAndDelay(14, 0, "L2", 102, "Ål");
     for (TrainDeparture trainDeparture : trainList.getTrainList()) {
       System.out.println(trainDeparture);
     }
   }
 
 
-  //FindTrain methods
+  //Search for train departure methods
 
   @Test
   public void searchForTrainDeparturesWithLineTest() {
@@ -102,10 +115,10 @@ public class TrainListPositiveTest {
   }
 
 
-  //RemoveTrain method
+  //Remove train departures already departed method
 
   @Test
-  public void removeTrainsAlreadyDepartedTest() {
+  public void removeTrainDeparturesAlreadyDepartedTest() {
     TrainList trainList = new TrainList();
     trainList.addTrainDeparture(12, 0, "F4", 100, "Trondheim", 1, 0, 5);
     trainList.addTrainDeparture(13, 5, "L2", 101, "Bergen", 2, 0, 10);
@@ -117,7 +130,7 @@ public class TrainListPositiveTest {
   }
 
 
-  //SortTrainList method
+  //Sort train list methods
 
   @Test
   public void sortTrainListBasedOnDepartureTimeTest() {
@@ -180,6 +193,9 @@ public class TrainListPositiveTest {
       System.out.println(trainDeparture);
     }
   }
+
+
+  //Delete train departure method
 
   @Test
   public void deleteTrainDepartureTest() {

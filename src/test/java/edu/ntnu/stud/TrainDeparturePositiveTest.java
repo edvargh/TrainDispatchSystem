@@ -3,6 +3,9 @@ package edu.ntnu.stud;
 import org.junit.jupiter.api.Test;
 
 public class TrainDeparturePositiveTest {
+
+  //Constructors
+
   @Test
   public void trainDepartureConstructorTest() {
     TrainDeparture train1 = new TrainDeparture(12, 0, "F4", 100, "Trondheim", 1, 0, 5);
@@ -42,6 +45,9 @@ public class TrainDeparturePositiveTest {
     System.out.println(train2);
     System.out.println(train3);
   }
+
+
+  //Getters
 
   @Test
   public void getDepartureTimeTest() {
@@ -85,6 +91,9 @@ public class TrainDeparturePositiveTest {
       System.out.println(train1.getDepartureTimePlusDelay());
   }
 
+
+  //Setters
+
   @Test
   public void SetTrackTest() {
     TrainDeparture train1 = new TrainDeparture(12, 0, "F4", 100, "Trondheim", 1, 0, 5);
@@ -99,9 +108,10 @@ public class TrainDeparturePositiveTest {
     System.out.println(train2);
   }
 
+  //toString
   @Test
   public void toStringTest() {
     TrainDeparture train1 = new TrainDeparture(12, 0, "F4", 100, "Trondheim", 1, 0, 5);
-    System.out.println(train1.toString());
+    System.out.println(train1);
   }
 }

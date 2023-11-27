@@ -59,31 +59,6 @@ public class TrainList {
   }
 
   /**
-   * Adds a train departure without delay to the list.
-   *
-   * @param departureHour the hour of the day the train leaves the station
-   * @param departureMinute the minute of the hour the train leaves the station
-   * @param line the line is the route the train follows
-   * @param trainNumber a unique number representing a train departure within a 24-hour window
-   * @param destination the ending station
-   * @param track the specific track within the station the train departs from
-   */
-  public void addTrainDepartureWithoutDelay(int departureHour, int departureMinute, String line,
-                                            int trainNumber, String destination, int track) {
-
-    checkDuplicateTrainNumber(trainNumber);
-    validateTime(departureHour, departureMinute);
-    validateStringNotEmptyOrNull(line);
-    validateTrainNumber(trainNumber);
-    validateStringNotEmptyOrNull(destination);
-    validateTrack(track);
-
-    TrainDeparture train = new TrainDeparture(departureHour, departureMinute, line,
-        trainNumber, destination, track);
-    trainList.add(train);
-  }
-
-  /**
    * Adds a train departure without track to the list.
    *
    * @param departureHour the hour of the day the train leaves the station
@@ -111,6 +86,31 @@ public class TrainList {
   }
 
   /**
+   * Adds a train departure without delay to the list.
+   *
+   * @param departureHour the hour of the day the train leaves the station
+   * @param departureMinute the minute of the hour the train leaves the station
+   * @param line the line is the route the train follows
+   * @param trainNumber a unique number representing a train departure within a 24-hour window
+   * @param destination the ending station
+   * @param track the specific track within the station the train departs from
+   */
+  public void addTrainDepartureWithoutDelay(int departureHour, int departureMinute, String line,
+                                            int trainNumber, String destination, int track) {
+
+    checkDuplicateTrainNumber(trainNumber);
+    validateTime(departureHour, departureMinute);
+    validateStringNotEmptyOrNull(line);
+    validateTrainNumber(trainNumber);
+    validateStringNotEmptyOrNull(destination);
+    validateTrack(track);
+
+    TrainDeparture train = new TrainDeparture(departureHour, departureMinute, line,
+        trainNumber, destination, track);
+    trainList.add(train);
+  }
+
+  /**
    * Adds a train departure without delay and track to the list.
    *
    * @param departureHour the hour of the day the train leaves the station
@@ -119,7 +119,7 @@ public class TrainList {
    * @param trainNumber a unique number representing a train departure within a 24-hour window
    * @param destination the ending station
    */
-  public void addTrainDepartureWithoutDelayAndTrack(int departureHour, int departureMinute,
+  public void addTrainDepartureWithoutTrackAndDelay(int departureHour, int departureMinute,
                                                     String line, int trainNumber,
                                                     String destination) {
 
@@ -159,9 +159,9 @@ public class TrainList {
    */
   public TrainDeparture searchForTrainDepartureWithTrainNumber(int trainNumber) {
     validateTrainNumber(trainNumber);
-    for (TrainDeparture train : trainList) {
-      if (train.getTrainNumber() == trainNumber) {
-        return train;
+    for (TrainDeparture traindeparture : trainList) {
+      if (traindeparture.getTrainNumber() == trainNumber) {
+        return traindeparture;
       }
     }
     return null;
@@ -209,13 +209,14 @@ public class TrainList {
    */
   public void removeTrainDeparturesAlreadyDeparted(int currentHour, int currentMinute) {
     validateTime(currentHour, currentMinute);
-    ArrayList<TrainDeparture> trainsToRemove = new ArrayList<>();
-    for (TrainDeparture train : trainList) {
-      if (train.getDepartureTimePlusDelay().isBefore(LocalTime.of(currentHour, currentMinute))) {
-        trainsToRemove.add(train);
+    ArrayList<TrainDeparture> trainDeparturesToRemove = new ArrayList<>();
+    for (TrainDeparture traindeparture : trainList) {
+      if (traindeparture.getDepartureTimePlusDelay()
+          .isBefore(LocalTime.of(currentHour, currentMinute))) {
+        trainDeparturesToRemove.add(traindeparture);
       }
     }
-    trainList.removeAll(trainsToRemove);
+    trainList.removeAll(trainDeparturesToRemove);
   }
 
   /**

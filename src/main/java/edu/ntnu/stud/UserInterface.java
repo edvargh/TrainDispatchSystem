@@ -60,11 +60,11 @@ public class UserInterface {
   public void init() {
     currentTime = LocalTime.of(0, 0);
     trainList = new TrainList();
-    trainList.addTrainDepartureWithoutDelayAndTrack(13, 0, "F4", 102, "Bergen");
+    trainList.addTrainDepartureWithoutTrackAndDelay(13, 0, "F4", 102, "Bergen");
     trainList.addTrainDepartureWithoutDelay(12, 5, "G4", 101, "Trondheim", 2);
     trainList.addTrainDepartureWithoutTrack(14, 0, "L2", 103, "Ål", 0, 15);
     trainList.addTrainDeparture(15, 0, "F4", 104, "Bergen", 1, 0, 15);
-    trainList.addTrainDepartureWithoutDelayAndTrack(16, 0, "L2", 105, "Ål");
+    trainList.addTrainDepartureWithoutTrackAndDelay(16, 0, "L2", 105, "Ål");
     trainList.addTrainDepartureWithoutDelay(17, 0, "G4", 106, "Trondheim", 3);
     trainList.addTrainDepartureWithoutTrack(18, 0, "G4", 107, "Bodø", 0, 15);
     trainList.addTrainDeparture(19, 0, "G4", 108, "Bodø", 1, 0, 15);
@@ -205,7 +205,7 @@ public class UserInterface {
             destination, delayHour, delayMinute);
 
       } else {
-        trainList.addTrainDepartureWithoutDelayAndTrack(departureHour, departureMinute, line,
+        trainList.addTrainDepartureWithoutTrackAndDelay(departureHour, departureMinute, line,
             trainNumber, destination);
       }
     }
