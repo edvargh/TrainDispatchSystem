@@ -229,6 +229,46 @@ public class TrainList {
   }
 
   /**
+   * Sorts the list based on line.
+   *
+   * @return the sorted list
+   */
+  public ArrayList<TrainDeparture> sortTrainListBasedOnLine() {
+    trainList.sort(Comparator.comparing(TrainDeparture::getLine));
+    return trainList;
+  }
+
+  /**
+   * Sorts the list based on train number.
+   *
+   * @return the sorted list
+   */
+  public ArrayList<TrainDeparture> sortTrainListBasedOnTrainNumber() {
+    trainList.sort(Comparator.comparing(TrainDeparture::getTrainNumber));
+    return trainList;
+  }
+
+  /**
+   * Sorts the list based on destination.
+   *
+   * @return the sorted list
+   */
+  public ArrayList<TrainDeparture> sortTrainListBasedOnDestination() {
+    trainList.sort(Comparator.comparing(TrainDeparture::getDestination));
+    return trainList;
+  }
+
+  /**
+   * Sorts the list based on track.
+   *
+   * @return the sorted list
+   */
+  public ArrayList<TrainDeparture> sortTrainListBasedOnTrack() {
+    trainList.sort(Comparator.comparing(TrainDeparture::getTrack));
+    return trainList;
+  }
+
+  /**
    * Deletes a train departure from the list.
    *
    * @param trainNumber a unique number representing a train departure within a 24-hour window

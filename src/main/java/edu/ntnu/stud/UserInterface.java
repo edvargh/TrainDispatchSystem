@@ -23,16 +23,29 @@ public class UserInterface {
   private static final int ASSIGN_TRACK_TO_TRAIN_DEPARTURE = 3;
   private static final int ADD_DELAY_TO_TRAIN_DEPARTURE = 4;
   private static final int SEARCH_FOR_TRAIN_DEPARTURES = 5;
-  private static final int UPDATE_CURRENT_TIME = 6;
-  private static final int DELETE_TRAIN = 7;
-  private static final int EXIT_PROGRAM = 8;
+  private static final int SORT_LIST_OF_TRAIN_DEPARTURES = 6;
+  private static final int UPDATE_CURRENT_TIME = 7;
+  private static final int DELETE_TRAIN = 8;
+  private static final int EXIT_PROGRAM = 9;
+
 
   //Static variables for the search menu
   private static final int SEARCH_FOR_TRAIN_DEPARTURES_WITH_LINE = 1;
   private static final int SEARCH_FOR_TRAIN_DEPARTURE_WITH_TRAIN_NUMBER = 2;
   private static final int SEARCH_FOR_TRAIN_DEPARTURES_WITH_DESTINATION = 3;
   private static final int SEARCH_FOR_TRAIN_DEPARTURES_WITH_TRACK = 4;
-  private static final int BACK_TO_MAIN_MENU = 5;
+
+
+  //Static variables for the sort menu
+  private static final int SORT_BY_DEPARTURE_TIME = 1;
+  private static final int SORT_BY_LINE = 2;
+  private static final int SORT_BY_TRAIN_NUMBER = 3;
+  private static final int SORT_BY_DESTINATION = 4;
+  private static final int SORT_BY_TRACK = 5;
+
+  //Back to main menu
+  private static final int BACK_TO_MAIN_MENU = 0;
+
 
 
   private TrainList trainList;
@@ -112,6 +125,10 @@ public class UserInterface {
     trainList.addTrainDepartureWithoutDelay(12, 5, "L2", 101, "Bergen", 2);
     trainList.addTrainDepartureWithoutTrack(14, 0, "L2", 103, "Ål", 0, 15);
     trainList.addTrainDeparture(15, 0, "F4", 104, "Bergen", 1, 0, 15);
+    trainList.addTrainDepartureWithoutDelayAndTrack(16, 0, "L2", 105, "Ål");
+    trainList.addTrainDepartureWithoutDelay(17, 0, "F4", 106, "Bergen", 3);
+    trainList.addTrainDepartureWithoutTrack(18, 0, "L2", 107, "Ål", 0, 15);
+    trainList.addTrainDeparture(19, 0, "F4", 108, "Bergen", 1, 0, 15);
   }
 
   /**
@@ -144,16 +161,17 @@ public class UserInterface {
         3. Assign track to a train departure
         4. Add delay to a train departure
         5. Search for train departures
-        6. Update current time
-        7. Delete train
-        8. Exit the program
+        6. Sort list of train departures
+        7. Update current time
+        8. Delete train
+        9. Exit the program
         """);
 
     int choice = validateIntegerInput("", 1, 8);
     switch (choice) {
 
       case PRINT_LIST_OF_TRAIN_DEPARTURES:
-        printListOfTrains();
+        printListOfTrainDepartures();
         break;
 
       case ADD_TRAIN_DEPARTURE:
@@ -172,6 +190,10 @@ public class UserInterface {
         searchRegister();
         break;
 
+      case SORT_LIST_OF_TRAIN_DEPARTURES:
+        sortRegister();
+        break;
+
       case UPDATE_CURRENT_TIME:
         updateCurrentTime();
         break;
@@ -188,7 +210,7 @@ public class UserInterface {
     }
   }
 
-  private void printListOfTrains() {
+  private void printListOfTrainDepartures() {
     if (trainList.getTrainList().isEmpty()) {
       System.out.println("No trains found");
     } else {
@@ -333,6 +355,41 @@ public class UserInterface {
     }
   }
 
+  private void sortRegisterByDepartureTime() {
+    trainList.sortTrainListBasedOnDepartureTime();
+    for (TrainDeparture trainDeparture : trainList.getTrainList()) {
+      System.out.println(trainDeparture);
+    }
+  }
+
+  private void sortRegisterByLine() {
+    trainList.sortTrainListBasedOnLine();
+    for (TrainDeparture trainDeparture : trainList.getTrainList()) {
+      System.out.println(trainDeparture);
+    }
+  }
+
+  private void sortRegisterByTrainNumber() {
+    trainList.sortTrainListBasedOnTrainNumber();
+    for (TrainDeparture trainDeparture : trainList.getTrainList()) {
+      System.out.println(trainDeparture);
+    }
+  }
+
+  private void sortRegisterByDestination() {
+    trainList.sortTrainListBasedOnDestination();
+    for (TrainDeparture trainDeparture : trainList.getTrainList()) {
+      System.out.println(trainDeparture);
+    }
+  }
+
+  private void sortRegisterByTrack() {
+    trainList.sortTrainListBasedOnTrack();
+    for (TrainDeparture trainDeparture : trainList.getTrainList()) {
+      System.out.println(trainDeparture);
+    }
+  }
+
   private void searchForTrainDeparturesWithTrack() {
     int track = validateIntegerInput("Please enter the track number:", 0, 99);
     ArrayList<TrainDeparture> trainsWithTrack = trainList.searchForTrainDeparturesWithTrack(track);
@@ -388,10 +445,10 @@ public class UserInterface {
           2. Search for train departure with train number
           3. Search for train departures with destination
           4. Search for train departures with track
-          5. Back to main menu
+          0. Back to main menu
           """);
 
-      int choice = validateIntegerInput("", 1, 5);
+      int choice = validateIntegerInput("", 0, 4);
       switch (choice) {
 
         case SEARCH_FOR_TRAIN_DEPARTURES_WITH_LINE:
@@ -408,6 +465,52 @@ public class UserInterface {
 
         case SEARCH_FOR_TRAIN_DEPARTURES_WITH_TRACK:
           searchForTrainDeparturesWithTrack();
+          break;
+
+        case BACK_TO_MAIN_MENU:
+          run = false;
+          break;
+
+        default:
+      }
+    }
+  }
+
+  private void sortRegister() {
+    boolean run = true;
+    while (run) {
+      System.out.println("""
+          
+          Please choose an option from the menu below:
+          1. Sort by departure time
+          2. Sort by line
+          3. Sort by train number
+          4. Sort by destination
+          5. Sort by track
+          0. Back to main menu
+          """);
+
+      int choice = validateIntegerInput("", 0, 5);
+      switch (choice) {
+
+        case SORT_BY_DEPARTURE_TIME:
+          sortRegisterByDepartureTime();
+          break;
+
+        case SORT_BY_LINE:
+          sortRegisterByLine();
+          break;
+
+        case SORT_BY_TRAIN_NUMBER:
+          sortRegisterByTrainNumber();
+          break;
+
+        case SORT_BY_DESTINATION:
+          sortRegisterByDestination();
+          break;
+
+        case SORT_BY_TRACK:
+          sortRegisterByTrack();
           break;
 
         case BACK_TO_MAIN_MENU:

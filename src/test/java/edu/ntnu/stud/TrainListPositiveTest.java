@@ -121,6 +121,56 @@ public class TrainListPositiveTest {
   }
 
   @Test
+  public void sortTrainListBasedOnLineTest() {
+    TrainList trainList = new TrainList();
+    trainList.addTrainDeparture(13, 5, "L2", 101, "Bergen", 2, 0, 10);
+    trainList.addTrainDeparture(14, 0, "L2", 102, "Ål", 3, 0, 15);
+    trainList.addTrainDeparture(12, 0, "F4", 100, "Trondheim", 1, 0, 5);
+    ArrayList<TrainDeparture> sortedTrainList = trainList.sortTrainListBasedOnLine();
+    for (TrainDeparture trainDeparture : sortedTrainList) {
+        System.out.println(trainDeparture);
+    }
+  }
+
+  @Test
+  public void sortTrainListBasedOnTrainNumberTest() {
+    TrainList trainList = new TrainList();
+    trainList.addTrainDeparture(13, 5, "L2", 101, "Bergen", 2, 0, 10);
+    trainList.addTrainDeparture(14, 0, "L2", 102, "Ål", 3, 0, 15);
+    trainList.addTrainDeparture(12, 0, "F4", 100, "Trondheim", 1, 0, 5);
+    ArrayList<TrainDeparture> sortedTrainList = trainList.sortTrainListBasedOnTrainNumber();
+    for (TrainDeparture trainDeparture : sortedTrainList) {
+        System.out.println(trainDeparture);
+    }
+  }
+
+  @Test
+  public void sortTrainListBasedOnDestinationTest() {
+    TrainList trainList = new TrainList();
+    trainList.addTrainDeparture(13, 5, "L2", 101, "Bergen", 2, 0, 10);
+    trainList.addTrainDeparture(14, 0, "L2", 102, "Ål", 3, 0, 15);
+    trainList.addTrainDeparture(12, 0, "F4", 100, "Trondheim", 1, 0, 5);
+    trainList.addTrainDeparture(15, 0, "L2", 103, "Ål", 4, 0, 20);
+    ArrayList<TrainDeparture> sortedTrainList = trainList.sortTrainListBasedOnDestination();
+    for (TrainDeparture trainDeparture : sortedTrainList) {
+        System.out.println(trainDeparture);
+    }
+  }
+
+  @Test
+  public void sortTrainListBasedOnTrackTest() {
+    TrainList trainList = new TrainList();
+    trainList.addTrainDeparture(13, 5, "L2", 101, "Bergen", 2, 0, 10);
+    trainList.addTrainDeparture(14, 0, "L2", 102, "Ål", 3, 0, 15);
+    trainList.addTrainDeparture(12, 0, "F4", 100, "Trondheim", 1, 0, 5);
+    trainList.addTrainDeparture(15, 0, "L2", 103, "Ål", 4, 0, 20);
+    ArrayList<TrainDeparture> sortedTrainList = trainList.sortTrainListBasedOnTrack();
+    for (TrainDeparture trainDeparture : sortedTrainList) {
+        System.out.println(trainDeparture);
+    }
+  }
+
+  @Test
   public void deleteTrainDepartureTest() {
     TrainList trainList = new TrainList();
     trainList.addTrainDeparture(12, 0, "F4", 100, "Trondheim", 1, 0, 5);
