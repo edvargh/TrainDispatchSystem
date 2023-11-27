@@ -26,7 +26,7 @@ public class UserInterface {
   private static final int SORT_LIST_OF_TRAIN_DEPARTURES = 6;
   private static final int UPDATE_CURRENT_TIME = 7;
   private static final int DELETE_TRAIN = 8;
-  private static final int EXIT_PROGRAM = 9;
+  private static final int EXIT_PROGRAM = 0;
 
 
   //Static variables for the search menu
@@ -153,21 +153,9 @@ public class UserInterface {
    * The user can choose to exit the program.
    */
   public void showMenu() {
-    System.out.println("""
-        
-        Please choose an option from the menu below:
-        1. Print list of trains
-        2. Add train departure
-        3. Assign track to a train departure
-        4. Add delay to a train departure
-        5. Search for train departures
-        6. Sort list of train departures
-        7. Update current time
-        8. Delete train
-        9. Exit the program
-        """);
+    Menu.printMainMenu();
 
-    int choice = validateIntegerInput("", 1, 8);
+    int choice = validateIntegerInput("", 0, 8);
     switch (choice) {
 
       case PRINT_LIST_OF_TRAIN_DEPARTURES:
@@ -355,6 +343,18 @@ public class UserInterface {
     }
   }
 
+  private void searchForTrainDeparturesWithTrack() {
+    int track = validateIntegerInput("Please enter the track number:", 0, 99);
+    ArrayList<TrainDeparture> trainsWithTrack = trainList.searchForTrainDeparturesWithTrack(track);
+    if (trainsWithTrack.isEmpty()) {
+      System.out.println("No trains found");
+    } else {
+      for (TrainDeparture trainDeparture : trainsWithTrack) {
+        System.out.println(trainDeparture);
+      }
+    }
+  }
+
   private void sortRegisterByDepartureTime() {
     trainList.sortTrainListBasedOnDepartureTime();
     for (TrainDeparture trainDeparture : trainList.getTrainList()) {
@@ -387,18 +387,6 @@ public class UserInterface {
     trainList.sortTrainListBasedOnTrack();
     for (TrainDeparture trainDeparture : trainList.getTrainList()) {
       System.out.println(trainDeparture);
-    }
-  }
-
-  private void searchForTrainDeparturesWithTrack() {
-    int track = validateIntegerInput("Please enter the track number:", 0, 99);
-    ArrayList<TrainDeparture> trainsWithTrack = trainList.searchForTrainDeparturesWithTrack(track);
-    if (trainsWithTrack.isEmpty()) {
-      System.out.println("No trains found");
-    } else {
-      for (TrainDeparture trainDeparture : trainsWithTrack) {
-        System.out.println(trainDeparture);
-      }
     }
   }
 
@@ -438,15 +426,7 @@ public class UserInterface {
   private void searchRegister() {
     boolean run = true;
     while (run) {
-      System.out.println("""
-          
-          Please choose an option from the menu below:
-          1. Search for train departures with line
-          2. Search for train departure with train number
-          3. Search for train departures with destination
-          4. Search for train departures with track
-          0. Back to main menu
-          """);
+      Menu.printSearchMenu();
 
       int choice = validateIntegerInput("", 0, 4);
       switch (choice) {
@@ -479,16 +459,7 @@ public class UserInterface {
   private void sortRegister() {
     boolean run = true;
     while (run) {
-      System.out.println("""
-          
-          Please choose an option from the menu below:
-          1. Sort by departure time
-          2. Sort by line
-          3. Sort by train number
-          4. Sort by destination
-          5. Sort by track
-          0. Back to main menu
-          """);
+      Menu.printSortMenu();
 
       int choice = validateIntegerInput("", 0, 5);
       switch (choice) {
