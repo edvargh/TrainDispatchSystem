@@ -16,15 +16,15 @@ since 0.3
 public class UserInterface {
 
   //Static variables for the menu
-  private static final int PRINT_LIST_OF_TRAIN_DEPARTURES = 1;
-  private static final int ADD_TRAIN_DEPARTURE = 2;
-  private static final int ASSIGN_TRACK_TO_TRAIN_DEPARTURE = 3;
+  private static final int PRINT_THE_TRAIN_LIST_SORTED_BY_DEPARTURE_TIME = 1;
+  private static final int ADD_A_TRAIN_DEPARTURE_TO_THE_LIST = 2;
+  private static final int ASSIGN_A_TRACK_TO_A_TRAIN_DEPARTURE = 3;
   private static final int ADD_DELAY_TO_TRAIN_DEPARTURE = 4;
   private static final int SEARCH_FOR_TRAIN_DEPARTURES = 5;
-  private static final int SORT_LIST_OF_TRAIN_DEPARTURES = 6;
-  private static final int UPDATE_CURRENT_TIME = 7;
-  private static final int DELETE_TRAIN = 8;
-  private static final int EXIT_PROGRAM = 9;
+  private static final int SORT_THE_LIST_OF_TRAIN_DEPARTURES = 6;
+  private static final int UPDATE_THE_CURRENT_TIME = 7;
+  private static final int DELETE_A_TRAIN_DEPARTURE_FROM_THE_LIST = 8;
+  private static final int EXIT_THE_PROGRAM = 9;
 
 
   //Static variables for the search menu
@@ -61,13 +61,13 @@ public class UserInterface {
     currentTime = LocalTime.of(0, 0);
     trainList = new TrainList();
     trainList.addTrainDepartureWithoutDelayAndTrack(13, 0, "F4", 102, "Bergen");
-    trainList.addTrainDepartureWithoutDelay(12, 5, "L2", 101, "Bergen", 2);
+    trainList.addTrainDepartureWithoutDelay(12, 5, "G4", 101, "Trondheim", 2);
     trainList.addTrainDepartureWithoutTrack(14, 0, "L2", 103, "Ål", 0, 15);
     trainList.addTrainDeparture(15, 0, "F4", 104, "Bergen", 1, 0, 15);
     trainList.addTrainDepartureWithoutDelayAndTrack(16, 0, "L2", 105, "Ål");
-    trainList.addTrainDepartureWithoutDelay(17, 0, "F4", 106, "Bergen", 3);
-    trainList.addTrainDepartureWithoutTrack(18, 0, "L2", 107, "Ål", 0, 15);
-    trainList.addTrainDeparture(19, 0, "F4", 108, "Bergen", 1, 0, 15);
+    trainList.addTrainDepartureWithoutDelay(17, 0, "G4", 106, "Trondheim", 3);
+    trainList.addTrainDepartureWithoutTrack(18, 0, "G4", 107, "Bodø", 0, 15);
+    trainList.addTrainDeparture(19, 0, "G4", 108, "Bodø", 1, 0, 15);
   }
 
   /**
@@ -94,18 +94,18 @@ public class UserInterface {
   public void showMenu() {
     Menu.printMainMenu();
 
-    int choice = InputValidator.validateIntegerInput("", 1, 9);
+    int choice = InputValidator.validateIntegerInput("Please enter an option below:", 1, 9);
     switch (choice) {
 
-      case PRINT_LIST_OF_TRAIN_DEPARTURES:
-        printListOfTrainDepartures();
+      case PRINT_THE_TRAIN_LIST_SORTED_BY_DEPARTURE_TIME:
+        printTrainListSortedByDepartureTime();
         break;
 
-      case ADD_TRAIN_DEPARTURE:
+      case ADD_A_TRAIN_DEPARTURE_TO_THE_LIST:
         addTrainDeparture();
         break;
 
-      case ASSIGN_TRACK_TO_TRAIN_DEPARTURE:
+      case ASSIGN_A_TRACK_TO_A_TRAIN_DEPARTURE:
         assignTrackToTrainDeparture();
         break;
 
@@ -117,19 +117,19 @@ public class UserInterface {
         searchRegister();
         break;
 
-      case SORT_LIST_OF_TRAIN_DEPARTURES:
+      case SORT_THE_LIST_OF_TRAIN_DEPARTURES:
         sortRegister();
         break;
 
-      case UPDATE_CURRENT_TIME:
+      case UPDATE_THE_CURRENT_TIME:
         updateCurrentTime();
         break;
 
-      case DELETE_TRAIN:
+      case DELETE_A_TRAIN_DEPARTURE_FROM_THE_LIST:
         deleteTrain();
         break;
 
-      case EXIT_PROGRAM:
+      case EXIT_THE_PROGRAM:
         exitProgram();
         break;
 
@@ -137,15 +137,9 @@ public class UserInterface {
     }
   }
 
-  private void printListOfTrainDepartures() {
-    if (trainList.getTrainList().isEmpty()) {
-      System.out.println("No trains found");
-    } else {
-      trainList.sortTrainListBasedOnDepartureTime();
-      for (TrainDeparture trainDeparture : trainList.getTrainList()) {
-        System.out.println(trainDeparture);
-      }
-    }
+  private void printTrainListSortedByDepartureTime() {
+    trainList.sortTrainListBasedOnDepartureTime();
+    printListOfTrainDepartures(trainList.getTrainList());
   }
 
   private void addTrainDeparture() {
@@ -269,13 +263,7 @@ public class UserInterface {
   private void searchForTrainDeparturesWithLine() {
     String line = InputValidator.validateStringInput("Please enter the line:");
     ArrayList<TrainDeparture> trainsWithLine = trainList.searchForTrainDeparturesWithLine(line);
-    if (trainsWithLine.isEmpty()) {
-      System.out.println("No trains found");
-    } else {
-      for (TrainDeparture trainDeparture : trainsWithLine) {
-        System.out.println(trainDeparture);
-      }
-    }
+    printListOfTrainDepartures(trainsWithLine);
   }
 
   private void searchForTrainDepartureWithTrainNumber() {
@@ -292,60 +280,38 @@ public class UserInterface {
     String destination = InputValidator.validateStringInput("Please enter the destination:");
     ArrayList<TrainDeparture> trainsWithDestination =
         trainList.searchForTrainDeparturesWithDestination(destination);
-    if (trainsWithDestination.isEmpty()) {
-      System.out.println("No trains found");
-    } else {
-      for (TrainDeparture trainDeparture : trainsWithDestination) {
-        System.out.println(trainDeparture);
-      }
-    }
+    printListOfTrainDepartures(trainsWithDestination);
   }
 
   private void searchForTrainDeparturesWithTrack() {
     int track = InputValidator.validateIntegerInput("Please enter the track number:", 0, 99);
     ArrayList<TrainDeparture> trainsWithTrack = trainList.searchForTrainDeparturesWithTrack(track);
-    if (trainsWithTrack.isEmpty()) {
-      System.out.println("No trains found");
-    } else {
-      for (TrainDeparture trainDeparture : trainsWithTrack) {
-        System.out.println(trainDeparture);
-      }
-    }
+    printListOfTrainDepartures(trainsWithTrack);
   }
 
   private void sortRegisterByDepartureTime() {
     trainList.sortTrainListBasedOnDepartureTime();
-    for (TrainDeparture trainDeparture : trainList.getTrainList()) {
-      System.out.println(trainDeparture);
-    }
+    printListOfTrainDepartures(trainList.getTrainList());
   }
 
   private void sortRegisterByLine() {
     trainList.sortTrainListBasedOnLine();
-    for (TrainDeparture trainDeparture : trainList.getTrainList()) {
-      System.out.println(trainDeparture);
-    }
+    printListOfTrainDepartures(trainList.getTrainList());
   }
 
   private void sortRegisterByTrainNumber() {
     trainList.sortTrainListBasedOnTrainNumber();
-    for (TrainDeparture trainDeparture : trainList.getTrainList()) {
-      System.out.println(trainDeparture);
-    }
+    printListOfTrainDepartures(trainList.getTrainList());
   }
 
   private void sortRegisterByDestination() {
     trainList.sortTrainListBasedOnDestination();
-    for (TrainDeparture trainDeparture : trainList.getTrainList()) {
-      System.out.println(trainDeparture);
-    }
+    printListOfTrainDepartures(trainList.getTrainList());
   }
 
   private void sortRegisterByTrack() {
     trainList.sortTrainListBasedOnTrack();
-    for (TrainDeparture trainDeparture : trainList.getTrainList()) {
-      System.out.println(trainDeparture);
-    }
+    printListOfTrainDepartures(trainList.getTrainList());
   }
 
   private void updateCurrentTime() {
@@ -396,12 +362,23 @@ public class UserInterface {
     return newHour > 23;
   }
 
+  private void printListOfTrainDepartures(ArrayList<TrainDeparture> trainDepartures) {
+    if (trainDepartures.isEmpty()) {
+      System.out.println("No trains found");
+    } else {
+      for (TrainDeparture trainDeparture : trainDepartures) {
+        System.out.println(trainDeparture);
+      }
+    }
+
+  }
+
   private void searchRegister() {
     boolean run = true;
     while (run) {
       Menu.printSearchMenu();
 
-      int choice = InputValidator.validateIntegerInput("", 0, 4);
+      int choice = InputValidator.validateIntegerInput("Please enter an option below:", 0, 4);
       switch (choice) {
 
         case SEARCH_FOR_TRAIN_DEPARTURES_WITH_LINE:
@@ -434,7 +411,7 @@ public class UserInterface {
     while (run) {
       Menu.printSortMenu();
 
-      int choice = InputValidator.validateIntegerInput("", 0, 5);
+      int choice = InputValidator.validateIntegerInput("Please enter an option below:", 0, 5);
       switch (choice) {
 
         case SORT_BY_DEPARTURE_TIME:

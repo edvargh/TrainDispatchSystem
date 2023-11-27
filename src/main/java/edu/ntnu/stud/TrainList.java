@@ -229,7 +229,7 @@ public class TrainList {
   }
 
   /**
-   * Sorts the list based on line.
+   * Sorts the list based on the line.
    *
    * @return the sorted list
    */
@@ -239,7 +239,7 @@ public class TrainList {
   }
 
   /**
-   * Sorts the list based on train number.
+   * Sorts the list based on the train number.
    *
    * @return the sorted list
    */
@@ -249,7 +249,7 @@ public class TrainList {
   }
 
   /**
-   * Sorts the list based on destination.
+   * Sorts the list based on the destination.
    *
    * @return the sorted list
    */
@@ -259,7 +259,7 @@ public class TrainList {
   }
 
   /**
-   * Sorts the list based on track.
+   * Sorts the list based on the track.
    *
    * @return the sorted list
    */
@@ -282,17 +282,6 @@ public class TrainList {
       }
     }
   }
-
-  /**
-   * Prints the list.
-   */
-  public void printTrainList() {
-    for (TrainDeparture train : trainList) {
-      System.out.println(train);
-    }
-  }
-
-
 
   /**
    * This method validates the train number.
