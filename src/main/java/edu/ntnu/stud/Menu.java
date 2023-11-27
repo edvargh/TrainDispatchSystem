@@ -1,25 +1,37 @@
 package edu.ntnu.stud;
 
+/**
+ * This class contains the menu options for the user interface.
+ */
 public class Menu {
 
+  /**
+   * Private constructor to prevent instantiation.
+   */
   private Menu() {}
 
+  /**
+   * Prints the main menu.
+   */
   protected static void printMainMenu() {
     System.out.println("""
         
         Please choose an option from the menu below:
-        1. Print list of trains
-        2. Add train departure
-        3. Assign track to a train departure
+        1. Print the train list sorted by departure time
+        2. Add a train departure to the list
+        3. Assign a track to a train departure
         4. Add delay to a train departure
         5. Search for train departures
-        6. Sort list of train departures
-        7. Update current time
-        8. Delete train
-        0. Exit the program
+        6. Sort the list of train departures
+        7. Update the current time
+        8. Delete a train departure from the list
+        9. Exit the program
         """);
   }
 
+  /**
+   * Prints the search menu.
+   */
   protected static void printSearchMenu() {
     System.out.println("""
           
@@ -32,6 +44,9 @@ public class Menu {
         """);
   }
 
+  /**
+   * Prints the sort menu.
+   */
   protected static void printSortMenu() {
     System.out.println("""
           

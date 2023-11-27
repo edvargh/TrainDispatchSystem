@@ -2,7 +2,6 @@ package edu.ntnu.stud;
 
 import java.time.LocalTime;
 import java.util.ArrayList;
-import java.util.Scanner;
 
 /**
  * This class represents the user interface for the train dispatch application.
@@ -25,7 +24,7 @@ public class UserInterface {
   private static final int SORT_LIST_OF_TRAIN_DEPARTURES = 6;
   private static final int UPDATE_CURRENT_TIME = 7;
   private static final int DELETE_TRAIN = 8;
-  private static final int EXIT_PROGRAM = 0;
+  private static final int EXIT_PROGRAM = 9;
 
 
   //Static variables for the search menu
@@ -95,7 +94,7 @@ public class UserInterface {
   public void showMenu() {
     Menu.printMainMenu();
 
-    int choice = InputValidator.validateIntegerInput("", 0, 8);
+    int choice = InputValidator.validateIntegerInput("", 1, 9);
     switch (choice) {
 
       case PRINT_LIST_OF_TRAIN_DEPARTURES:
@@ -154,27 +153,36 @@ public class UserInterface {
     int trainNumber = InputValidator.validateIntegerInput("Please enter the train number:", 0, 999);
 
     if (checkDuplicateTrainNumber(trainNumber)) {
-      String tryAgain = InputValidator.promptYesOrNo("Train number already exists. Do you want to try again with a new train number? (y/n)");
+      String tryAgain = InputValidator.promptYesOrNo("Train number already exists. "
+          + "Do you want to try again with a new train number? (y/n)");
       if (tryAgain.equalsIgnoreCase("y")) {
         addTrainDeparture();
       }
       return;
     }
-    int departureHour = InputValidator.validateIntegerInput("Please enter the departure hour:", 0, 23);
-    int departureMinute = InputValidator.validateIntegerInput("Please enter the departure minute:", 0, 59);
+    int departureHour = InputValidator.validateIntegerInput(
+        "Please enter the departure hour:", 0, 23);
+    int departureMinute = InputValidator.validateIntegerInput(
+        "Please enter the departure minute:", 0, 59);
     String line = InputValidator.validateStringInput("Please enter the line");
 
 
     String destination = InputValidator.validateStringInput("Please enter the destination");
-    String trackAssigned = InputValidator.promptYesOrNo("Has the train been assigned a track? (y/n)");
+    String trackAssigned = InputValidator.promptYesOrNo(
+        "Has the train been assigned a track? (y/n)");
 
-    if (trackAssigned.equals("y")) {
+    if (trackAssigned.equalsIgnoreCase("y")) {
       int track = InputValidator.validateIntegerInput("Please enter the track number:", 0, 99);
 
       String delayed = InputValidator.promptYesOrNo("Is the train currently delayed? (y/n)");
 
-      if (delayed.equals("y")) {
-        int delay = InputValidator.validateIntegerInput("Please enter the delay in minutes:", 0, 1439);
+      if (delayed.equalsIgnoreCase("y")) {
+        int delay = InputValidator.validateIntegerInput(
+            "Please enter the delay in minutes:", 0, 1439);
+        if (isNextDay(departureHour, delay)) {
+          System.out.println("The train will depart the next day and cannot be added to the list.");
+          return;
+        }
         int delayHour = delay / 60;
         int delayMinute = delay % 60;
 
@@ -189,8 +197,13 @@ public class UserInterface {
     } else {
       String delayed = InputValidator.promptYesOrNo("Is the train currently delayed? (y/n)");
 
-      if (delayed.equals("y")) {
-        int delay = InputValidator.validateIntegerInput("Please enter the delay in minutes:", 0, 1439);
+      if (delayed.equalsIgnoreCase("y")) {
+        int delay = InputValidator.validateIntegerInput(
+            "Please enter the delay in minutes:", 0, 1439);
+        if (isNextDay(departureHour, delay)) {
+          System.out.println("The train will depart the next day and cannot be added to the list.");
+          return;
+        }
         int delayHour = delay / 60;
         int delayMinute = delay % 60;
 
@@ -228,7 +241,8 @@ public class UserInterface {
     boolean trainFound = false;
     for (TrainDeparture traindeparture : trainList.getTrainList()) {
       if (traindeparture.getTrainNumber() == trainNumber) {
-        int delay = InputValidator.validateIntegerInput("Please enter the delay in minutes:", 0, 1439);
+        int delay = InputValidator.validateIntegerInput(
+            "Please enter the delay in minutes:", 0, 1439);
 
         int newHour = (traindeparture.getDepartureTime().getHour() * 60 + delay) / 60;
 
@@ -336,7 +350,8 @@ public class UserInterface {
 
   private void updateCurrentTime() {
     int currentHour = InputValidator.validateIntegerInput("Please enter the current hour:", 0, 23);
-    int currentMinute = InputValidator.validateIntegerInput("Please enter the current minute:", 0, 59);
+    int currentMinute = InputValidator.validateIntegerInput(
+        "Please enter the current minute:", 0, 59);
     if (LocalTime.of(currentHour, currentMinute).isBefore(currentTime)) {
       System.out.println("The selected time can't be earlier than the current time");
     } else {
@@ -374,6 +389,11 @@ public class UserInterface {
       }
     }
     return false;
+  }
+
+  private boolean isNextDay(int departureHour, int delay) {
+    int newHour = (departureHour * 60 + delay) / 60;
+    return newHour > 23;
   }
 
   private void searchRegister() {

@@ -3,10 +3,24 @@ package edu.ntnu.stud;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
+/**
+ * This class contains methods for validating user input.
+ */
 public class InputValidator {
 
+  /**
+   * Private constructor to prevent instantiation.
+   */
   private InputValidator() {}
 
+  /**
+   * Validates user input for integers.
+   *
+   * @param prompt the prompt to display to the user
+   * @param min the minimum value for the input
+   * @param max the maximum value for the input
+   * @return the validated input
+   */
   protected static int validateIntegerInput(String prompt, int min, int max) {
     Scanner sc = new Scanner(System.in);
     int input;
@@ -27,6 +41,12 @@ public class InputValidator {
     return input;
   }
 
+  /**
+   * Validates user input for strings.
+   *
+   * @param prompt the prompt to display to the user
+   * @return the validated input
+   */
   protected static String validateStringInput(String prompt) {
     Scanner sc = new Scanner(System.in);
     String input;
@@ -42,6 +62,12 @@ public class InputValidator {
     return input;
   }
 
+  /**
+   * Validates user input for yes or no.
+   *
+   * @param prompt the prompt to display to the user
+   * @return the validated input
+   */
   protected static String promptYesOrNo(String prompt) {
     Scanner sc = new Scanner(System.in);
     String input;
