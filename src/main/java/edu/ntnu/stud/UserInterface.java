@@ -78,62 +78,53 @@ public class UserInterface {
    * The user can choose to exit the program.
    */
   public void start() {
+
     System.out.println("Welcome to the Train Dispatch App!" + "\n");
 
     while (run) {
-      showMenu();
-    }
-  }
+      Menu.printMainMenu();
+      int choice = InputValidator.validateIntegerInput("Please enter an option below:", 1, 9);
+      switch (choice) {
 
-  /**
-   * Shows the menu.
-   * The user is presented with a menu.
-   * The user can choose an option from the menu.
-   * The user can choose to exit the program.
-   */
-  public void showMenu() {
-    Menu.printMainMenu();
+        case PRINT_THE_TRAIN_LIST_SORTED_BY_DEPARTURE_TIME:
+          printTrainListSortedByDepartureTime();
+          break;
 
-    int choice = InputValidator.validateIntegerInput("Please enter an option below:", 1, 9);
-    switch (choice) {
+        case ADD_A_TRAIN_DEPARTURE_TO_THE_LIST:
+          addTrainDeparture();
+          break;
 
-      case PRINT_THE_TRAIN_LIST_SORTED_BY_DEPARTURE_TIME:
-        printTrainListSortedByDepartureTime();
-        break;
+        case ASSIGN_A_TRACK_TO_A_TRAIN_DEPARTURE:
+          assignTrackToTrainDeparture();
+          break;
 
-      case ADD_A_TRAIN_DEPARTURE_TO_THE_LIST:
-        addTrainDeparture();
-        break;
+        case ADD_DELAY_TO_TRAIN_DEPARTURE:
+          addDelayToTrainDeparture();
+          break;
 
-      case ASSIGN_A_TRACK_TO_A_TRAIN_DEPARTURE:
-        assignTrackToTrainDeparture();
-        break;
+        case SEARCH_FOR_TRAIN_DEPARTURES:
+          searchRegister();
+          break;
 
-      case ADD_DELAY_TO_TRAIN_DEPARTURE:
-        addDelayToTrainDeparture();
-        break;
+        case SORT_THE_LIST_OF_TRAIN_DEPARTURES:
+          sortRegister();
+          break;
 
-      case SEARCH_FOR_TRAIN_DEPARTURES:
-        searchRegister();
-        break;
+        case UPDATE_THE_CURRENT_TIME:
+          updateCurrentTime();
+          break;
 
-      case SORT_THE_LIST_OF_TRAIN_DEPARTURES:
-        sortRegister();
-        break;
+        case DELETE_A_TRAIN_DEPARTURE_FROM_THE_LIST:
+          deleteTrain();
+          break;
 
-      case UPDATE_THE_CURRENT_TIME:
-        updateCurrentTime();
-        break;
+        case EXIT_THE_PROGRAM:
+          exitProgram();
+          break;
 
-      case DELETE_A_TRAIN_DEPARTURE_FROM_THE_LIST:
-        deleteTrain();
-        break;
+        default:
+      }
 
-      case EXIT_THE_PROGRAM:
-        exitProgram();
-        break;
-
-      default:
     }
   }
 
