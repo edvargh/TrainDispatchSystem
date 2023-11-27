@@ -151,15 +151,19 @@ public class UserInterface {
 
   private void addTrainDeparture() {
 
-    int departureHour = InputValidator.validateIntegerInput("Please enter the departure hour:", 0, 23);
-    int departureMinute = InputValidator.validateIntegerInput("Please enter the departure minute:", 0, 59);
-    String line = InputValidator.validateStringInput("Please enter the line");
     int trainNumber = InputValidator.validateIntegerInput("Please enter the train number:", 0, 999);
 
     if (checkDuplicateTrainNumber(trainNumber)) {
-      System.out.println("Train number already exists");
+      String tryAgain = InputValidator.promptYesOrNo("Train number already exists. Do you want to try again with a new train number? (y/n)");
+      if (tryAgain.equalsIgnoreCase("y")) {
+        addTrainDeparture();
+      }
       return;
     }
+    int departureHour = InputValidator.validateIntegerInput("Please enter the departure hour:", 0, 23);
+    int departureMinute = InputValidator.validateIntegerInput("Please enter the departure minute:", 0, 59);
+    String line = InputValidator.validateStringInput("Please enter the line");
+
 
     String destination = InputValidator.validateStringInput("Please enter the destination");
     String trackAssigned = InputValidator.promptYesOrNo("Has the train been assigned a track? (y/n)");
@@ -366,7 +370,6 @@ public class UserInterface {
   private boolean checkDuplicateTrainNumber(int trainNumber) {
     for (TrainDeparture traindeparture : trainList.getTrainList()) {
       if (traindeparture.getTrainNumber() == trainNumber) {
-        System.out.println("Train number already exists");
         return true;
       }
     }
