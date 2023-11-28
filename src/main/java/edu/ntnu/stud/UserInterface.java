@@ -144,17 +144,11 @@ public class UserInterface {
    */
   private void addTrainDeparture() {
 
-    int trainNumber;
-    do {
-      trainNumber = InputValidator.validateIntegerInput("Please enter the train number:", 0, 999);
-      if (checkDuplicateTrainNumber(trainNumber)) {
-        boolean tryAgain = InputValidator.promptYesOrNo("Train number already exists. "
-            + "Do you want to try again with a new train number? (y/n)");
-        if (!tryAgain) {
-          return;
-        }
-      }
-    } while (checkDuplicateTrainNumber(trainNumber));
+    int trainNumber = InputValidator.validateIntegerInput("Please enter the train number:", 0, 999);
+    if (checkDuplicateTrainNumber(trainNumber)) {
+      System.out.println("Train number already exists");
+      return;
+    }
 
     int departureHour = InputValidator.validateIntegerInput(
         "Please enter the departure hour:", 0, 23);
