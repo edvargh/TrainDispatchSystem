@@ -53,9 +53,9 @@ public class TrainList {
     validateTrack(track);
     validateTime(delayHour, delayMinute);
 
-    TrainDeparture train = new TrainDeparture(departureHour, departureMinute, line,
+    TrainDeparture trainDeparture = new TrainDeparture(departureHour, departureMinute, line,
         trainNumber, destination, track, delayHour, delayMinute);
-    trainList.add(train);
+    trainList.add(trainDeparture);
   }
 
   /**
@@ -80,9 +80,9 @@ public class TrainList {
     validateStringNotEmptyOrNull(destination);
     validateTime(delayHour, delayMinute);
 
-    TrainDeparture train = new TrainDeparture(departureHour, departureMinute, line,
+    TrainDeparture trainDeparture = new TrainDeparture(departureHour, departureMinute, line,
         trainNumber, destination, delayHour, delayMinute);
-    trainList.add(train);
+    trainList.add(trainDeparture);
   }
 
   /**
@@ -105,9 +105,9 @@ public class TrainList {
     validateStringNotEmptyOrNull(destination);
     validateTrack(track);
 
-    TrainDeparture train = new TrainDeparture(departureHour, departureMinute, line,
+    TrainDeparture trainDeparture = new TrainDeparture(departureHour, departureMinute, line,
         trainNumber, destination, track);
-    trainList.add(train);
+    trainList.add(trainDeparture);
   }
 
   /**
@@ -129,9 +129,9 @@ public class TrainList {
     validateTrainNumber(trainNumber);
     validateStringNotEmptyOrNull(destination);
 
-    TrainDeparture train = new TrainDeparture(departureHour, departureMinute, line,
+    TrainDeparture trainDeparture = new TrainDeparture(departureHour, departureMinute, line,
         trainNumber, destination);
-    trainList.add(train);
+    trainList.add(trainDeparture);
   }
 
   /**
@@ -159,9 +159,9 @@ public class TrainList {
    */
   public TrainDeparture searchForTrainDepartureWithTrainNumber(int trainNumber) {
     validateTrainNumber(trainNumber);
-    for (TrainDeparture traindeparture : trainList) {
-      if (traindeparture.getTrainNumber() == trainNumber) {
-        return traindeparture;
+    for (TrainDeparture trainDeparture : trainList) {
+      if (trainDeparture.getTrainNumber() == trainNumber) {
+        return trainDeparture;
       }
     }
     return null;
@@ -176,9 +176,9 @@ public class TrainList {
   public ArrayList<TrainDeparture> searchForTrainDeparturesWithDestination(String destination) {
     validateStringNotEmptyOrNull(destination);
     ArrayList<TrainDeparture> trainsWithDestination = new ArrayList<>();
-    for (TrainDeparture train : trainList) {
-      if (train.getDestination().equals(destination)) {
-        trainsWithDestination.add(train);
+    for (TrainDeparture trainDeparture : trainList) {
+      if (trainDeparture.getDestination().equals(destination)) {
+        trainsWithDestination.add(trainDeparture);
       }
     }
     return trainsWithDestination;
@@ -193,9 +193,9 @@ public class TrainList {
   public ArrayList<TrainDeparture> searchForTrainDeparturesWithTrack(int track) {
     validateTrack(track);
     ArrayList<TrainDeparture> trainsWithTrack = new ArrayList<>();
-    for (TrainDeparture train : trainList) {
-      if (train.getTrack() == track) {
-        trainsWithTrack.add(train);
+    for (TrainDeparture trainDeparture : trainList) {
+      if (trainDeparture.getTrack() == track) {
+        trainsWithTrack.add(trainDeparture);
       }
     }
     return trainsWithTrack;
@@ -210,10 +210,10 @@ public class TrainList {
   public void removeTrainDeparturesAlreadyDeparted(int currentHour, int currentMinute) {
     validateTime(currentHour, currentMinute);
     ArrayList<TrainDeparture> trainDeparturesToRemove = new ArrayList<>();
-    for (TrainDeparture traindeparture : trainList) {
-      if (traindeparture.getDepartureTimePlusDelay()
+    for (TrainDeparture trainDeparture : trainList) {
+      if (trainDeparture.getDepartureTimePlusDelay()
           .isBefore(LocalTime.of(currentHour, currentMinute))) {
-        trainDeparturesToRemove.add(traindeparture);
+        trainDeparturesToRemove.add(trainDeparture);
       }
     }
     trainList.removeAll(trainDeparturesToRemove);
@@ -276,9 +276,9 @@ public class TrainList {
    */
   public void deleteTrainDeparture(int trainNumber) {
     validateTrainNumber(trainNumber);
-    for (TrainDeparture train : trainList) {
-      if (train.getTrainNumber() == trainNumber) {
-        trainList.remove(train);
+    for (TrainDeparture trainDeparture : trainList) {
+      if (trainDeparture.getTrainNumber() == trainNumber) {
+        trainList.remove(trainDeparture);
         break;
       }
     }
@@ -347,8 +347,8 @@ public class TrainList {
    * @throws IllegalArgumentException if the train number already exists in the list
    */
   private void checkDuplicateTrainNumber(int trainNumber) {
-    for (TrainDeparture train : trainList) {
-      if (train.getTrainNumber() == trainNumber) {
+    for (TrainDeparture trainDeparture : trainList) {
+      if (trainDeparture.getTrainNumber() == trainNumber) {
         throw new IllegalArgumentException("Train number already exists");
       }
     }

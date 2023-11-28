@@ -9,7 +9,7 @@ package edu.ntnu.stud;
  * @version 0.3
  * @since 0.3
  */
-public class Menu {
+public final class Menu {
 
   /**
    * Private constructor to prevent instantiation.
@@ -19,7 +19,7 @@ public class Menu {
   /**
    * Prints the main menu.
    */
-  protected static void printMainMenu() {
+  public static void printMainMenu() {
     System.out.println("""
         
         Please choose an option from the menu below:
@@ -38,7 +38,7 @@ public class Menu {
   /**
    * Prints the search menu.
    */
-  protected static void printSearchMenu() {
+  public static void printSearchMenu() {
     System.out.println("""
           
         Please choose an option from the menu below:
@@ -53,7 +53,7 @@ public class Menu {
   /**
    * Prints the sort menu.
    */
-  protected static void printSortMenu() {
+  public static void printSortMenu() {
     System.out.println("""
           
         Please choose an option from the menu below:

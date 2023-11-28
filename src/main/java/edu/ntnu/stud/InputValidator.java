@@ -12,7 +12,7 @@ import java.util.Scanner;
  * @version 0.3
  * @since 0.3
  */
-public class InputValidator {
+public final class InputValidator {
 
   /**
    * Private constructor to prevent instantiation.
@@ -27,7 +27,7 @@ public class InputValidator {
    * @param max the maximum value for the input
    * @return the validated input
    */
-  protected static int validateIntegerInput(String prompt, int min, int max) {
+  public static int validateIntegerInput(String prompt, int min, int max) {
     Scanner sc = new Scanner(System.in);
     int input;
     while (true) {
@@ -53,7 +53,7 @@ public class InputValidator {
    * @param prompt the prompt to display to the user
    * @return the validated input
    */
-  protected static String validateStringInput(String prompt) {
+  public static String validateStringInput(String prompt) {
     Scanner sc = new Scanner(System.in);
     String input;
     while (true) {
@@ -74,7 +74,7 @@ public class InputValidator {
    * @param prompt the prompt to display to the user
    * @return boolean true if yes, false if no
    */
-  protected static boolean promptYesOrNo(String prompt) {
+  public static boolean promptYesOrNo(String prompt) {
     Scanner sc = new Scanner(System.in);
     String input;
     while (true) {
