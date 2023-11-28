@@ -158,11 +158,12 @@ public class UserInterface {
     String destination = InputValidator.validateStringInput("Please enter the destination");
 
     boolean trackAssigned = InputValidator.promptYesOrNo(
-        "Has the train been assigned a track? (y/n)");
+        "Has the train been assigned a track? Type y for yes, n for no");
     if (trackAssigned) {
       int track = InputValidator.validateIntegerInput("Please enter the track number:", 0, 99);
 
-      boolean delayed = InputValidator.promptYesOrNo("Is the train currently delayed? (y/n)");
+      boolean delayed = InputValidator.promptYesOrNo(
+          "Is the train currently delayed? Type y for yes, n for no");
       if (delayed) {
         int delay = InputValidator.validateIntegerInput(
             "Please enter the delay in minutes:", 0, 1439);
@@ -182,7 +183,8 @@ public class UserInterface {
       }
 
     } else {
-      boolean delayed = InputValidator.promptYesOrNo("Is the train currently delayed? (y/n)");
+      boolean delayed = InputValidator.promptYesOrNo(
+          "Is the train currently delayed? Type y for yes, n for no");
 
       if (delayed) {
         int delay = InputValidator.validateIntegerInput(
@@ -221,7 +223,8 @@ public class UserInterface {
     }
     if (trainDeparture.getTrack() != -1) {
       boolean assignNewTrack = InputValidator.promptYesOrNo(
-          "Train departure already has a track assigned. Do you want to assign a new track? (y/n)");
+          "Train departure already has a track assigned. "
+              + "Do you want to assign a new track? Type y for yes, n for no");
       if (!assignNewTrack) {
         return;
       }
@@ -248,7 +251,7 @@ public class UserInterface {
     if (trainDeparture.getDelay().isAfter(LocalTime.of(0, 0))) {
       boolean replaceDelay = InputValidator.promptYesOrNo(
           "The train departure already has a delay: " + trainDeparture.getDelay()
-              + ". Do you want to replace the delay? (y/n)");
+              + ". Do you want to replace the delay? Type y for yes, n for no");
       if (!replaceDelay) {
         return;
       }
