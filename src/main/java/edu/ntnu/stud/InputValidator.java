@@ -5,6 +5,12 @@ import java.util.Scanner;
 
 /**
  * This class contains methods for validating user input.
+ * It is used by the UserInterface class.
+ *
+ * @author Edvard Harbo
+ *
+ * @version 0.3
+ * @since 0.3
  */
 public class InputValidator {
 

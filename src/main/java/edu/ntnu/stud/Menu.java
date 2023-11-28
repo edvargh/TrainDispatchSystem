@@ -2,6 +2,12 @@ package edu.ntnu.stud;
 
 /**
  * This class contains the menu options for the user interface.
+ * It is used by the UserInterface class.
+ *
+ * @author Edvard Harbo
+ *
+ * @version 0.3
+ * @since 0.3
  */
 public class Menu {
 

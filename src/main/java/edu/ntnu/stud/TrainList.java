@@ -135,7 +135,7 @@ public class TrainList {
   }
 
   /**
-   * Finds all train departures in the list with the given line.
+   * Searches for train departures in the list with the given line.
    *
    * @param line the line is the route the train follows
    * @return an ArrayList of train departure objects with the given line
@@ -152,7 +152,7 @@ public class TrainList {
   }
 
   /**
-   * Finds a train departure in the list based on train number.
+   * Searches for a train departure in the list based on train number.
    *
    * @param trainNumber a unique number representing a train departure within a 24-hour window
    * @return the train departure object with the given train number, or null if no such train exists
@@ -168,7 +168,7 @@ public class TrainList {
   }
 
   /**
-   * Finds all train departures in the list with the given destination.
+   * Searches for train departures in the list with the given destination.
    *
    * @param destination the ending station
    * @return an ArrayList of train departure objects with the given destination
@@ -185,7 +185,7 @@ public class TrainList {
   }
 
   /**
-   * Finds all train departures in the list with the given track.
+   * Searches for train departures in the list with the given track.
    *
    * @param track the specific track within the station the train departs from
    * @return an ArrayList of train departure objects with the given track
@@ -285,10 +285,11 @@ public class TrainList {
   }
 
   /**
-   * This method validates the train number.
+   * Validates the train number.
    * The train number must be an integer between 0 and 999.
    *
    * @param trainNumber the train number provided by the user
+   * @throws IllegalArgumentException if the train number is not an integer between 0 and 999
    */
   private void validateTrainNumber(int trainNumber) {
     if (trainNumber < 0 || trainNumber > 999) {
@@ -297,10 +298,11 @@ public class TrainList {
   }
 
   /**
-   * This method validates the track.
+   * Validates the track.
    * The track must be an integer between 1 and 99.
    *
    * @param track the track provided by the user
+   * @throws IllegalArgumentException if the track is not an integer between 1 and 99
    */
   private void validateTrack(int track) {
     if (track < 1 || track > 99) {
@@ -309,12 +311,13 @@ public class TrainList {
   }
 
   /**
-   * This method validates the time.
+   * Validates the time.
    * The time must be an integer between 0 and 23 for hours,
    * and an integer between 0 and 59 for minutes.
    *
    * @param hour the hour provided by the user
    * @param minute the minute provided by the user
+   * @throws IllegalArgumentException if the hour is not an integer between 0 and 23,
    */
   private void validateTime(int hour, int minute) {
     if (hour < 0 || hour > 23 || minute < 0 || minute > 59) {
@@ -324,10 +327,11 @@ public class TrainList {
   }
 
   /**
-   * This method validates the string.
+   * Validates the string.
    * The string must be a string object that is not null or blank.
    *
    * @param string the string provided by the user
+   * @throws IllegalArgumentException if the string is null or blank
    */
   private void validateStringNotEmptyOrNull(String string) {
     if (string == null || string.isBlank()) {
@@ -336,10 +340,11 @@ public class TrainList {
   }
 
   /**
-   * This method checks if the train number already exists in the list.
+   * Checks if the train number already exists in the list.
    * The train number must be unique within a 24-hour window.
    *
    * @param trainNumber the train number provided by the user
+   * @throws IllegalArgumentException if the train number already exists in the list
    */
   private void checkDuplicateTrainNumber(int trainNumber) {
     for (TrainDeparture train : trainList) {

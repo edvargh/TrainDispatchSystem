@@ -30,6 +30,7 @@ import java.time.LocalTime;
  * </p>
  *
  * @author Edvard Harbo
+ *
  * @version 0.1
  * @since 0.1
  */
@@ -155,37 +156,74 @@ public class TrainDeparture {
     delay = LocalTime.of(0, 0);
   }
 
+  /**
+   * Returns the LocalTime object representing the departure time of the train departure.
+   *
+   * @return a LocalTime object representing the departure time of the train departure.
+   */
   public LocalTime getDepartureTime() {
     return departureTime;
   }
 
+  /**
+   * Returns the String representing the line of the train departure.
+   *
+   * @return a String representing the line of the train departure.
+   */
   public String getLine() {
     return line;
   }
 
+  /**
+   * Returns the integer representing the train number of the train departure.
+   *
+   * @return an integer representing the train number of the train departure.
+   */
   public int getTrainNumber() {
     return trainNumber;
   }
 
+  /**
+   * Returns the String representing the destination of the train departure.
+   *
+   * @return a String representing the destination of the train departure.
+   */
   public String getDestination() {
     return destination;
   }
 
+  /**
+   * Returns the integer representing the track of the train departure.
+   *
+   * @return an integer representing the track of the train departure.
+   */
   public int getTrack() {
     return track;
   }
 
+  /**
+   * Returns the LocalTime object representing the delay of the train departure.
+   *
+   * @return a LocalTime object representing the delay of the train departure.
+   */
   public LocalTime getDelay() {
     return delay;
   }
 
+  /**
+   * Returns the LocalTime object representing the departure time of the train departure
+   * plus the delay of the train departure.
+   *
+   * @return a LocalTime object representing the departure time of the train departure
+   *      plus the delay of the train departure.
+   */
   public LocalTime getDepartureTimePlusDelay() {
     return departureTime.plusHours(delay.getHour()).plusMinutes(delay.getMinute());
   }
 
 
   /**
-   * This method sets the track of the train departure.
+   * Sets the track of the train departure.
    *
    * @param track the specific track within the station the train departs from
    */
@@ -195,7 +233,7 @@ public class TrainDeparture {
   }
 
   /**
-   * This method sets the delay of the train departure.
+   * Sets the delay of the train departure.
    *
    * @param delayHour   the number of hours the train is delayed
    * @param delayMinute the number of minutes the train is delayed
@@ -205,6 +243,15 @@ public class TrainDeparture {
     delay = LocalTime.of(delayHour, delayMinute);
   }
 
+  /**
+   * Returns a string representation of the train departure, including track and delay information
+   * if available.
+   *
+   * <p>If the track is -1, the string does not include track information. If the delay is 0, the
+   * string does not include delay information.
+   *
+   * @return a formatted string representing the train departure
+   */
   @Override
   public String toString() {
     if (track == -1 && delay.getHour() == 0 && delay.getMinute() == 0) {
@@ -235,7 +282,7 @@ public class TrainDeparture {
   }
 
   /**
-   * This method validates the train number.
+   * Validates the train number.
    * The train number must be an integer between 0 and 999.
    *
    * @param trainNumber a unique number representing a train departure within a 24-hour window
@@ -248,7 +295,7 @@ public class TrainDeparture {
   }
 
   /**
-   * This method validates the track.
+   * Validates the track.
    * The track must be an integer between 1 and 99.
    *
    * @param track the specific track within the station the train departs from
@@ -262,12 +309,13 @@ public class TrainDeparture {
 
 
   /**
-   * This method validates the time.
+   * Validates the time.
    * The time must be an integer between 0 and 23 for hours,
    * and an integer between 0 and 59 for minutes.
    *
    * @param hour the hour provided by the user
    * @param minute the minute provided by the user
+   * @throws IllegalArgumentException if the time is invalid
    */
   private void validateTime(int hour, int minute) {
     if (hour < 0 || hour > 23 || minute < 0 || minute > 59) {
@@ -277,10 +325,11 @@ public class TrainDeparture {
   }
 
   /**
-   * This method validates the string.
+   * Validates the string.
    * The string must be a string object that is not null or blank.
    *
    * @param string the string provided by the user
+   * @throws IllegalArgumentException if the string is invalid
    */
   private void validateStringNotEmptyOrNull(String string) {
     if (string == null || string.isBlank()) {
