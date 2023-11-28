@@ -212,8 +212,8 @@ public class TrainList {
     validateTime(currentHour, currentMinute);
     ArrayList<TrainDeparture> trainDeparturesToRemove = new ArrayList<>();
     for (TrainDeparture trainDeparture : trainList) {
-      if (trainDeparture.getDepartureTimePlusDelay()
-          .isBefore(LocalTime.of(currentHour, currentMinute))) {
+      if (!trainDeparture.getDepartureTimePlusDelay()
+          .isAfter(LocalTime.of(currentHour, currentMinute))) {
         trainDeparturesToRemove.add(trainDeparture);
       }
     }
