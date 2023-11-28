@@ -3,6 +3,7 @@ package edu.ntnu.stud;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.Optional;
 
 
 /**
@@ -159,12 +160,11 @@ public class TrainList {
    */
   public TrainDeparture searchForTrainDepartureWithTrainNumber(int trainNumber) {
     validateTrainNumber(trainNumber);
-    for (TrainDeparture trainDeparture : trainList) {
-      if (trainDeparture.getTrainNumber() == trainNumber) {
-        return trainDeparture;
-      }
-    }
-    return null;
+    Optional<TrainDeparture> result = trainList.stream()
+        .filter(trainDeparture -> trainDeparture.getTrainNumber() == trainNumber)
+        .findFirst();
+
+    return result.orElse(null);
   }
 
   /**
@@ -276,12 +276,7 @@ public class TrainList {
    */
   public void deleteTrainDeparture(int trainNumber) {
     validateTrainNumber(trainNumber);
-    for (TrainDeparture trainDeparture : trainList) {
-      if (trainDeparture.getTrainNumber() == trainNumber) {
-        trainList.remove(trainDeparture);
-        break;
-      }
-    }
+    trainList.removeIf(trainDeparture -> trainDeparture.getTrainNumber() == trainNumber);
   }
 
   /**
