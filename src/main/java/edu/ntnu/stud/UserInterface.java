@@ -148,9 +148,9 @@ public class UserInterface {
     do {
       trainNumber = InputValidator.validateIntegerInput("Please enter the train number:", 0, 999);
       if (checkDuplicateTrainNumber(trainNumber)) {
-        String tryAgain = InputValidator.promptYesOrNo("Train number already exists. "
+        boolean tryAgain = InputValidator.promptYesOrNo("Train number already exists. "
             + "Do you want to try again with a new train number? (y/n)");
-        if (!tryAgain.equalsIgnoreCase("y")) {
+        if (!tryAgain) {
           return;
         }
       }
@@ -163,13 +163,13 @@ public class UserInterface {
     String line = InputValidator.validateStringInput("Please enter the line");
     String destination = InputValidator.validateStringInput("Please enter the destination");
 
-    String trackAssigned = InputValidator.promptYesOrNo(
+    boolean trackAssigned = InputValidator.promptYesOrNo(
         "Has the train been assigned a track? (y/n)");
-    if (trackAssigned.equalsIgnoreCase("y")) {
+    if (trackAssigned) {
       int track = InputValidator.validateIntegerInput("Please enter the track number:", 0, 99);
 
-      String delayed = InputValidator.promptYesOrNo("Is the train currently delayed? (y/n)");
-      if (delayed.equalsIgnoreCase("y")) {
+      boolean delayed = InputValidator.promptYesOrNo("Is the train currently delayed? (y/n)");
+      if (delayed) {
         int delay = InputValidator.validateIntegerInput(
             "Please enter the delay in minutes:", 0, 1439);
         if (isNextDay(departureHour, delay)) {
@@ -188,9 +188,9 @@ public class UserInterface {
       }
 
     } else {
-      String delayed = InputValidator.promptYesOrNo("Is the train currently delayed? (y/n)");
+      boolean delayed = InputValidator.promptYesOrNo("Is the train currently delayed? (y/n)");
 
-      if (delayed.equalsIgnoreCase("y")) {
+      if (delayed) {
         int delay = InputValidator.validateIntegerInput(
             "Please enter the delay in minutes:", 0, 1439);
         if (isNextDay(departureHour, delay)) {
@@ -215,6 +215,8 @@ public class UserInterface {
   /**
    * Assigns a track to a train departure.
    * Checks if the train departure exists.
+   * Checks if the train departure already has a track assigned.
+   * Checks if the user wants to assign a new track.
    */
   private void assignTrackToTrainDeparture() {
     int trainNumber = InputValidator.validateIntegerInput("Please enter the train number:", 0, 999);
@@ -222,6 +224,13 @@ public class UserInterface {
     if (traindeparture == null) {
       System.out.println("Train departure not found");
       return;
+    }
+    if (traindeparture.getTrack() != -1) {
+      boolean assignNewTrack = InputValidator.promptYesOrNo(
+          "Train departure already has a track assigned. Do you want to assign a new track? (y/n)");
+      if (!assignNewTrack) {
+        return;
+      }
     }
     int track = InputValidator.validateIntegerInput("Please enter the track number:", 0, 99);
     traindeparture.setTrack(track);

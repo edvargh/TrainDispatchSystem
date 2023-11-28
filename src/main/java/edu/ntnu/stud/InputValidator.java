@@ -41,7 +41,7 @@ public class InputValidator {
         }
       } catch (InputMismatchException e) {
         System.out.println("Invalid input. Enter an integer between " + min + " and " + max);
-        sc.next();
+        sc.next();  // Consume the invalid input to prevent an infinite loop
       }
     }
     return input;
@@ -72,20 +72,21 @@ public class InputValidator {
    * Validates user input for yes or no.
    *
    * @param prompt the prompt to display to the user
-   * @return the validated input
+   * @return boolean true if yes, false if no
    */
-  protected static String promptYesOrNo(String prompt) {
+  protected static boolean promptYesOrNo(String prompt) {
     Scanner sc = new Scanner(System.in);
     String input;
     while (true) {
       System.out.println(prompt);
       input = sc.next();
-      if (input.equalsIgnoreCase("y") || input.equalsIgnoreCase("n")) {
-        break;
+      if (input.equalsIgnoreCase("y")) {
+        return true;
+      } else if (input.equalsIgnoreCase("n")) {
+        return false;
       } else {
         System.out.println("Please enter y or n");
       }
     }
-    return input;
   }
 }
