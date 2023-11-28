@@ -8,11 +8,12 @@ import java.util.Optional;
 
 /**
  * This class represents a list of train departures.
+ * It is responsible for storing train departures in a list.
  * The list is implemented as an ArrayList.
  * The class provides methods for adding train departures to the list,
- * finding train departures in the list, and printing the list.
+ * searching for train departures in the list, sorting the list, and printing the list.
  * The class also provides methods for removing train departures that
- * have already departed, and sorting the list based on departure time.
+ * have already departed, and deleting a train departure from the list.
  *
  * @author Edvard Harbo
  *

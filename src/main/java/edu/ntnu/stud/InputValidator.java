@@ -5,6 +5,7 @@ import java.util.Scanner;
 
 /**
  * This class contains methods for validating user input.
+ * It is responsible for validating user input for integers, strings and yes or no.
  * It is used by the UserInterface class.
  *
  * @author Edvard Harbo

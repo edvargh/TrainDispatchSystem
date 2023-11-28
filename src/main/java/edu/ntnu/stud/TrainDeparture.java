@@ -3,7 +3,8 @@ package edu.ntnu.stud;
 import java.time.LocalTime;
 
 /**
- * This class represents a Train Departure from a station.
+ * This class represents a Train Departure from one station.
+ * It is responsible for storing information about a train departure.
  * The class contains departure time, line, train number,
  * destination, track and delay.
  *
@@ -132,7 +133,7 @@ public class TrainDeparture {
 
   /**
    * Constructor for TrainDeparture containing departure time, line,
-   * train number, destination, track and delay.
+   * train number and destination.
    *
    * @param departureHour   the hour of the day the train leaves the station
    * @param departureMinute the minute of the hour the train leaves the station

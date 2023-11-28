@@ -146,7 +146,7 @@ public class UserInterface {
 
     int trainNumber = InputValidator.validateIntegerInput("Please enter the train number:", 0, 999);
     if (checkDuplicateTrainNumber(trainNumber)) {
-      System.out.println("Train number already exists");
+      System.out.println("The train departure already exists");
       return;
     }
 
