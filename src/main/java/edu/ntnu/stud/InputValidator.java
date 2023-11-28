@@ -29,21 +29,22 @@ public final class InputValidator {
    */
   public static int validateIntegerInput(String prompt, int min, int max) {
     Scanner sc = new Scanner(System.in);
-    int input;
-    while (true) {
+    int input = min - 1;
+    boolean validInput = false;
+    do {
       System.out.println(prompt);
       try {
         input = sc.nextInt();
         if (input >= min && input <= max) {
-          break;
+          validInput = true;
         } else {
           System.out.println("Invalid input. Enter an integer between " + min + " and " + max);
         }
       } catch (InputMismatchException e) {
         System.out.println("Invalid input. Enter an integer between " + min + " and " + max);
-        sc.next();  // Consume the invalid input to prevent an infinite loop
+        sc.next();
       }
-    }
+    } while (!validInput);
     return input;
   }
 
@@ -56,15 +57,16 @@ public final class InputValidator {
   public static String validateStringInput(String prompt) {
     Scanner sc = new Scanner(System.in);
     String input;
-    while (true) {
+    boolean validInput = false;
+    do {
       System.out.println(prompt);
       input = sc.next();
       if (input != null && !input.isEmpty()) {
-        break;
+        validInput = true;
       } else {
         System.out.println("Invalid input. Enter a non-empty string");
       }
-    }
+    } while (!validInput);
     return input;
   }
 
