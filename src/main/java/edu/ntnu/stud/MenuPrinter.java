@@ -10,12 +10,12 @@ package edu.ntnu.stud;
  * @version 0.3
  * @since 0.3
  */
-public final class Menu {
+public final class MenuPrinter {
 
   /**
    * Private constructor to prevent instantiation.
    */
-  private Menu() {}
+  private MenuPrinter() {}
 
   /**
    * Prints the main menu.

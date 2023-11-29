@@ -81,7 +81,7 @@ public class UserInterface {
     System.out.println("Welcome to the Train Dispatch App!" + "\n");
 
     while (run) {
-      Menu.printMainMenu();
+      MenuPrinter.printMainMenu();
       int choice = InputValidator.validateIntegerInput("Please enter an option below:", 1, 9);
       switch (choice) {
 
@@ -438,7 +438,7 @@ public class UserInterface {
   private void searchRegister() {
     boolean run = true;
     while (run) {
-      Menu.printSearchMenu();
+      MenuPrinter.printSearchMenu();
 
       int choice = InputValidator.validateIntegerInput("Please enter an option below:", 0, 4);
       switch (choice) {
@@ -476,7 +476,7 @@ public class UserInterface {
   private void sortRegister() {
     boolean run = true;
     while (run) {
-      Menu.printSortMenu();
+      MenuPrinter.printSortMenu();
 
       int choice = InputValidator.validateIntegerInput("Please enter an option below:", 0, 5);
       switch (choice) {
