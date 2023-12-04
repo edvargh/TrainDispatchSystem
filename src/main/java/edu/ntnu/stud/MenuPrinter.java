@@ -2,7 +2,7 @@ package edu.ntnu.stud;
 
 /**
  * This class contains the menu options for the user interface.
- * It is responsible for displaying the menu options to the user.
+ * It is responsible for printing the menu options to the user.
  * It is used by the UserInterface class.
  *
  * @author Edvard Harbo

@@ -11,6 +11,28 @@ public class TrainListNegativeTest {
   //Main add train departure method
 
   @Test
+  public void existingTrainNumberTest() {
+    try {
+      TrainList trainList = new TrainList();
+      trainList.addTrainDeparture(12, 0, "F4", 100, "Trondheim", 1, 0, 5);
+      trainList.addTrainDeparture(12, 0, "F4", 100, "Trondheim", 1, 0, 5);
+    } catch (IllegalArgumentException e) {
+      System.out.println(e.getMessage());
+    }
+  }
+
+  @Test
+  public void trackDepartureTimeConflictTest() {
+    try {
+      TrainList trainList = new TrainList();
+      trainList.addTrainDeparture(12, 0, "F4", 100, "Trondheim", 1, 0, 5);
+      trainList.addTrainDeparture(12, 0, "L2", 101, "Bergen", 1, 0, 5);
+    } catch (IllegalArgumentException e) {
+      System.out.println(e.getMessage());
+    }
+  }
+
+  @Test
   public void invalidDepartureHourTest() {
     try {
       TrainList trainList = new TrainList();
@@ -87,17 +109,6 @@ public class TrainListNegativeTest {
     trainList.addTrainDeparture(12, 0, "F4", -1, "Trondheim", 1, 0, 5);
     } catch (IllegalArgumentException e) {
     System.out.println(e.getMessage());
-    }
-  }
-
-  @Test
-  public void existingTrainNumberTest() {
-    try {
-      TrainList trainList = new TrainList();
-      trainList.addTrainDeparture(12, 0, "F4", 100, "Trondheim", 1, 0, 5);
-      trainList.addTrainDeparture(12, 0, "F4", 100, "Trondheim", 1, 0, 5);
-    } catch (IllegalArgumentException e) {
-      System.out.println(e.getMessage());
     }
   }
 
@@ -339,6 +350,28 @@ public class TrainListNegativeTest {
   //Add train departure method without delay
 
   @Test
+  public void existingTrainNumberAddTrainDepartureWithoutDelayTest() {
+    try {
+      TrainList trainList = new TrainList();
+      trainList.addTrainDepartureWithoutDelay(12, 0, "F4", 100, "Trondheim", 1);
+      trainList.addTrainDepartureWithoutDelay(12, 0, "F4", 100, "Trondheim", 1);
+    } catch (IllegalArgumentException e) {
+      System.out.println(e.getMessage());
+    }
+  }
+
+  @Test
+  public void trackDepartureTimeConflictAddTrainDepartureWithoutDelayTest() {
+    try {
+      TrainList trainList = new TrainList();
+      trainList.addTrainDepartureWithoutDelay(12, 0, "F4", 100, "Trondheim", 1);
+      trainList.addTrainDepartureWithoutDelay(12, 0, "L2", 101, "Bergen", 1);
+    } catch (IllegalArgumentException e) {
+      System.out.println(e.getMessage());
+    }
+  }
+
+  @Test
   public void invalidDepartureHourAddTrainDepartureWithoutDelayTest() {
     try {
       TrainList trainList = new TrainList();
@@ -415,17 +448,6 @@ public class TrainListNegativeTest {
     trainList.addTrainDepartureWithoutDelay(12, 0, "F4", -1, "Trondheim", 1);
     } catch (IllegalArgumentException e) {
     System.out.println(e.getMessage());
-    }
-  }
-
-  @Test
-  public void existingTrainNumberAddTrainDepartureWithoutDelayTest() {
-    try {
-      TrainList trainList = new TrainList();
-      trainList.addTrainDepartureWithoutDelay(12, 0, "F4", 100, "Trondheim", 1);
-      trainList.addTrainDepartureWithoutDelay(12, 0, "F4", 100, "Trondheim", 1);
-    } catch (IllegalArgumentException e) {
-      System.out.println(e.getMessage());
     }
   }
 

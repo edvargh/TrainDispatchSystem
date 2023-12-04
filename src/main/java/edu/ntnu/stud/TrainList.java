@@ -48,6 +48,7 @@ public class TrainList {
                                 int delayHour, int delayMinute) {
 
     checkDuplicateTrainNumber(trainNumber);
+    checkTrackDepartureTimeConflict(track, departureHour, departureMinute);
     validateTime(departureHour, departureMinute);
     validateStringNotEmptyOrNull(line);
     validateTrainNumber(trainNumber);
@@ -101,6 +102,7 @@ public class TrainList {
                                             int trainNumber, String destination, int track) {
 
     checkDuplicateTrainNumber(trainNumber);
+    checkTrackDepartureTimeConflict(track, departureHour, departureMinute);
     validateTime(departureHour, departureMinute);
     validateStringNotEmptyOrNull(line);
     validateTrainNumber(trainNumber);
@@ -346,6 +348,25 @@ public class TrainList {
     for (TrainDeparture trainDeparture : trainList) {
       if (trainDeparture.getTrainNumber() == trainNumber) {
         throw new IllegalArgumentException("Train number already exists");
+      }
+    }
+  }
+
+  /**
+   * Checks if the track is already occupied at the given time.
+   *
+   * @param track the track provided by the user
+   * @param departureHour the hour of the day the train leaves the station
+   * @param departureMinute the minute of the hour the train leaves the station
+   * @throws IllegalArgumentException if the track is already occupied at the given time
+   */
+  private void checkTrackDepartureTimeConflict(int track, int departureHour, int departureMinute) {
+    for (TrainDeparture trainDeparture : trainList) {
+      if (trainDeparture.getTrack() == track) {
+        if (trainDeparture.getDepartureTime()
+            .equals(LocalTime.of(departureHour, departureMinute))) {
+          throw new IllegalArgumentException("Track already occupied at this time");
+        }
       }
     }
   }
