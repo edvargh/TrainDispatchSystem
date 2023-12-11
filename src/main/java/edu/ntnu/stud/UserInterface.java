@@ -146,7 +146,7 @@ public class UserInterface {
 
     int trainNumber = InputValidator.validateIntegerInput("Please enter the train number:", 0, 999);
     if (checkDuplicateTrainNumber(trainNumber)) {
-      System.out.println("The train departure already exists");
+      System.out.println("The train departure already exists in the list.");
       return;
     }
 
@@ -160,7 +160,7 @@ public class UserInterface {
     boolean trackAssigned = InputValidator.promptYesOrNo(
         "Has the train been assigned a track? Type y for yes, n for no");
     if (trackAssigned) {
-      int track = InputValidator.validateIntegerInput("Please enter the track number:", 0, 99);
+      int track = InputValidator.validateIntegerInput("Please enter the track number:", 1, 99);
       boolean conflictFound = checkTrackDepartureTimeConflict(
           track, departureHour, departureMinute);
       if (conflictFound) {
@@ -235,7 +235,7 @@ public class UserInterface {
         return;
       }
     }
-    int track = InputValidator.validateIntegerInput("Please enter the track number:", 0, 99);
+    int track = InputValidator.validateIntegerInput("Please enter the track number:", 1, 99);
     boolean conflictFound = checkTrackDepartureTimeConflict(track,
         trainDeparture.getDepartureTime().getHour(), trainDeparture.getDepartureTime().getMinute());
     if (conflictFound) {

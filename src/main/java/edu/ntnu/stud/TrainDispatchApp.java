@@ -5,7 +5,6 @@ package edu.ntnu.stud;
  * It is responsible for starting the application.
  */
 public class TrainDispatchApp {
-  // TODO: Fill in the main method and any other methods you need.
 
   /**
    * The main method for the train dispatch application.
