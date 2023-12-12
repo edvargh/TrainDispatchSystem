@@ -10,7 +10,7 @@ import java.util.Scanner;
  *
  * @author Edvard Harbo
  *
- * @version 0.3
+ * @version 1.0
  * @since 0.3
  */
 public final class InputValidator {

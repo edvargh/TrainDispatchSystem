@@ -17,7 +17,7 @@ import java.util.Optional;
  *
  * @author Edvard Harbo
  *
- * @version 0.2
+ * @version 1.0
  * @since 0.2
  */
 public class TrainList {

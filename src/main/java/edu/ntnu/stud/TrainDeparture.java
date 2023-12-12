@@ -32,7 +32,7 @@ import java.time.LocalTime;
  *
  * @author Edvard Harbo
  *
- * @version 0.1
+ * @version 1.0
  * @since 0.1
  */
 public class TrainDeparture {
